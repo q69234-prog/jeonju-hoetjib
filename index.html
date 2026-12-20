@@ -560,34 +560,82 @@ a { color: var(--link); }
   line-height: 1.5;
 }
 
-/* ───── 포장·단체 주문 견적 도우미 ───── */
-.quote-card {
+/* ───── 1인당 주문 가이드 ───── */
+.sec-head h2.guide-title::before { display: none; }
+
+.guide-card {
   display: grid;
-  grid-template-columns: 1fr;
   gap: 16px;
+  padding: 16px;
   background: var(--panel);
   border: 2px solid var(--line);
   border-radius: 18px;
-  padding: 16px;
 }
 
 @media (min-width: 780px) {
-  .quote-card {
-    grid-template-columns: 330px minmax(0, 1fr);
-    gap: 18px 22px;
-    padding: 20px;
-  }
-  .fine { grid-column: 1 / -1; }
+  .guide-card { gap: 18px; padding: 22px; }
 }
 
-.quote-controls { display: grid; gap: 14px; align-content: start; min-width: 0; }
-
-.picker { display: grid; gap: 7px; min-width: 0; }
+.count-box { display: grid; gap: 8px; min-width: 0; }
 
 .picker-label {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--soft);
+}
+
+.count-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  min-width: 0;
+}
+
+@media (min-width: 780px) {
+  .count-row { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; }
+}
+
+.stepper {
+  display: grid;
+  grid-template-columns: 54px minmax(84px, 1fr) 54px;
+  align-items: stretch;
+  width: 100%;
+  max-width: 300px;
+  border: 2px solid var(--band);
+  border-radius: 14px;
+  background: var(--band);
+  overflow: hidden;
+}
+
+.stepper button {
+  min-height: 52px;
+  border: 0;
+  background: var(--band-2);
+  color: #F7FAFD;
+  font: inherit;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.08s ease, background-color 0.15s ease;
+}
+
+.stepper button:active { background: var(--band); transform: scale(0.96); }
+.stepper button:disabled { opacity: 0.35; cursor: default; }
+
+.count-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 4px;
+  background: var(--band);
+  color: var(--yellow);
+  font-family: 'Do Hyeon', 'Jua', 'Pretendard', sans-serif;
+  font-size: 28px;
+  line-height: 1.2;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .seg {
@@ -604,7 +652,7 @@ a { color: var(--link); }
 .seg button {
   flex: 1 0 auto;
   min-height: 48px;
-  padding: 0 14px;
+  padding: 0 12px;
   border-radius: 12px;
   border: 2px solid var(--line);
   background: var(--ground);
@@ -625,77 +673,122 @@ a { color: var(--link); }
   color: var(--yellow);
 }
 
-.result {
-  background: var(--band);
-  color: var(--band-ink);
-  border-radius: 16px;
-  padding: 16px;
+.course-grid {
   display: grid;
-  gap: 8px;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 780px) {
+  .course-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+}
+
+.course {
+  display: grid;
+  gap: 7px;
   align-content: start;
   min-width: 0;
+  padding: 16px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--ground);
 }
 
-.result-kicker {
+.course-rec {
+  border-color: var(--yellow);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.course-name {
   margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 7px;
   font-family: 'Jua', 'Pretendard', sans-serif;
-  font-size: 16px;
-  color: var(--yellow);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--title);
 }
 
-.result-name {
+.course-emoji { font-size: 22px; line-height: 1; }
+
+.course-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--yellow-ink);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.course-copy {
   margin: 0;
-  font-size: 18px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+.course-total {
+  margin: 6px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: var(--band);
+  color: var(--band-ink);
+}
+
+.course-for {
+  font-size: 13.5px;
   font-weight: 700;
-  line-height: 1.4;
+  color: rgba(247, 250, 253, 0.82);
 }
 
-.result-price {
-  margin: 0;
+.course-amount {
   font-family: 'Do Hyeon', 'Jua', 'Pretendard', sans-serif;
   font-weight: 400;
-  font-size: 38px;
+  font-size: 29px;
   line-height: 1.15;
   color: var(--yellow);
   font-variant-numeric: tabular-nums;
 }
 
-.result-detail {
+.course-rec .course-total { background: var(--yellow); }
+.course-rec .course-for,
+.course-rec .course-amount { color: var(--yellow-ink); }
+
+.guide-note {
   margin: 0;
-  font-size: 14.5px;
-  line-height: 1.55;
-  color: rgba(247, 250, 253, 0.9);
-}
-
-.result-alt {
-  display: grid;
-  gap: 2px;
-  padding-top: 9px;
-  border-top: 1px solid rgba(247, 250, 253, 0.22);
-  font-size: 14.5px;
-  line-height: 1.5;
-  color: rgba(247, 250, 253, 0.94);
-}
-
-.alt-label {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: rgba(247, 250, 253, 0.72);
-}
-
-.result-range {
-  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--chip-bg);
+  color: var(--chip-ink);
   font-size: 14px;
-  color: rgba(247, 250, 253, 0.82);
+  font-weight: 600;
+  line-height: 1.55;
 }
 
-.result .btn-call { margin-top: 4px; width: 100%; }
+.guide-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
 
-.fine {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.55;
-  color: var(--soft);
+.guide-cta .btn { flex: 1 1 210px; }
+
+.btn-kakao {
+  background: var(--chip-bg);
+  color: var(--chip-ink);
+  border-color: var(--line);
 }
 
 /* ───── 이용 안내 · 오시는 길 ───── */
@@ -1086,47 +1179,57 @@ a.channel:active { transform: scale(0.99); }
     </div>
   </section>
 
-  <section class="section" id="quote">
+  <section class="section" id="guide">
     <div class="wrap">
       <div class="sec-head">
-        <h2>포장·단체 주문 견적 도우미</h2>
-        <p class="sec-sub">인원과 포장 방식을 고르면 추천 구성과 참고 가격대가 바로 바뀝니다.</p>
+        <h2 class="guide-title">🧮 몇 명이서 얼마면 될까요? · 1인당 주문 가이드</h2>
+        <p class="sec-sub">인원수를 고르면 1인 15,000원 · 20,000원 · 25,000원 기준의 총 예상 금액이 바로 나옵니다.</p>
       </div>
 
-      <div class="quote-card">
-        <div class="quote-controls">
-          <div class="picker">
-            <span class="picker-label" id="lbl-people">인원</span>
-            <div class="seg" role="group" aria-labelledby="lbl-people">
-              <button type="button" data-people="2-3" aria-pressed="false">2~3인</button>
-              <button type="button" data-people="4" aria-pressed="true">4인</button>
-              <button type="button" data-people="8" aria-pressed="false">8인</button>
-              <button type="button" data-people="10" aria-pressed="false">10인 이상</button>
+      <div class="guide-card">
+        <div class="count-box">
+          <span class="picker-label" id="lbl-count">몇 명이세요?</span>
+          <div class="count-row">
+            <div class="stepper" role="group" aria-labelledby="lbl-count">
+              <button type="button" id="people-minus" aria-label="인원 한 명 줄이기">−</button>
+              <div class="count-display" id="people-display" aria-live="polite">4명</div>
+              <button type="button" id="people-plus" aria-label="인원 한 명 늘리기">+</button>
             </div>
-          </div>
-          <div class="picker">
-            <span class="picker-label" id="lbl-pack">포장 방식</span>
-            <div class="seg" role="group" aria-labelledby="lbl-pack">
-              <button type="button" data-pack="plate" aria-pressed="true">접시 포장</button>
-              <button type="button" data-pack="box" aria-pressed="false">보냉 박스 포장</button>
+            <div class="seg quick-people" role="group" aria-label="자주 찾는 인원">
+              <button type="button" data-people="2" aria-pressed="false">2명</button>
+              <button type="button" data-people="3" aria-pressed="false">3명</button>
+              <button type="button" data-people="4" aria-pressed="true">4명</button>
+              <button type="button" data-people="6" aria-pressed="false">6명</button>
+              <button type="button" data-people="8" aria-pressed="false">8명</button>
+              <button type="button" data-people="10" aria-pressed="false">10명</button>
             </div>
           </div>
         </div>
 
-        <div class="result" aria-live="polite">
-          <p class="result-kicker" id="q-kicker">4인 · 접시 포장</p>
-          <p class="result-name" id="q-name">모듬회 1접시</p>
-          <p class="result-price" id="q-price">45,000원</p>
-          <p class="result-detail" id="q-detail">접시에 담아 비닐·랩으로 마무리 — 받자마자 바로 펼쳐 드시기 좋습니다.</p>
-          <div class="result-alt">
-            <span class="alt-label" id="q-alt-label">여유 · 특별 구성</span>
-            <span id="q-alt">여유: 모듬회 1접시 + 광어 1kg · 85,000원 / 특별: 모듬회 1접시 + 대광어 1kg + 겨울 대방어 소분(시가) · 90,000원~</span>
-          </div>
-          <p class="result-range" id="q-range">참고 가격대 45,000원부터 · 특별 구성 90,000원~</p>
-          <a class="btn btn-call" href="tel:061-665-3119">전화로 주문 확인 · 061-665-3119</a>
+        <div class="course-grid">
+          <article class="course">
+            <h3 class="course-name"><span class="course-emoji" aria-hidden="true">🐟</span> 1인 15,000원 · 실속 한 상</h3>
+            <p class="course-copy">부담은 줄이고 신선함은 그대로! 가볍고 실속 있게 드실 수 있어요.</p>
+            <p class="course-total"><span class="course-for">4명이면</span> <strong class="course-amount" data-rate="15000">60,000원</strong></p>
+          </article>
+          <article class="course course-rec">
+            <h3 class="course-name"><span class="course-emoji" aria-hidden="true">👍</span> 1인 20,000원 · 딱 좋은 정석 <span class="course-badge">사장님 추천!</span></h3>
+            <p class="course-copy">적절하게 주문 참 잘하셨어요! 양도 구성도 제일 균형 잡힌 인기 기준이에요.</p>
+            <p class="course-total"><span class="course-for">4명이면</span> <strong class="course-amount" data-rate="20000">80,000원</strong></p>
+          </article>
+          <article class="course">
+            <h3 class="course-name"><span class="course-emoji" aria-hidden="true">👑</span> 1인 25,000원 · 푸짐한 잔칫상</h3>
+            <p class="course-copy">여수까지 오셨는데 제대로! 상다리 휘어질 만큼 아주 푸짐하게 드실 수 있어요.</p>
+            <p class="course-total"><span class="course-for">4명이면</span> <strong class="course-amount" data-rate="25000">100,000원</strong></p>
+          </article>
         </div>
 
-        <p class="fine">예시 구성입니다. 그날 입고와 시세에 따라 달라지며, 예약 전화에서 실제 구성과 금액을 확정합니다. 시가 품목(겨울 대방어·능성어·갑오징어·전어·하모)은 그날 시세로 안내합니다. 전화 주실 때 인원, 수령 희망 시간, 숙성회·활어·반반 중 선호, 접시·보냉 박스 여부를 알려 주세요.</p>
+        <p class="guide-note">※ 어종(감성돔·줄돔 등 고급 어종 위주)과 대물 구성에 따라 달라질 수 있으니, 인원수·예산만 말씀해 주시면 딱 맞춰 떠 드립니다!</p>
+
+        <div class="guide-cta">
+          <a class="btn btn-call" href="tel:061-665-3119">전화 문의 · 061-665-3119</a>
+          <a class="btn btn-kakao" href="https://pf.kakao.com/_xlxcxiDX" target="_blank" rel="noopener noreferrer">카카오톡 채널 문의 ↗</a>
+        </div>
       </div>
     </div>
   </section>
@@ -1215,140 +1318,62 @@ a.channel:active { transform: scale(0.99); }
 
 <script>
 (function () {
-  var QUOTES = {
-    '2-3': {
-      label: '2~3인',
-      plate: {
-        name: '모듬회 1접시',
-        price: '45,000원부터',
-        detail: '접시에 담아 비닐·랩으로 마무리 — 받자마자 바로 펼쳐 드시기 좋습니다.',
-        altLabel: '여유 구성',
-        alt: '모듬회 1접시 + 광어 1kg · 85,000원',
-        range: '참고 가격대 45,000원 ~ 85,000원'
-      },
-      box: {
-        name: '모듬회 1접시 (보냉 박스)',
-        price: '45,000원부터',
-        detail: '보냉 박스에 담아 이동하기 좋습니다 — 펜션·숙소·집으로 가져가실 때 좋아요.',
-        altLabel: '여유 구성',
-        alt: '모듬회 1접시 + 광어 1kg · 85,000원',
-        range: '참고 가격대 45,000원 ~ 85,000원'
-      }
-    },
-    '4': {
-      label: '4인',
-      plate: {
-        name: '모듬회 1접시',
-        price: '45,000원',
-        detail: '접시에 담아 비닐·랩으로 마무리 — 받자마자 바로 펼쳐 드시기 좋습니다.',
-        altLabel: '여유 · 특별 구성',
-        alt: '여유: 모듬회 1접시 + 광어 1kg · 85,000원 / 특별: 모듬회 1접시 + 대광어 1kg + 겨울 대방어 소분(시가) · 90,000원~',
-        range: '참고 가격대 45,000원부터 · 특별 구성 90,000원~'
-      },
-      box: {
-        name: '모듬회 1접시 (보냉 박스)',
-        price: '45,000원',
-        detail: '보냉 박스에 담아 이동하기 좋습니다 — 펜션·숙소·집으로 가져가실 때 좋아요.',
-        altLabel: '여유 · 특별 구성',
-        alt: '여유: 모듬회 1접시 + 광어 1kg · 85,000원 / 특별: 모듬회 1접시 + 대광어 1kg + 겨울 대방어 소분(시가) · 90,000원~',
-        range: '참고 가격대 45,000원부터 · 특별 구성 90,000원~'
-      }
-    },
-    '8': {
-      label: '8인',
-      plate: {
-        name: '모듬회 1접시 + 대광어 1kg + 감성돔 1kg + 아나고 1kg',
-        price: '175,000원',
-        detail: '접시에 담아 비닐·랩으로 마무리해 드립니다. 단체는 미리 전화 주시면 원하시는 시간에 맞춰 준비해 드립니다.',
-        altLabel: '기본 · 넉넉 구성',
-        alt: '기본: 모듬회 2접시 · 90,000원 / 넉넉: 모듬회 2접시 + 대광어 1kg + 감성돔 1kg + 우럭 1kg · 225,000원',
-        range: '참고 가격대 90,000원 ~ 225,000원'
-      },
-      box: {
-        name: '모듬회 1접시 + 대광어 1kg + 감성돔 1kg + 아나고 1kg',
-        price: '175,000원',
-        detail: '보냉 박스에 담아 이동하기 좋습니다. 단체는 미리 전화 주시면 원하시는 시간에 맞춰 준비해 드립니다.',
-        altLabel: '기본 · 넉넉 구성',
-        alt: '기본: 모듬회 2접시 · 90,000원 / 넉넉: 모듬회 2접시 + 대광어 1kg + 감성돔 1kg + 우럭 1kg · 225,000원',
-        range: '참고 가격대 90,000원 ~ 225,000원'
-      }
-    },
-    '10': {
-      label: '10인 이상',
-      plate: {
-        name: '모듬회 3접시 + 대광어 1kg + 감성돔 1kg + 우럭 1kg',
-        price: '270,000원',
-        detail: '접시에 담아 비닐·랩으로 마무리해 드립니다. 단체는 미리 전화 주시면 원하시는 시간에 맞춰 준비해 드립니다.',
-        altLabel: '넉넉 구성 · 시가 추가',
-        alt: '넉넉: 위 구성 + 아나고 1kg + 붕장어 1kg · 345,000원 / 겨울 대방어·새우·초밥 추가는 그날 시세 상담',
-        range: '참고 가격대 270,000원 ~ 345,000원'
-      },
-      box: {
-        name: '모듬회 3접시 + 대광어 1kg + 감성돔 1kg + 우럭 1kg',
-        price: '270,000원',
-        detail: '보냉 박스에 담아 이동하기 좋습니다. 단체는 미리 전화 주시면 원하시는 시간에 맞춰 준비해 드립니다.',
-        altLabel: '넉넉 구성 · 시가 추가',
-        alt: '넉넉: 위 구성 + 아나고 1kg + 붕장어 1kg · 345,000원 / 겨울 대방어·새우·초밥 추가는 그날 시세 상담',
-        range: '참고 가격대 270,000원 ~ 345,000원'
-      }
-    }
-  };
-
-  var PACK_LABEL = { plate: '접시 포장', box: '보냉 박스 포장' };
-  var state = { people: '4', pack: 'plate' };
+  var MIN_PEOPLE = 1;
+  var MAX_PEOPLE = 30;
+  var people = 4;
 
   var el = {
-    kicker: document.getElementById('q-kicker'),
-    name: document.getElementById('q-name'),
-    price: document.getElementById('q-price'),
-    detail: document.getElementById('q-detail'),
-    altLabel: document.getElementById('q-alt-label'),
-    alt: document.getElementById('q-alt'),
-    range: document.getElementById('q-range')
+    display: document.getElementById('people-display'),
+    minus: document.getElementById('people-minus'),
+    plus: document.getElementById('people-plus'),
+    amounts: document.querySelectorAll('.course-amount'),
+    fors: document.querySelectorAll('.course-for'),
+    quick: document.querySelectorAll('.quick-people button')
   };
 
+  function won(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원';
+  }
+
   function render() {
-    var q = QUOTES[state.people][state.pack];
-    el.kicker.textContent = QUOTES[state.people].label + ' · ' + PACK_LABEL[state.pack];
-    el.name.textContent = q.name;
-    el.price.textContent = q.price;
-    el.detail.textContent = q.detail;
-    el.altLabel.textContent = q.altLabel;
-    el.alt.textContent = q.alt;
-    el.range.textContent = q.range;
-  }
-
-  function press(groupSelector, attr, value) {
-    var buttons = document.querySelectorAll(groupSelector);
-    for (var i = 0; i < buttons.length; i++) {
-      buttons[i].setAttribute('aria-pressed', buttons[i].getAttribute(attr) === value ? 'true' : 'false');
+    el.display.textContent = people + '명';
+    for (var i = 0; i < el.amounts.length; i++) {
+      var rate = parseInt(el.amounts[i].getAttribute('data-rate'), 10);
+      el.amounts[i].textContent = won(rate * people);
     }
+    for (var j = 0; j < el.fors.length; j++) {
+      el.fors[j].textContent = people + '명이면';
+    }
+    for (var k = 0; k < el.quick.length; k++) {
+      var quickPeople = parseInt(el.quick[k].getAttribute('data-people'), 10);
+      el.quick[k].setAttribute('aria-pressed', quickPeople === people ? 'true' : 'false');
+    }
+    el.minus.disabled = people <= MIN_PEOPLE;
+    el.plus.disabled = people >= MAX_PEOPLE;
   }
 
-  var peopleButtons = document.querySelectorAll('[data-people]');
-  for (var i = 0; i < peopleButtons.length; i++) {
-    peopleButtons[i].addEventListener('click', function () {
-      state.people = this.getAttribute('data-people');
-      press('[data-people]', 'data-people', state.people);
-      render();
-    });
+  function setPeople(n) {
+    people = Math.min(MAX_PEOPLE, Math.max(MIN_PEOPLE, n));
+    render();
   }
 
-  var packButtons = document.querySelectorAll('[data-pack]');
-  for (var j = 0; j < packButtons.length; j++) {
-    packButtons[j].addEventListener('click', function () {
-      state.pack = this.getAttribute('data-pack');
-      press('[data-pack]', 'data-pack', state.pack);
-      render();
+  el.minus.addEventListener('click', function () { setPeople(people - 1); });
+  el.plus.addEventListener('click', function () { setPeople(people + 1); });
+
+  for (var q = 0; q < el.quick.length; q++) {
+    el.quick[q].addEventListener('click', function () {
+      setPeople(parseInt(this.getAttribute('data-people'), 10));
     });
   }
 
   var tabs = document.querySelectorAll('.tab');
   var dishes = document.querySelectorAll('.dish');
-  for (var k = 0; k < tabs.length; k++) {
-    tabs[k].addEventListener('click', function () {
+  for (var t = 0; t < tabs.length; t++) {
+    tabs[t].addEventListener('click', function () {
       var filter = this.getAttribute('data-filter');
-      press('.tab', 'data-filter', filter);
+      for (var b = 0; b < tabs.length; b++) {
+        tabs[b].setAttribute('aria-pressed', tabs[b].getAttribute('data-filter') === filter ? 'true' : 'false');
+      }
       for (var d = 0; d < dishes.length; d++) {
         var show = filter === 'all' || dishes[d].getAttribute('data-cat') === filter || (filter === 'rec' && dishes[d].getAttribute('data-rec') === 'true');
         dishes[d].hidden = !show;
