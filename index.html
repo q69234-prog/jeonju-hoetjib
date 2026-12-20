@@ -397,7 +397,7 @@ a { color: var(--link); }
 @media (min-width: 780px) {
   .member { padding-top: 28px; }
   .member-card {
-    grid-template-columns: minmax(0, 1fr) 350px;
+    grid-template-columns: minmax(0, 1fr) 400px;
     grid-template-areas:
       "title title"
       "cond action"
@@ -411,7 +411,7 @@ a { color: var(--link); }
   .member-cond { grid-area: cond; }
   .member-list { grid-area: list; }
   .member-action { grid-area: action; align-self: center; }
-  .member-cta { margin-top: 0; }
+  .member-cta { margin-top: 0; font-size: 16px; }
 }
 
 /* ───── 메뉴·가격표 ───── */
@@ -946,7 +946,7 @@ a.channel:active { transform: scale(0.99); }
 
       <div class="tabs" role="group" aria-label="메뉴 분류">
         <button type="button" class="tab" data-filter="all" aria-pressed="true">전체</button>
-        <button type="button" class="tab tab-rec" data-filter="rec" aria-pressed="false">⭐ 사장님 추천</button>
+        <button type="button" class="tab tab-rec" data-filter="rec" aria-pressed="false">★ 사장님 추천</button>
         <button type="button" class="tab" data-filter="modum" aria-pressed="false">모듬</button>
         <button type="button" class="tab" data-filter="hwal" aria-pressed="false">활어 1kg</button>
         <button type="button" class="tab" data-filter="season" aria-pressed="false">제철·특선</button>
