@@ -188,6 +188,27 @@ a { color: var(--link); }
   .tagline { font-size: 25px; }
 }
 
+.hero-badge {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: var(--yellow);
+  color: var(--yellow-ink);
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 19px;
+  line-height: 1.32;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 0 rgba(4, 22, 42, 0.35);
+}
+
+@media (min-width: 780px) {
+  .hero-badge { font-size: 23px; }
+}
+
 .rating {
   margin: 0;
   display: inline-flex;
@@ -1001,6 +1022,11 @@ a.channel:active { transform: scale(0.99); }
         <h1>전주횟집</h1>
       </div>
       <p class="tagline">기계 없이 손으로 직접 뜨는<br>활어·숙성회 전문</p>
+      <p class="hero-badge">
+        <span>오전 9시 오픈</span>
+        <span aria-hidden="true">·</span>
+        <span>수산시장 공영주차장 60분 무료</span>
+      </p>
       <p class="rating">
         <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#F6C324" d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.6 6.1 20.7l1.2-6.6L2.5 9.5l6.6-.9z"/></svg>
         네이버 플레이스 별점 <strong>4.97</strong>
