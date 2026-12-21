@@ -1007,6 +1007,257 @@ a.channel:active { transform: scale(0.99); }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+.emo { font-family: 'Noto Color Emoji', 'Pretendard', sans-serif; }
+.menu-pane[hidden] { display: none; }
+.tab-set { border-color: var(--yellow); }
+@media (max-width: 420px) {
+  .tabs .tab { padding: 0 11px; font-size: 14.5px; }
+}
+.set-list { display: grid; gap: 12px; }
+.set-card {
+  display: grid;
+  gap: 10px;
+  padding: 14px 14px 15px;
+  border: 2px solid var(--band);
+  border-radius: 16px;
+  background: var(--panel);
+}
+.set-card.set-rec { border-color: var(--yellow); box-shadow: var(--shadow); }
+.set-head { display: grid; gap: 2px; }
+.set-name {
+  margin: 0;
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.25;
+  color: var(--title);
+}
+.set-desc { margin: 0; font-size: 14px; font-weight: 700; color: var(--soft); line-height: 1.4; }
+.set-desc b { color: var(--band); font-weight: 800; }
+.price-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.price-row.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.p-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 9px 4px 8px;
+  border-radius: 12px;
+  background: var(--chip-bg);
+  min-width: 0;
+  text-align: center;
+}
+.set-rec .p-item { background: var(--yellow); }
+.p-for { font-size: 14px; font-weight: 800; line-height: 1.25; color: var(--ink); white-space: nowrap; }
+.p-for .p-gram { display: block; font-size: 12px; font-weight: 700; color: var(--soft); }
+.set-rec .p-for { color: var(--yellow-ink); }
+.set-rec .p-for .p-gram { color: var(--yellow-ink); opacity: 0.8; }
+.p-price {
+  font-size: 18.5px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--band);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.set-rec .p-price { color: var(--yellow-ink); }
+@media (min-width: 780px) {
+  .set-name { font-size: 26px; }
+  .set-desc { font-size: 15.5px; }
+  .p-item { padding: 12px 10px; }
+  .p-for { font-size: 16px; }
+  .p-for .p-gram { font-size: 13px; }
+  .p-price { font-size: 24px; }
+}
+.set-info {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 2px solid var(--line);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.set-info strong { color: var(--band); font-weight: 800; }
+.no-veg {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 7px;
+  border-radius: 6px;
+  background: #B3261E;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.scale-banner {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--band);
+  color: var(--yellow);
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 17px;
+  line-height: 1.4;
+  text-align: center;
+}
+.pane-note {
+  margin: 10px 0 0;
+  padding: 0 2px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  font-weight: 600;
+  color: var(--soft);
+}
+
+
+/* ───── 2026-12-21 정액제 개편: 온라인 주문(정액 세트) / 매장 방문(어종 선택 1kg) ───── */
+.hero-deliv {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 8px 16px 9px;
+  border-radius: 15px;
+  background: #D7263D;
+  color: #FFFFFF;
+  border: 3px solid #FFD84D;
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  line-height: 1.28;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 0 rgba(4, 22, 42, 0.35);
+}
+.hero-deliv .hd-kicker { font-size: 17px; color: #FFFFFF; white-space: nowrap; }
+.hero-deliv .hd-main { font-size: 25px; color: #FFFFFF; white-space: nowrap; }
+.hero-deliv .hd-main .hd-sub { font-size: 15px; color: #FFE066; }
+.hero-deliv .hd-cond { font-size: 14.5px; color: #FFE066; white-space: nowrap; }
+@media (min-width: 780px) {
+  .hero-deliv { padding: 10px 20px 11px; }
+  .hero-deliv .hd-kicker { font-size: 19px; }
+  .hero-deliv .hd-main { font-size: 30px; }
+  .hero-deliv .hd-main .hd-sub { font-size: 17px; }
+  .hero-deliv .hd-cond { font-size: 16.5px; }
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  overflow: visible;
+  padding: 2px 2px 8px;
+  margin: 0 -2px 10px;
+}
+.tabs .tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-height: 58px;
+  padding: 7px 8px;
+  white-space: normal;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+.tabs .tab .tab-l1 { font-size: 14.5px; font-weight: 800; white-space: nowrap; }
+.tabs .tab .tab-l2 { font-size: 11.5px; font-weight: 700; }
+.tabs .tab[aria-pressed="false"] .tab-em { color: #C81E33; font-weight: 800; }
+.tabs .tab.tab-store { border-color: var(--yellow); }
+.tabs .tab.tab-store[aria-pressed="true"] { border-color: var(--band); }
+@media (min-width: 780px) {
+  .tabs .tab { flex-direction: row; gap: 8px; min-height: 52px; padding: 8px 12px; }
+  .tabs .tab .tab-l1 { font-size: 17px; }
+  .tabs .tab .tab-l2 { font-size: 13.5px; }
+}
+
+.deliv-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  margin: 0 0 12px;
+  padding: 9px 14px 10px;
+  border-radius: 14px;
+  background: #D7263D;
+  color: #FFFFFF;
+  border: 3px solid #FFD84D;
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  line-height: 1.28;
+  letter-spacing: 0.01em;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.deliv-banner .db-kicker { font-size: 17px; color: #FFFFFF; white-space: nowrap; }
+.deliv-banner .db-main { font-size: 26px; color: #FFFFFF; white-space: nowrap; }
+.deliv-banner .db-main .db-sub { font-size: 15px; color: #FFE066; }
+.deliv-banner .db-cond { font-size: 14.5px; color: #FFE066; white-space: nowrap; }
+@media (min-width: 780px) {
+  .deliv-banner { padding: 11px 16px 12px; }
+  .deliv-banner .db-kicker { font-size: 19px; }
+  .deliv-banner .db-main { font-size: 30px; }
+  .deliv-banner .db-main .db-sub { font-size: 17px; }
+  .deliv-banner .db-cond { font-size: 16.5px; }
+}
+
+.store-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin: 0 0 12px;
+  padding: 10px 14px 11px;
+  border-radius: 14px;
+  background: var(--band);
+  color: #F7FAFD;
+  border: 3px solid var(--yellow);
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  line-height: 1.32;
+  letter-spacing: 0.01em;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.store-banner .sb-kicker { font-size: 17px; color: #FFFFFF; white-space: nowrap; }
+.store-banner .sb-main { font-size: 18px; color: var(--yellow); }
+.store-banner .sb-desc {
+  margin-top: 2px;
+  font-family: 'Pretendard', -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: rgba(247, 250, 253, 0.92);
+}
+@media (min-width: 780px) {
+  .store-banner { padding: 12px 16px 13px; }
+  .store-banner .sb-kicker { font-size: 19px; }
+  .store-banner .sb-main { font-size: 22px; }
+  .store-banner .sb-desc { font-size: 14.5px; }
+}
+.set-note {
+  margin: 0;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: var(--chip-bg);
+  color: var(--chip-ink);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.set-card.set-rec .set-note { background: var(--chip-bg); }
+.set-info a { font-weight: 800; }
+.tabs .tab .tab-l1 { white-space: normal; word-break: keep-all; }
+@media (max-width: 420px) {
+  .tabs .tab { padding: 7px 5px; }
+  .tabs .tab .tab-l1 { font-size: 13px; }
+  .tabs .tab .tab-l2 { font-size: 11px; }
+}
 </style>
 </head>
 <body>
@@ -1021,10 +1272,13 @@ a.channel:active { transform: scale(0.99); }
         <span class="sign-place">여수수산시장</span>
         <h1>전주횟집</h1>
       </div>
-      <p class="tagline">기계 없이 손으로 직접 뜨는<br>활어·숙성회 전문</p>
+      <p class="tagline">활어·숙성회 전문<br>아침 9시 오픈</p>
+      <p class="hero-deliv">
+        <span class="hd-kicker"><span class="emo" aria-hidden="true">🚚</span> 온라인 주문 · 정액 세트</span>
+        <span class="hd-main">상시 주문 접수 <span class="hd-sub">(손질 후 순살 기준)</span></span>
+        <span class="hd-cond">배달: 여수 시내 최소 주문 40,000원</span>
+      </p>
       <p class="hero-badge">
-        <span>오전 9시 오픈</span>
-        <span aria-hidden="true">·</span>
         <span>수산시장 공영주차장 60분 무료</span>
       </p>
       <p class="rating">
@@ -1066,139 +1320,172 @@ a.channel:active { transform: scale(0.99); }
     <div class="wrap">
       <div class="sec-head">
         <h2>메뉴 · 가격표</h2>
-        <p class="sec-sub">2026-12-20 사장님 확인 가격 기준 · 시가 품목은 전화로 확인해 주세요</p>
+        <p class="sec-sub"><strong>온라인 주문은 <strong>정액 세트</strong></strong>(상시 주문 · 손질 후 순살 기준), <strong>매장 방문은 흥정 · 원하는 어종만 골라 담는 1kg 단품표</strong>입니다. 편한 방법으로 주문해 주세요.</p>
       </div>
 
-      <div class="tabs" role="group" aria-label="메뉴 분류">
-        <button type="button" class="tab" data-filter="all" aria-pressed="true">전체</button>
-        <button type="button" class="tab tab-rec" data-filter="rec" aria-pressed="false">★ 사장님 추천</button>
-        <button type="button" class="tab" data-filter="hwal" aria-pressed="false">활어 1kg</button>
-        <button type="button" class="tab" data-filter="season" aria-pressed="false">제철·특선</button>
+      <div class="tabs" role="group" aria-label="메뉴판 분류">
+        <button type="button" class="tab tab-set" data-filter="set" aria-pressed="true">
+          <span class="tab-l1"><span class="emo" aria-hidden="true">🚚</span> 온라인 주문 · 정액 세트</span>
+          <span class="tab-l2">상시 주문 · 손질 후 순살 기준</span>
+        </button>
+        <button type="button" class="tab tab-store" data-filter="hwal" aria-pressed="false">
+          <span class="tab-l1"><span class="emo" aria-hidden="true">🐟</span> 매장 방문 손님용</span>
+          <span class="tab-l2">(흥정 · 어종 선택 1kg)</span>
+        </button>
       </div>
 
-      <div class="menu-board">
-        <ul class="menu-list" id="menu-list">
-          <li class="dish" data-cat="hwal">
+      <div class="menu-pane" data-pane="set">
+        <div class="deliv-banner">
+          <span class="db-kicker"><span class="emo" aria-hidden="true">🚚</span> 온라인 주문 · 정액 세트</span>
+          <span class="db-main">상시 주문 접수 <span class="db-sub">(손질 후 순살 기준)</span></span>
+          <span class="db-cond">배달: 여수 시내 최소 주문 40,000원</span>
+        </div>
+        <div class="set-list">
+          <article class="set-card set-rec">
+            <div class="set-head">
+              <h3 class="set-name">활어 세트</h3>
+              <p class="set-desc"><b>4어종 이상 랜덤</b> · 수조 상황에 따라 구성</p>
+            </div>
+            <div class="price-row">
+              <div class="p-item"><span class="p-for">2인<span class="p-gram">400g</span></span><span class="p-price">45,000원</span></div>
+              <div class="p-item"><span class="p-for">3인<span class="p-gram">600g</span></span><span class="p-price">65,000원</span></div>
+              <div class="p-item"><span class="p-for">4인<span class="p-gram">800g</span></span><span class="p-price">85,000원</span></div>
+            </div>
+            <p class="set-note"><span class="emo" aria-hidden="true">🐟</span> 주문 전 그날 수조의 구성 어종을 먼저 안내해 드립니다.</p>
+          </article>
+
+          <article class="set-card">
+            <div class="set-head">
+              <h3 class="set-name">방어+활어 세트</h3>
+              <p class="set-desc"><b>방어 반 + 활어 반</b> · 활어 부분은 4어종 이상 랜덤</p>
+            </div>
+            <div class="price-row">
+              <div class="p-item"><span class="p-for">2인<span class="p-gram">400g</span></span><span class="p-price">50,000원</span></div>
+              <div class="p-item"><span class="p-for">3인<span class="p-gram">600g</span></span><span class="p-price">74,000원</span></div>
+              <div class="p-item"><span class="p-for">4인<span class="p-gram">800g</span></span><span class="p-price">97,000원</span></div>
+            </div>
+            <p class="set-note"><span class="emo" aria-hidden="true">🐟</span> 주문 전 그날 수조의 구성 어종을 먼저 안내해 드립니다.</p>
+          </article>
+
+          <article class="set-card">
+            <div class="set-head">
+              <h3 class="set-name">단품 방어회</h3>
+              <p class="set-desc">방어회 단품 · 손질 후 순살 기준</p>
+            </div>
+            <div class="price-row two">
+              <div class="p-item"><span class="p-for">소 <span class="p-gram">2~3인</span></span><span class="p-price">59,000원</span></div>
+              <div class="p-item"><span class="p-for">중 <span class="p-gram">3~4인</span></span><span class="p-price">93,000원</span></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="set-info">
+          <p style="margin:0"><strong>기본 제공</strong> 김 · 락교 · 초생강 · 백김치 · 초장 · 간장 · 와사비 <span class="no-veg">야채 미제공</span></p>
+          <p style="margin:8px 0 0"><strong>주문 · 문의</strong> 전화 <a href="tel:061-665-3119">061-665-3119</a> · 카카오톡 채널 '여수수산시장 전주횟집'</p>
+          <p style="margin:8px 0 0"><strong>배달</strong> 여수 시내 최소 주문 40,000원 · 배달비 3,000원 · 55,000원 이상 전화 주문 시 배달비 무료 · 여천·웅천·둔덕·돌산 추가금</p>
+        </div>
+
+        <div class="scale-banner"><span class="emo">📞</span> 전화 주문 시 신청하면 수족관 고기 저울 달아 사진 인증 가능</div>
+        <p class="pane-note">※ 손질 후 순살 g 기준 · 상시 온라인 주문 · 그날 수조 상황과 시세에 따라 어종 구성이 달라질 수 있습니다.</p>
+      </div>
+
+      <div class="menu-pane" data-pane="hwal" hidden>
+        <div class="store-banner">
+          <span class="sb-kicker"><span class="emo" aria-hidden="true">🐟</span> 매장 방문 손님용</span>
+          <span class="sb-main">(흥정 · 어종 선택 1kg)</span>
+          <span class="sb-desc">매장을 찾아오시면 원하는 어종만 골라 담고 흥정하시는 1kg 메뉴판입니다.</span>
+        </div>
+        <div class="menu-board">
+          <ul class="menu-list" id="menu-list">
+          <li class="dish">
             <div class="dish-info">
               <p class="dish-name">대광어 1kg</p>
               <p class="dish-meta">국내산</p>
             </div>
             <p class="dish-price">45,000원</p>
           </li>
-          <li class="dish" data-cat="hwal">
+          <li class="dish">
             <div class="dish-info">
               <p class="dish-name">광어 1kg</p>
               <p class="dish-meta">국내산</p>
             </div>
             <p class="dish-price">40,000원</p>
           </li>
-          <li class="dish" data-cat="hwal">
+          <li class="dish">
             <div class="dish-info">
               <p class="dish-name">농어 1kg</p>
               <p class="dish-meta">국내산 / 중국산</p>
             </div>
             <p class="dish-price">40,000원</p>
           </li>
-          <li class="dish" data-cat="hwal" data-rec="true">
+          <li class="dish">
             <div class="dish-info">
               <p class="dish-name">감성돔 1kg <span class="tag tag-rec">사장님 추천</span></p>
               <p class="dish-meta">국내산</p>
             </div>
             <p class="dish-price">50,000원</p>
           </li>
-          <li class="dish" data-cat="hwal">
+          <li class="dish">
             <div class="dish-info">
               <p class="dish-name">줄돔 1kg</p>
               <p class="dish-meta">국내산</p>
             </div>
             <p class="dish-price">60,000원</p>
           </li>
-          <li class="dish" data-cat="hwal" data-rec="true">
+          <li class="dish">
             <div class="dish-info">
               <p class="dish-name">참돔 1kg <span class="tag tag-rec">사장님 추천</span></p>
               <p class="dish-meta">원산지 매장 표시</p>
             </div>
             <p class="dish-price">40,000원</p>
           </li>
-          <li class="dish" data-cat="hwal">
+          <li class="dish">
             <div class="dish-info">
               <p class="dish-name">우럭 1kg</p>
               <p class="dish-meta">국내산</p>
             </div>
             <p class="dish-price">40,000원</p>
           </li>
-          <li class="dish" data-cat="hwal">
+          <li class="dish">
             <div class="dish-info">
               <p class="dish-name">도다리 1kg</p>
               <p class="dish-meta">국내산</p>
             </div>
             <p class="dish-price">40,000원</p>
           </li>
-          <li class="dish" data-cat="hwal" data-rec="true">
+          <li class="dish">
             <div class="dish-info">
               <p class="dish-name">참숭어 1kg <span class="tag tag-rec">사장님 추천</span></p>
               <p class="dish-meta">국내산</p>
             </div>
             <p class="dish-price">40,000원</p>
           </li>
-          <li class="dish" data-cat="hwal">
+          <li class="dish">
             <div class="dish-info">
               <p class="dish-name">쥐치 1kg</p>
               <p class="dish-meta">국내산</p>
             </div>
             <p class="dish-price">40,000원</p>
           </li>
-          <li class="dish" data-cat="hwal">
+          <li class="dish">
             <div class="dish-info">
               <p class="dish-name">붕장어 1kg</p>
               <p class="dish-meta">국내산</p>
             </div>
             <p class="dish-price">40,000원</p>
           </li>
-          <li class="dish" data-cat="hwal">
+          <li class="dish">
             <div class="dish-info">
               <p class="dish-name">아나고 1kg</p>
               <p class="dish-meta">국내산</p>
             </div>
             <p class="dish-price">35,000원</p>
           </li>
-          <li class="dish" data-cat="season">
-            <div class="dish-info">
-              <p class="dish-name">겨울 대방어 <span class="tag tag-rec">제철</span></p>
-              <p class="dish-meta">원산지 매장 표시 · 겨울 제철</p>
-            </div>
-            <p class="dish-price is-market">시가<span>전화 문의</span></p>
-          </li>
-          <li class="dish" data-cat="season">
-            <div class="dish-info">
-              <p class="dish-name">능성어(다금바리) 1kg</p>
-              <p class="dish-meta">국내산</p>
-            </div>
-            <p class="dish-price is-market">시가<span>전화 문의</span></p>
-          </li>
-          <li class="dish" data-cat="season">
-            <div class="dish-info">
-              <p class="dish-name">갑오징어</p>
-              <p class="dish-meta">국내산</p>
-            </div>
-            <p class="dish-price is-market">시가<span>전화 문의</span></p>
-          </li>
-          <li class="dish" data-cat="season">
-            <div class="dish-info">
-              <p class="dish-name">전어</p>
-              <p class="dish-meta">국내산</p>
-            </div>
-            <p class="dish-price is-market">시가<span>전화 문의</span></p>
-          </li>
-          <li class="dish" data-cat="season">
-            <div class="dish-info">
-              <p class="dish-name">하모 1kg</p>
-              <p class="dish-meta">국내산</p>
-            </div>
-            <p class="dish-price is-market">시가<span>전화 문의</span></p>
-          </li>
-        </ul>
-        <p class="board-note">가격은 2026-12-20 사장님 확인 기준이며, 그날 입고와 시세에 따라 달라질 수 있습니다.</p>
+          </ul>
+          <p class="board-note">가격은 2026-12-20 사장님 확인 기준이며, 그날 입고와 시세에 따라 달라질 수 있습니다. 원산지는 어종별로 매장에 표시합니다.</p>
+        </div>
+        <div class="scale-banner"><span class="emo">📞</span> 전화 주문 시 신청하면 수족관 고기 저울 달아 사진 인증 가능</div>
+        <p class="pane-note">※ 제철·특선(겨울 대방어 · 능성어(다금바리) · 갑오징어 · 전어 · 하모)은 시가 · 전화 문의</p>
       </div>
     </div>
   </section>
@@ -1287,6 +1574,10 @@ a.channel:active { transform: scale(0.99); }
             <span class="info-v">여수수산시장 공영주차장<br>최초 60분 무료 (이후 60분당 1,000원, 최대 3,000원)</span>
           </div>
           <div class="info-row">
+            <span class="info-k">원산지</span>
+            <span class="info-v">어종별 매장 표시 (국내산 · 농어 국내산/중국산)</span>
+          </div>
+          <div class="info-row">
             <span class="info-k">결제 수단</span>
             <span class="info-v">온누리상품권 · 여수사랑상품권 · 제로페이 · 신용카드 · 현금</span>
           </div>
@@ -1333,6 +1624,7 @@ a.channel:active { transform: scale(0.99); }
     <p class="foot-name">여수수산시장 전주횟집</p>
     <p>전남 여수시 여객선터미널길 24 (여수수산시장 안) · <a href="tel:061-665-3119">061-665-3119</a></p>
     <p>09:00 ~ 20:00 (매월 둘째·넷째 주 화요일 휴무)</p>
+    <p>원산지: 어종별 매장 표시 (국내산 · 농어 국내산/중국산)</p>
   </div>
 </footer>
 
@@ -1391,16 +1683,15 @@ a.channel:active { transform: scale(0.99); }
   }
 
   var tabs = document.querySelectorAll('.tab');
-  var dishes = document.querySelectorAll('.dish');
+  var panes = document.querySelectorAll('.menu-pane');
   for (var t = 0; t < tabs.length; t++) {
     tabs[t].addEventListener('click', function () {
       var filter = this.getAttribute('data-filter');
       for (var b = 0; b < tabs.length; b++) {
         tabs[b].setAttribute('aria-pressed', tabs[b].getAttribute('data-filter') === filter ? 'true' : 'false');
       }
-      for (var d = 0; d < dishes.length; d++) {
-        var show = filter === 'all' || dishes[d].getAttribute('data-cat') === filter || (filter === 'rec' && dishes[d].getAttribute('data-rec') === 'true');
-        dishes[d].hidden = !show;
+      for (var p = 0; p < panes.length; p++) {
+        panes[p].hidden = panes[p].getAttribute('data-pane') !== filter;
       }
     });
   }
