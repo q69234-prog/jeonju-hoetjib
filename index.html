@@ -1309,6 +1309,8 @@ a.channel:active { transform: scale(0.99); }
   text-align: center;
 }
 .single-fish { font-size: 15px; font-weight: 800; line-height: 1.25; color: var(--ink); white-space: nowrap; }
+.single-fish-long { font-size: 14px; letter-spacing: -0.02em; }
+.single-alias { font-size: 10.5px; font-weight: 800; color: var(--soft); letter-spacing: -0.02em; }
 .single-price {
   font-size: 16.5px;
   font-weight: 800;
@@ -1325,9 +1327,11 @@ a.channel:active { transform: scale(0.99); }
   .single-card { padding: 18px; }
   .single-name { font-size: 26px; }
   .single-desc { font-size: 15.5px; }
-  .single-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+  .single-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; }
   .single-item { padding: 12px 4px 11px; }
   .single-fish { font-size: 17px; }
+  .single-fish-long { font-size: 16px; }
+  .single-alias { font-size: 12.5px; }
   .single-price { font-size: 20px; }
 }
 .deliv-banner .db-cond { white-space: normal; }
@@ -1350,7 +1354,7 @@ a.channel:active { transform: scale(0.99); }
       <p class="hero-deliv">
         <span class="hd-kicker"><span class="emo" aria-hidden="true">🚚</span> 온라인 주문 · 정액 세트</span>
         <span class="hd-main">상시 주문 접수 <span class="hd-sub">(손질 후 순살 기준)</span></span>
-        <span class="hd-cond">배달: 여수 시내 최소 주문 40,000원 · 배달비 3,000원 (55,000원 이상 전화 주문 시 무료)</span>
+        <span class="hd-cond">배달: 여수 시내 최소 주문 40,000원 · 배달비 3,000원 (55,000원 이상 전화 주문 시 무료 · 여천·웅천·돌산은 기본 배달료 있습니다 · 둔덕 등 추가금)</span>
       </p>
       <p class="hero-badge">
         <span>수산시장 공영주차장 60분 무료</span>
@@ -1375,7 +1379,7 @@ a.channel:active { transform: scale(0.99); }
     <div class="wrap">
       <div class="member-card">
         <h2 class="member-title"><span class="gift" aria-hidden="true">🎁</span> 단골 회원 모집 · 첫 친구 추가 10,000원 할인 <span class="member-only">매장 방문 · 배달 모두 적용</span></h2>
-        <p class="member-cond">(1회 한정 · 주문 시 추가 완료 화면 제시(배달 주문은 전달) · 배달 주문은 배달비 별도)</p>
+        <p class="member-cond">(1회 한정 · 주문 시 추가 완료 화면 제시(배달 주문은 전달) · 배달 주문 친구추가 10,000원 할인 적용 시 배달비 무료 중복 할인까지는 어려워 기본 배달료 3,000원 있습니다)</p>
         <ul class="member-list">
           <li>제철 대방어·특수어종 입고 소식</li>
           <li>번개 할인 · 공동 구매 알림</li>
@@ -1394,7 +1398,7 @@ a.channel:active { transform: scale(0.99); }
     <div class="wrap">
       <div class="sec-head">
         <h2>메뉴 · 가격표</h2>
-        <p class="sec-sub"><strong>온라인 주문은 <strong>정액 세트</strong></strong>(상시 주문 · 손질 후 순살 기준), <strong>매장 방문은 흥정 · 원하는 어종만 골라 담는 1kg 단품표</strong>입니다. 편한 방법으로 주문해 주세요.</p>
+        <p class="sec-sub"><strong>온라인 주문은 <strong>정액 세트</strong></strong>(상시 주문 · 손질 후 순살 기준), <strong>매장 방문은 원하는 어종만 골라 담는 1kg 단품표</strong>입니다. 편한 방법으로 주문해 주세요.</p>
       </div>
 
       <div class="tabs" role="group" aria-label="메뉴판 분류">
@@ -1404,7 +1408,7 @@ a.channel:active { transform: scale(0.99); }
         </button>
         <button type="button" class="tab tab-store" data-filter="hwal" aria-pressed="false">
           <span class="tab-l1"><span class="emo" aria-hidden="true">🐟</span> 매장 방문 손님용</span>
-          <span class="tab-l2">(흥정 · 어종 선택 1kg)</span>
+          <span class="tab-l2">(어종 선택 1kg)</span>
         </button>
       </div>
 
@@ -1412,7 +1416,7 @@ a.channel:active { transform: scale(0.99); }
         <div class="deliv-banner">
           <span class="db-kicker"><span class="emo" aria-hidden="true">🚚</span> 온라인 주문 · 정액 세트</span>
           <span class="db-main">상시 주문 접수 <span class="db-sub">(손질 후 순살 기준)</span></span>
-          <span class="db-cond">배달: 여수 시내 최소 주문 40,000원 · 배달비 3,000원 (55,000원 이상 전화 주문 시 무료)</span>
+          <span class="db-cond">배달: 여수 시내 최소 주문 40,000원 · 배달비 3,000원 (55,000원 이상 전화 주문 시 무료 · 여천·웅천·돌산은 기본 배달료 있습니다 · 둔덕 등 추가금)</span>
         </div>
         <div class="set-list">
           <article class="set-card set-rec">
@@ -1466,14 +1470,15 @@ a.channel:active { transform: scale(0.99); }
             <div class="single-item"><span class="single-fish">감성돔</span><span class="single-price">55,000원</span></div>
             <div class="single-item"><span class="single-fish">쥐치</span><span class="single-price">43,000원</span></div>
             <div class="single-item"><span class="single-fish">도다리</span><span class="single-price">44,000원</span></div>
+            <div class="single-item"><span class="single-fish single-fish-long">참숭어<span class="single-alias">(밀치)</span></span><span class="single-price">44,000원</span></div>
           </div>
         </article>
 
         <div class="set-info">
           <p style="margin:0"><strong>기본 제공</strong> 초장 · 간장 · 쌈장 · 와사비 <span class="no-veg">야채 미제공</span></p>
           <p style="margin:8px 0 0"><strong>주문 · 문의</strong> 전화 <a href="tel:061-665-3119">061-665-3119</a> · 카카오톡 채널 '여수수산시장 전주횟집'</p>
-          <p style="margin:8px 0 0"><strong>배달</strong> 여수 시내 최소 주문 40,000원 · 배달비 3,000원 · 55,000원 이상 전화 주문 시 배달비 무료 · 여천·웅천·둔덕·돌산 추가금</p>
-          <p style="margin:8px 0 0"><strong>할인 안내</strong> 카톡 첫 친구 추가 10,000원 할인은 <b>매장 방문 · 배달 주문 모두 적용</b>됩니다 (1회 한정 · 주문 시 추가 완료 화면 제시, 배달 주문은 전달). 배달 주문은 배달비 별도</p>
+          <p style="margin:8px 0 0"><strong>배달</strong> 여수 시내 최소 주문 40,000원 · 배달비 3,000원 · 55,000원 이상 전화 주문 시 배달비 무료 (여천·웅천·돌산은 기본 배달료 있습니다 · 둔덕 등 추가금)</p>
+          <p style="margin:8px 0 0"><strong>할인 안내</strong> 카톡 첫 친구 추가 10,000원 할인은 <b>매장 방문 · 배달 주문 모두 적용</b>됩니다 (1회 한정 · 주문 시 추가 완료 화면 제시, 배달 주문은 전달). 배달 주문 친구추가 10,000원 할인 적용 시 배달비 무료 중복 할인까지는 어려워 기본 배달료 3,000원 있습니다</p>
         </div>
 
         <div class="scale-banner"><span class="emo">📞</span> 전화 주문 시 신청하면 수족관 고기 저울 달아 사진 인증 가능</div>
@@ -1483,8 +1488,8 @@ a.channel:active { transform: scale(0.99); }
       <div class="menu-pane" data-pane="hwal" hidden>
         <div class="store-banner">
           <span class="sb-kicker"><span class="emo" aria-hidden="true">🐟</span> 매장 방문 손님용</span>
-          <span class="sb-main">(흥정 · 어종 선택 1kg)</span>
-          <span class="sb-desc">매장을 찾아오시면 원하는 어종만 골라 담고 흥정하시는 1kg 메뉴판입니다.</span>
+          <span class="sb-main">(어종 선택 1kg)</span>
+          <span class="sb-desc">매장을 찾아오시면 원하는 어종만 골라 담는 1kg 메뉴판입니다.</span>
         </div>
         <div class="menu-board">
           <ul class="menu-list" id="menu-list">
@@ -1658,7 +1663,7 @@ a.channel:active { transform: scale(0.99); }
           </div>
           <div class="info-row">
             <span class="info-k">배달</span>
-            <span class="info-v">여수 시내 배달 · 최소 주문 40,000원<br>배달비 3,000원 · 55,000원 이상 전화 주문 시 배달비 무료 (여천·웅천·둔덕·돌산 추가금)<br>배달 주문은 배달비 별도 · 카톡 첫 친구 추가 10,000원 할인은 매장 방문·배달 주문 모두 적용 (1회 한정)</span>
+            <span class="info-v">여수 시내 배달 · 최소 주문 40,000원<br>배달비 3,000원 · 55,000원 이상 전화 주문 시 배달비 무료 (여천·웅천·돌산은 기본 배달료 있습니다 · 둔덕 등 추가금)<br>배달 주문 친구추가 10,000원 할인 적용 시 배달비 무료 중복 할인까지는 어려워 기본 배달료 3,000원 있습니다<br>카톡 첫 친구 추가 10,000원 할인은 매장 방문·배달 주문 모두 적용 (1회 한정)</span>
           </div>
           <div class="info-row">
             <span class="info-k">주차</span>
@@ -1701,7 +1706,7 @@ a.channel:active { transform: scale(0.99); }
         <a class="channel" href="https://pf.kakao.com/_xlxcxiDX">
           <span class="channel-name">카카오톡 채널 · 단골 회원 모집</span>
           <span class="channel-id">여수수산시장 전주횟집</span>
-          <span class="channel-desc">첫 친구 추가 시 <strong>10,000원 할인</strong> (<strong>매장 방문 · 배달 주문 모두 적용</strong> · 1회 한정 · 주문 시 추가 완료 화면 제시, 배달 주문은 전달 · 배달 주문은 배달비 별도). 제철 입고 소식과 <strong>번개 할인 · 공동 구매 알림</strong>도 보내 드립니다. 검색은 '여수수산시장 전주횟집' 또는 <strong>jeonjuhoetjib</strong>.</span>
+          <span class="channel-desc">첫 친구 추가 시 <strong>10,000원 할인</strong> (<strong>매장 방문 · 배달 주문 모두 적용</strong> · 1회 한정 · 주문 시 추가 완료 화면 제시, 배달 주문은 전달). 배달 주문 친구추가 10,000원 할인 적용 시 배달비 무료 중복 할인까지는 어려워 기본 배달료 3,000원 있습니다. 제철 입고 소식과 <strong>번개 할인 · 공동 구매 알림</strong>도 보내 드립니다. 검색은 '여수수산시장 전주횟집' 또는 <strong>jeonjuhoetjib</strong>.</span>
           <span class="channel-go">카카오톡 단골 회원 가입하기 (10,000원&nbsp;할인) ↗</span>
         </a>
       </div>
