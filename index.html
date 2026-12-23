@@ -1707,7 +1707,7 @@ a.channel:active { transform: scale(0.99); }
 .ord-done { display: grid; gap: 12px; padding: 16px 14px; border-radius: 18px; border: 3px solid var(--yellow); background: var(--ground); min-width: 0; }
 .ord-done-title { margin: 0; font-family: 'Jua', 'Pretendard', sans-serif; font-weight: 400; font-size: 24px; line-height: 1.3; color: var(--title); }
 .ord-done-lead { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.5; }
-.ord-receipt { margin: 0; padding: 12px; border-radius: 12px; background: var(--panel); border: 2px solid var(--line); font-family: 'Pretendard', -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }
+.ord-receipt { margin: 0; padding: 12px; border-radius: 12px; background: var(--panel); border: 2px solid var(--line); font-family: 'Pretendard', -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); user-select: text; -webkit-user-select: text; }
 .ord-done-actions { display: grid; gap: 8px; }
 .ord-done-actions .btn { width: 100%; min-height: 50px; border-radius: 14px; font-size: 15.5px; text-align: center; line-height: 1.3; padding: 8px 12px; }
 .ord-sms { background: var(--yellow); color: var(--yellow-ink); border-color: var(--yellow); box-shadow: 0 4px 0 rgba(4, 22, 42, 0.25); }
@@ -1717,6 +1717,7 @@ a.channel:active { transform: scale(0.99); }
   .ord-done-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .ord-copy-note { margin: 0; font-size: 13.5px; font-weight: 800; line-height: 1.45; color: var(--band); }
+.ord-copy-hint { margin: 0; font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--soft); }
 
 .ord-after { display: grid; gap: 10px; min-width: 0; }
 @media (min-width: 780px) { .ord-after { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -2154,6 +2155,7 @@ a.channel:active { transform: scale(0.99); }
             <a class="btn btn-line-dark" href="tel:061-665-3119">📞 가게 전화 061-665-3119</a>
           </div>
           <p class="ord-copy-note" id="ord-copy-note" hidden>주문 내역을 복사했어요. 카카오톡 채널 '여수수산시장 전주횟집'이나 문자로 붙여넣어 보내 주세요.</p>
+          <p class="ord-copy-hint">주문 내역을 길게 눌러 직접 선택·복사할 수도 있어요.</p>
 
           <div class="ord-after">
             <div class="ord-after-card">
@@ -2881,33 +2883,37 @@ a.channel:active { transform: scale(0.99); }
 
   el.submit.addEventListener('click', submit);
 
-  function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text);
-    }
-    return new Promise(function (resolve, reject) {
-      try {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.top = '-1000px';
-        document.body.appendChild(ta);
-        ta.select();
-        var ok = document.execCommand('copy');
-        document.body.removeChild(ta);
-        if (ok) resolve(); else reject(new Error('copy failed'));
-      } catch (e) { reject(e); }
-    });
+  function setNote(msg) {
+    el.copyNote.textContent = msg;
+    el.copyNote.hidden = false;
   }
 
+  function selectReceipt() {
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(el.receipt);
+      var sel = window.getSelection ? window.getSelection() : null;
+      if (sel) { sel.removeAllRanges(); sel.addRange(range); }
+      return !!(sel && String(sel).length > 0);
+    } catch (e) { return false; }
+  }
+
+  var COPIED_MSG = '주문 내역을 복사했어요. 카카오톡 채널 \'여수수산시장 전주횟집\'이나 문자로 붙여넣어 보내 주세요.';
+  var SELECT_MSG = '주문 내역을 선택했어요. 길게 눌러 \'복사\'를 누른 뒤 문자나 카카오톡에 붙여넣어 보내 주세요.';
+  var MANUAL_MSG = '주문 내역을 길게 눌러 복사한 뒤 문자나 카카오톡에 붙여넣어 보내 주세요.';
+
   el.copy.addEventListener('click', function () {
-    copyText(el.receipt.textContent).then(function () {
-      el.copyNote.hidden = false;
-    }).catch(function () {
-      el.copyNote.hidden = false;
-      el.copyNote.textContent = '복사가 안 되면 주문 내역을 길게 눌러 직접 복사해 주세요.';
-    });
+    var text = el.receipt.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        setNote(COPIED_MSG);
+      }).catch(function () {
+        setNote(selectReceipt() ? SELECT_MSG : MANUAL_MSG);
+      });
+      return;
+    }
+    // Pickle 미니앱 화면 등 navigator.clipboard 가 없는 곳: 주문 내역을 직접 선택해 길게 눌러 복사하게 한다.
+    setNote(selectReceipt() ? SELECT_MSG : MANUAL_MSG);
   });
 
   syncFulfil();
