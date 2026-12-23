@@ -1755,15 +1755,11 @@ a.channel:active { transform: scale(0.99); }
   :root { --bm-badge-bg: #1B324B; --bm-badge-ink: #C7D7E6; --bm-divider: rgba(247, 250, 253, 0.14); --bm-accent: #1B5A9C; }
 }
 
-/* 메뉴 카드: 흰 배경 · 얇은 구분선 · 알약 탭 */
+/* 메뉴 카드: 흰 배경 · 얇은 구분선 · 일렬 메뉴 (카테고리 탭 없이 한 흐름) */
 .bm-card { background: var(--panel); border: 1px solid var(--bm-divider); border-radius: 18px; overflow: hidden; box-shadow: 0 6px 18px rgba(7, 30, 54, 0.07); }
-.bm-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 12px 14px; border-bottom: 1px solid var(--bm-divider); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-.bm-tabs::-webkit-scrollbar { display: none; }
-.bm-tab { position: relative; flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--bm-divider); background: var(--panel); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; line-height: 1; white-space: nowrap; cursor: pointer; }
-.bm-tab[aria-selected="true"] { background: var(--bm-accent); border-color: var(--bm-accent); color: #F7FAFD; font-weight: 800; }
-.bm-tab-n { position: absolute; top: -6px; right: -5px; display: inline-flex; align-items: center; justify-content: center; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px; border: 2px solid var(--panel); background: var(--yellow); color: var(--yellow-ink); font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.bm-tab-n[hidden] { display: none; }
-.bm-pane[hidden] { display: none; }
+.bm-group { border-top: 1px solid var(--bm-divider); }
+.bm-group:first-child { border-top: 0; }
+.bm-group-h { margin: 0; padding: 14px 16px 3px; font-size: 13.5px; font-weight: 800; line-height: 1.35; letter-spacing: 0.01em; color: var(--title); }
 .bm-list { list-style: none; margin: 0; padding: 0; }
 .bm-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px; padding: 13px 14px 13px 16px; border-top: 1px solid var(--bm-divider); }
 .bm-item:first-child { border-top: 0; }
@@ -1917,12 +1913,8 @@ body.sheet-open { overflow: hidden; }
       </div>
 
       <div class="bm-card" id="bm-menu">
-        <div class="bm-tabs" role="tablist" aria-label="메뉴 분류">
-          <button type="button" class="bm-tab" role="tab" id="bm-tab-set" aria-controls="bm-pane-set" aria-selected="true" data-cat="set">인기 세트 <span class="bm-tab-n" data-tab-n="set" hidden>0</span></button>
-          <button type="button" class="bm-tab" role="tab" id="bm-tab-bangeo" aria-controls="bm-pane-bangeo" aria-selected="false" data-cat="bangeo">단품 방어회 <span class="bm-tab-n" data-tab-n="bangeo" hidden>0</span></button>
-          <button type="button" class="bm-tab" role="tab" id="bm-tab-single" aria-controls="bm-pane-single" aria-selected="false" data-cat="single">단품 회 8종 <span class="bm-tab-n" data-tab-n="single" hidden>0</span></button>
-        </div>
-        <div class="bm-pane" id="bm-pane-set" role="tabpanel" aria-labelledby="bm-tab-set" data-pane="set">
+        <section class="bm-group" id="bm-group-set" aria-labelledby="bm-grp-set">
+          <h3 class="bm-group-h" id="bm-grp-set">인기 세트</h3>
           <ul class="bm-list">
             <li class="bm-item" data-id="hwal-2" data-name="활어 세트 2인 400g" data-cat="set" data-price="45000">
               <div class="bm-info">
@@ -2021,8 +2013,9 @@ body.sheet-open { overflow: hidden; }
               </div>
             </li>
           </ul>
-        </div>
-        <div class="bm-pane" id="bm-pane-bangeo" role="tabpanel" aria-labelledby="bm-tab-bangeo" data-pane="bangeo" hidden>
+        </section>
+        <section class="bm-group" id="bm-group-bangeo" aria-labelledby="bm-grp-bangeo">
+          <h3 class="bm-group-h" id="bm-grp-bangeo">단품 방어회</h3>
           <ul class="bm-list">
             <li class="bm-item" data-id="bangeo-s" data-name="단품 방어회 소 2~3인" data-cat="bangeo" data-price="49000">
               <div class="bm-info">
@@ -2057,8 +2050,9 @@ body.sheet-open { overflow: hidden; }
               </div>
             </li>
           </ul>
-        </div>
-        <div class="bm-pane" id="bm-pane-single" role="tabpanel" aria-labelledby="bm-tab-single" data-pane="single" hidden>
+        </section>
+        <section class="bm-group" id="bm-group-single" aria-labelledby="bm-grp-single">
+          <h3 class="bm-group-h" id="bm-grp-single">단품 회 8종</h3>
           <ul class="bm-list">
             <li class="bm-item" data-id="single-gwangeo" data-name="단품 회 광어" data-cat="single" data-price="48000">
               <div class="bm-info">
@@ -2189,7 +2183,7 @@ body.sheet-open { overflow: hidden; }
               </div>
             </li>
           </ul>
-        </div>
+        </section>
         <p class="bm-note">기본 제공: 초장 · 간장 · 와사비 · 쌈장 (쌈채소 미제공) · 그날 수조 상황에 따라 어종 구성이 달라질 수 있어요.</p>
       </div>
 
@@ -2850,7 +2844,6 @@ body.sheet-open { overflow: hidden; }
     return {
       id: li.getAttribute('data-id'),
       name: li.getAttribute('data-name'),
-      cat: li.getAttribute('data-cat'),
       price: parseInt(li.getAttribute('data-price'), 10),
       el: li
     };
@@ -2882,17 +2875,6 @@ body.sheet-open { overflow: hidden; }
   function selectedRadio(list, fallback) {
     for (var i = 0; i < list.length; i++) { if (list[i].checked) return list[i].value; }
     return fallback;
-  }
-
-  /* 카테고리 알약 탭 */
-  var tabs = document.querySelectorAll('.bm-tab');
-  var panes = document.querySelectorAll('.bm-pane');
-  for (var t = 0; t < tabs.length; t++) {
-    tabs[t].addEventListener('click', function () {
-      var cat = this.getAttribute('data-cat');
-      for (var a = 0; a < tabs.length; a++) tabs[a].setAttribute('aria-selected', tabs[a].getAttribute('data-cat') === cat ? 'true' : 'false');
-      for (var b = 0; b < panes.length; b++) panes[b].hidden = panes[b].getAttribute('data-pane') !== cat;
-    });
   }
 
   function calc() {
@@ -2944,17 +2926,6 @@ body.sheet-open { overflow: hidden; }
     }
   }
 
-  function renderTabCounts() {
-    var sums = {};
-    items.forEach(function (it) { if (qty[it.id] > 0) sums[it.cat] = (sums[it.cat] || 0) + qty[it.id]; });
-    var badges = document.querySelectorAll('[data-tab-n]');
-    for (var i = 0; i < badges.length; i++) {
-      var n = sums[badges[i].getAttribute('data-tab-n')] || 0;
-      badges[i].textContent = String(n);
-      badges[i].hidden = n === 0;
-    }
-  }
-
   function renderSheet() {
     var c = calc();
     el.subtotal.textContent = KRW(c.subtotal);
@@ -2992,7 +2963,6 @@ body.sheet-open { overflow: hidden; }
       if (box) box.hidden = qty[id] <= 0;
     });
     hideDone();
-    renderTabCounts();
     renderCartBar();
     if (!el.backdrop.hidden) renderSheet();
   }
@@ -3197,7 +3167,6 @@ body.sheet-open { overflow: hidden; }
 
   syncFulfil();
   syncPay();
-  renderTabCounts();
   renderCartBar();
   renderSheet();
 })();
