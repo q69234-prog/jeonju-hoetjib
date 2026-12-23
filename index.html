@@ -1748,6 +1748,120 @@ a.channel:active { transform: scale(0.99); }
 @media (min-width: 780px) {
   .callbar .callbar-btn { flex: 0 1 auto; padding: 6px 22px; }
 }
+
+/* BM-UI-START 2026-12-24 배민 스타일 초간략 주문 UI */
+:root { --bm-badge-bg: #ECEFF3; --bm-badge-ink: #465666; --bm-divider: rgba(11, 59, 104, 0.12); --bm-accent: #0B3B68; }
+@media (prefers-color-scheme: dark) {
+  :root { --bm-badge-bg: #1B324B; --bm-badge-ink: #C7D7E6; --bm-divider: rgba(247, 250, 253, 0.14); --bm-accent: #1B5A9C; }
+}
+
+/* 메뉴 카드: 흰 배경 · 얇은 구분선 · 알약 탭 */
+.bm-card { background: var(--panel); border: 1px solid var(--bm-divider); border-radius: 18px; overflow: hidden; box-shadow: 0 6px 18px rgba(7, 30, 54, 0.07); }
+.bm-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 12px 14px; border-bottom: 1px solid var(--bm-divider); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.bm-tabs::-webkit-scrollbar { display: none; }
+.bm-tab { position: relative; flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--bm-divider); background: var(--panel); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; line-height: 1; white-space: nowrap; cursor: pointer; }
+.bm-tab[aria-selected="true"] { background: var(--bm-accent); border-color: var(--bm-accent); color: #F7FAFD; font-weight: 800; }
+.bm-tab-n { position: absolute; top: -6px; right: -5px; display: inline-flex; align-items: center; justify-content: center; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px; border: 2px solid var(--panel); background: var(--yellow); color: var(--yellow-ink); font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.bm-tab-n[hidden] { display: none; }
+.bm-pane[hidden] { display: none; }
+.bm-list { list-style: none; margin: 0; padding: 0; }
+.bm-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px; padding: 13px 14px 13px 16px; border-top: 1px solid var(--bm-divider); }
+.bm-item:first-child { border-top: 0; }
+.bm-info { min-width: 0; }
+.bm-badge { display: inline-block; margin: 0 0 3px; padding: 1px 7px; border-radius: 6px; background: var(--bm-badge-bg); color: var(--bm-badge-ink); font-size: 11.5px; font-weight: 700; line-height: 1.5; }
+.bm-name { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.3; color: var(--ink); letter-spacing: -0.01em; }
+.bm-for { margin-left: 4px; font-size: 13px; font-weight: 600; color: var(--soft); }
+.bm-desc { margin: 2px 0 0; font-size: 13px; font-weight: 500; line-height: 1.4; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bm-price { margin: 5px 0 0; font-size: 16px; font-weight: 800; line-height: 1.3; color: var(--ink); font-variant-numeric: tabular-nums; }
+.bm-price-note { margin-left: 4px; font-size: 11.5px; font-weight: 600; color: var(--soft); }
+.bm-action { flex: 0 0 auto; }
+.bm-add { min-width: 78px; min-height: 40px; padding: 0 12px; border-radius: 10px; border: 1.5px solid var(--link); background: var(--panel); color: var(--link); font: inherit; font-size: 14px; font-weight: 800; line-height: 1; cursor: pointer; white-space: nowrap; }
+.bm-add:active { background: var(--chip-bg); }
+.bm-add[hidden] { display: none; }
+.bm-qty { display: inline-flex; align-items: stretch; border: 1.5px solid var(--link); border-radius: 10px; overflow: hidden; background: var(--panel); }
+.bm-qty[hidden] { display: none; }
+.bm-qty-btn { width: 36px; min-height: 40px; padding: 0; border: 0; background: var(--panel); color: var(--link); font: inherit; font-size: 20px; font-weight: 700; line-height: 1; cursor: pointer; }
+.bm-qty-btn:active { background: var(--chip-bg); }
+.bm-qty-num { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; padding: 0 2px; font-size: 15px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+.bm-note { margin: 0; padding: 11px 16px 12px; border-top: 1px solid var(--bm-divider); font-size: 12.5px; line-height: 1.5; color: var(--soft); }
+
+/* 하단 고정 장바구니 바 */
+.cartbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; align-items: center; gap: 8px; min-height: 60px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: var(--yellow); color: var(--yellow-ink); box-shadow: 0 -2px 12px rgba(7, 30, 54, 0.18); }
+.cartbar [hidden] { display: none !important; }
+.cartbar-main { flex: 1 1 auto; min-width: 0; min-height: 44px; display: flex; align-items: center; padding: 4px 6px; border: 0; background: transparent; color: inherit; font: inherit; font-size: 15.5px; font-weight: 800; text-align: left; cursor: pointer; }
+.cartbar-label { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.cartbar-empty-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cartbar-call { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 13px; border-radius: 12px; border: 2px solid var(--band); color: var(--yellow-ink); font-size: 14.5px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.cartbar.is-filled { background: var(--bm-accent); color: #F7FAFD; }
+.cartbar-count { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 8px; border-radius: 999px; background: var(--yellow); color: var(--yellow-ink); font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.cartbar-sep { opacity: 0.55; }
+.cartbar-sum-label { font-size: 14.5px; font-weight: 700; color: rgba(247, 250, 253, 0.9); }
+.cartbar-total { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cartbar-go { flex: 0 0 auto; min-height: 46px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--yellow); color: var(--yellow-ink); font: inherit; font-size: 15.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+.cartbar-go:active { background: #E7B416; }
+
+/* 주문서 바텀시트 */
+body.sheet-open { overflow: hidden; }
+.sheet-backdrop { position: fixed; inset: 0; z-index: 100; display: flex; align-items: flex-end; justify-content: center; background: rgba(4, 22, 42, 0.55); }
+.sheet-backdrop[hidden] { display: none; }
+.sheet { width: 100%; max-width: 520px; max-height: 92vh; max-height: 92dvh; display: flex; flex-direction: column; background: var(--panel); color: var(--ink); border-radius: 20px 20px 0 0; overflow: hidden; box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.28); }
+.sheet:focus { outline: none; }
+.sheet [hidden] { display: none !important; }
+@media (min-width: 780px) { .sheet-backdrop { align-items: center; padding: 20px; } .sheet { border-radius: 20px; max-height: 88vh; } }
+.sheet-top { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 10px 18px; border-bottom: 1px solid var(--bm-divider); }
+.sheet-title { margin: 0; font-size: 18px; font-weight: 800; line-height: 1.3; color: var(--title); }
+.sheet-close { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--ink); font-size: 19px; line-height: 1; cursor: pointer; }
+.sheet-close:active { background: var(--chip-bg); }
+.sheet-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 14px 16px 16px; display: grid; gap: 14px; align-content: start; }
+.sheet-form { display: grid; gap: 14px; min-width: 0; }
+.sheet-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border-radius: 14px; background: var(--chip-bg); }
+.sheet-seg-btn { min-height: 44px; border: 0; border-radius: 11px; background: transparent; color: var(--soft); font: inherit; font-size: 15.5px; font-weight: 800; cursor: pointer; }
+.sheet-seg-btn.is-on { background: var(--bm-accent); color: #F7FAFD; }
+.sheet-fulfil-note { margin: -6px 0 0; font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--soft); }
+.sheet-sec { display: grid; gap: 8px; min-width: 0; align-content: start; }
+.sheet-sec-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sheet-sec h3 { margin: 0; font-size: 14.5px; font-weight: 800; line-height: 1.35; color: var(--ink); }
+.sheet-sec h3 .req, .sheet-sec h3 .opt { display: inline-block; margin-left: 3px; padding: 0 6px; border-radius: 6px; font-size: 11px; font-weight: 800; line-height: 1.6; vertical-align: 1px; }
+.sheet-sec h3 .req { background: var(--band); color: var(--yellow); }
+.sheet-sec h3 .opt { background: var(--chip-bg); color: var(--soft); }
+.sheet-edit { min-height: 36px; padding: 0 8px; border: 0; background: transparent; color: var(--link); font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.sheet-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.sheet-item { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 14.5px; line-height: 1.4; }
+.sheet-item-name { min-width: 0; font-weight: 600; color: var(--ink); }
+.sheet-item-name b { font-weight: 800; }
+.sheet-item-amt { flex: 0 0 auto; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ink); }
+.sheet-kakao { display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--bm-divider); background: var(--panel); font-size: 14.5px; line-height: 1.4; cursor: pointer; }
+.sheet-kakao input[type="checkbox"] { flex: 0 0 auto; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--band); }
+.sheet-kakao b { font-weight: 800; }
+.sheet-kakao small { display: block; margin-top: 1px; font-size: 12.5px; font-weight: 500; color: var(--soft); }
+.sheet-hint { margin: 0; font-size: 12.5px; font-weight: 500; line-height: 1.45; color: var(--soft); }
+.sheet-verify { margin: 0; padding: 9px 11px; border-radius: 10px; background: var(--chip-bg); color: var(--chip-ink); font-size: 12.5px; font-weight: 600; line-height: 1.5; }
+.sheet-total { padding: 12px 14px; border-radius: 14px; background: var(--ground); gap: 7px; }
+.sheet-sum-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 14px; font-weight: 600; }
+.sheet-sum-row strong { font-variant-numeric: tabular-nums; font-weight: 800; }
+.sheet-sum-row.disc strong { color: var(--link); }
+.sheet-sum-row.total { margin-top: 3px; padding-top: 9px; border-top: 1px dashed var(--line); font-size: 15.5px; font-weight: 800; }
+.sheet-sum-row.total strong { font-size: 22px; color: var(--title); }
+.sheet-fee-note { margin: 0; font-size: 12px; font-weight: 500; line-height: 1.45; color: var(--soft); }
+.sheet-warn { margin: 0; padding: 9px 11px; border-radius: 10px; background: var(--yellow); color: var(--yellow-ink); font-size: 13px; font-weight: 800; line-height: 1.45; }
+.sheet-pay { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--bm-divider); background: var(--panel); cursor: pointer; }
+.sheet-pay.is-on { border-color: var(--link); }
+.sheet-pay input[type="radio"] { flex: 0 0 auto; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--band); }
+.sheet-pay b { display: block; font-size: 15.5px; font-weight: 800; line-height: 1.35; }
+.sheet-pay small { display: block; margin-top: 1px; font-size: 12.5px; font-weight: 500; line-height: 1.4; color: var(--soft); }
+.sheet-soon { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 6px; background: var(--chip-bg); color: var(--soft); font-size: 11px; font-weight: 800; vertical-align: 1px; }
+.sheet-more { width: 100%; min-height: 46px; padding: 0 12px; border-radius: 12px; border: 1.5px dashed var(--line); background: transparent; color: var(--link); font: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer; }
+.sheet-more-panel { padding: 12px; border-radius: 12px; background: var(--ground); }
+.sheet-textarea { min-height: 60px; resize: vertical; }
+.sheet-error { margin: 0; padding: 10px 12px; border-radius: 10px; background: #B3261E; color: #FFFFFF; font-size: 13.5px; font-weight: 800; line-height: 1.45; }
+.sheet-foot { flex: 0 0 auto; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--panel); border-top: 1px solid var(--bm-divider); }
+.sheet-submit { width: 100%; min-height: 54px; border: 0; border-radius: 14px; background: var(--bm-accent); color: #F7FAFD; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; }
+.sheet-submit:active { filter: brightness(0.92); }
+.sheet-done { display: grid; gap: 12px; min-width: 0; }
+.sheet-done .ord-done-actions { grid-template-columns: 1fr; }
+.sheet-done .ord-after { grid-template-columns: 1fr; }
+.sheet-done-close { width: 100%; min-height: 46px; border: 1.5px solid var(--line); border-radius: 12px; background: transparent; color: var(--ink); font: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer; }
+/* BM-UI-END */
 </style>
 </head>
 <body>
@@ -1799,385 +1913,284 @@ a.channel:active { transform: scale(0.99); }
     <div class="wrap">
       <div class="sec-head">
         <h2>🛒 홈페이지에서 바로 주문</h2>
-        <p class="sec-sub"><strong>배민·쿠팡처럼 홈페이지에서 바로 메뉴 고르고 쉽게 주문하세요.</strong><br>전화 통화 없이 메뉴 선택 → 수령 방법 → 결제 방법까지 한 화면에서 끝납니다.</p>
+        <p class="sec-sub"><strong>배민·쿠팡처럼 홈페이지에서 바로 메뉴 고르고 쉽게 주문하세요.</strong> 메뉴를 담고 아래 <b>주문하기</b>를 누르면 끝 · 배달·픽업 동일가</p>
       </div>
 
-      <div class="order-promo">
-        <span class="op-kicker">🛵 배민·쿠팡처럼 쉽게</span>
-        <span class="op-main">홈페이지에서 바로 메뉴 고르고 주문하세요</span>
-        <span class="op-sub">누르면 합계 금액이 자동 계산 · 여수 시내 배달 / 시장 방문 픽업 · 계좌 직접 송금 / 네이버 예약·네이버페이(검수 완료 후 연결)</span>
-      </div>
-
-      <div class="order-card">
-        <ol class="order-steps" aria-label="주문 순서">
-          <li class="on"><span>1</span>메뉴 선택</li>
-          <li><span>2</span>수령·결제</li>
-          <li><span>3</span>주문 접수</li>
-        </ol>
-
-        <div class="ord-block">
-          <h3 class="ord-h"><span class="ord-num">1</span> 메뉴를 골라 주세요 <span class="ord-h-sub">온라인 주문 · 정액 세트 (손질 후 순살 기준)</span></h3>
-          <div class="ord-groups" id="ord-menu">
-            <div class="ord-group">
-              <h4 class="ord-group-h">🚚 세트 · 단품 방어회</h4>
-              <ul class="ord-list">
-            <li class="ord-item" data-id="hwal-2" data-name="활어 세트 2인 400g" data-price="45000">
-              <div class="ord-item-info">
-                <p class="ord-item-name">활어 세트 <span class="ord-item-for">2인 · 400g</span></p>
-                <p class="ord-item-desc">2어종 이상 랜덤 · 수조 상황에 따라 구성</p>
-                <p class="ord-item-price">45,000원</p>
-              </div>
-              <div class="ord-qty" role="group" aria-label="활어 세트 2인 400g 수량">
-                <button type="button" class="ord-qty-btn" data-step="-1" aria-label="활어 세트 2인 400g 빼기">−</button>
-                <span class="ord-qty-num" data-qty aria-live="polite">0</span>
-                <button type="button" class="ord-qty-btn" data-step="1" aria-label="활어 세트 2인 400g 담기">+</button>
-              </div>
-            </li>
-            <li class="ord-item" data-id="hwal-3" data-name="활어 세트 3인 600g" data-price="65000">
-              <div class="ord-item-info">
-                <p class="ord-item-name">활어 세트 <span class="ord-item-for">3인 · 600g</span></p>
-                <p class="ord-item-desc">2어종 이상 랜덤 · 수조 상황에 따라 구성</p>
-                <p class="ord-item-price">65,000원</p>
-              </div>
-              <div class="ord-qty" role="group" aria-label="활어 세트 3인 600g 수량">
-                <button type="button" class="ord-qty-btn" data-step="-1" aria-label="활어 세트 3인 600g 빼기">−</button>
-                <span class="ord-qty-num" data-qty aria-live="polite">0</span>
-                <button type="button" class="ord-qty-btn" data-step="1" aria-label="활어 세트 3인 600g 담기">+</button>
-              </div>
-            </li>
-            <li class="ord-item" data-id="hwal-4" data-name="활어 세트 4인 800g" data-price="85000">
-              <div class="ord-item-info">
-                <p class="ord-item-name">활어 세트 <span class="ord-item-for">4인 · 800g</span></p>
-                <p class="ord-item-desc">2어종 이상 랜덤 · 수조 상황에 따라 구성</p>
-                <p class="ord-item-price">85,000원</p>
-              </div>
-              <div class="ord-qty" role="group" aria-label="활어 세트 4인 800g 수량">
-                <button type="button" class="ord-qty-btn" data-step="-1" aria-label="활어 세트 4인 800g 빼기">−</button>
-                <span class="ord-qty-num" data-qty aria-live="polite">0</span>
-                <button type="button" class="ord-qty-btn" data-step="1" aria-label="활어 세트 4인 800g 담기">+</button>
-              </div>
-            </li>
-            <li class="ord-item" data-id="bh-2" data-name="방어+활어 세트 2인 400g" data-price="50000">
-              <div class="ord-item-info">
-                <p class="ord-item-name">방어+활어 세트 <span class="ord-item-for">2인 · 400g</span></p>
-                <p class="ord-item-desc">방어 반 + 활어 반 · 활어 부분은 2어종 이상 랜덤</p>
-                <p class="ord-item-price">50,000원</p>
-              </div>
-              <div class="ord-qty" role="group" aria-label="방어+활어 세트 2인 400g 수량">
-                <button type="button" class="ord-qty-btn" data-step="-1" aria-label="방어+활어 세트 2인 400g 빼기">−</button>
-                <span class="ord-qty-num" data-qty aria-live="polite">0</span>
-                <button type="button" class="ord-qty-btn" data-step="1" aria-label="방어+활어 세트 2인 400g 담기">+</button>
-              </div>
-            </li>
-            <li class="ord-item" data-id="bh-3" data-name="방어+활어 세트 3인 600g" data-price="74000">
-              <div class="ord-item-info">
-                <p class="ord-item-name">방어+활어 세트 <span class="ord-item-for">3인 · 600g</span></p>
-                <p class="ord-item-desc">방어 반 + 활어 반 · 활어 부분은 2어종 이상 랜덤</p>
-                <p class="ord-item-price">74,000원</p>
-              </div>
-              <div class="ord-qty" role="group" aria-label="방어+활어 세트 3인 600g 수량">
-                <button type="button" class="ord-qty-btn" data-step="-1" aria-label="방어+활어 세트 3인 600g 빼기">−</button>
-                <span class="ord-qty-num" data-qty aria-live="polite">0</span>
-                <button type="button" class="ord-qty-btn" data-step="1" aria-label="방어+활어 세트 3인 600g 담기">+</button>
-              </div>
-            </li>
-            <li class="ord-item" data-id="bh-4" data-name="방어+활어 세트 4인 800g" data-price="97000">
-              <div class="ord-item-info">
-                <p class="ord-item-name">방어+활어 세트 <span class="ord-item-for">4인 · 800g</span></p>
-                <p class="ord-item-desc">방어 반 + 활어 반 · 활어 부분은 2어종 이상 랜덤</p>
-                <p class="ord-item-price">97,000원</p>
-              </div>
-              <div class="ord-qty" role="group" aria-label="방어+활어 세트 4인 800g 수량">
-                <button type="button" class="ord-qty-btn" data-step="-1" aria-label="방어+활어 세트 4인 800g 빼기">−</button>
-                <span class="ord-qty-num" data-qty aria-live="polite">0</span>
-                <button type="button" class="ord-qty-btn" data-step="1" aria-label="방어+활어 세트 4인 800g 담기">+</button>
-              </div>
-            </li>
-            <li class="ord-item" data-id="bangeo-s" data-name="단품 방어회 소 2~3인" data-price="49000">
-              <div class="ord-item-info">
-                <p class="ord-item-name">단품 방어회 <span class="ord-item-for">소 · 2~3인</span></p>
-                <p class="ord-item-desc">방어회 단품 · 손질 후 순살 기준</p>
-                <p class="ord-item-price">49,000원</p>
-              </div>
-              <div class="ord-qty" role="group" aria-label="단품 방어회 소 2~3인 수량">
-                <button type="button" class="ord-qty-btn" data-step="-1" aria-label="단품 방어회 소 2~3인 빼기">−</button>
-                <span class="ord-qty-num" data-qty aria-live="polite">0</span>
-                <button type="button" class="ord-qty-btn" data-step="1" aria-label="단품 방어회 소 2~3인 담기">+</button>
-              </div>
-            </li>
-            <li class="ord-item" data-id="bangeo-l" data-name="단품 방어회 대 3~4인" data-price="80000">
-              <div class="ord-item-info">
-                <p class="ord-item-name">단품 방어회 <span class="ord-item-for">대 · 3~4인</span></p>
-                <p class="ord-item-desc">방어회 단품 · 손질 후 순살 기준</p>
-                <p class="ord-item-price">80,000원</p>
-              </div>
-              <div class="ord-qty" role="group" aria-label="단품 방어회 대 3~4인 수량">
-                <button type="button" class="ord-qty-btn" data-step="-1" aria-label="단품 방어회 대 3~4인 빼기">−</button>
-                <span class="ord-qty-num" data-qty aria-live="polite">0</span>
-                <button type="button" class="ord-qty-btn" data-step="1" aria-label="단품 방어회 대 3~4인 담기">+</button>
-              </div>
-            </li>
-              </ul>
-            </div>
-            <div class="ord-group">
-              <h4 class="ord-group-h">🐟 단품 회 (손질 후 순살 정액)</h4>
-              <ul class="ord-list">
-            <li class="ord-item" data-id="single-gwangeo" data-name="단품 회 광어" data-price="48000">
-              <div class="ord-item-info">
-                <p class="ord-item-name">광어 <span class="ord-item-for">손질 후 순살 정액</span></p>
-                <p class="ord-item-price">48,000원</p>
-              </div>
-              <div class="ord-qty" role="group" aria-label="단품 회 광어 수량">
-                <button type="button" class="ord-qty-btn" data-step="-1" aria-label="단품 회 광어 빼기">−</button>
-                <span class="ord-qty-num" data-qty aria-live="polite">0</span>
-                <button type="button" class="ord-qty-btn" data-step="1" aria-label="단품 회 광어 담기">+</button>
-              </div>
-            </li>
-            <li class="ord-item" data-id="single-ureok" data-name="단품 회 우럭" data-price="46000">
-              <div class="ord-item-info">
-                <p class="ord-item-name">우럭 <span class="ord-item-for">손질 후 순살 정액</span></p>
-                <p class="ord-item-price">46,000원</p>
-              </div>
-              <div class="ord-qty" role="group" aria-label="단품 회 우럭 수량">
-                <button type="button" class="ord-qty-btn" data-step="-1" aria-label="단품 회 우럭 빼기">−</button>
-                <span class="ord-qty-num" data-qty aria-live="polite">0</span>
-                <button type="button" class="ord-qty-btn" data-step="1" aria-label="단품 회 우럭 담기">+</button>
-              </div>
-            </li>
-            <li class="ord-item" data-id="single-chamdom" data-name="단품 회 참돔" data-price="55000">
-              <div class="ord-item-info">
-                <p class="ord-item-name">참돔 <span class="ord-item-for">손질 후 순살 정액</span></p>
-                <p class="ord-item-price">55,000원</p>
-              </div>
-              <div class="ord-qty" role="group" aria-label="단품 회 참돔 수량">
-                <button type="button" class="ord-qty-btn" data-step="-1" aria-label="단품 회 참돔 빼기">−</button>
-                <span class="ord-qty-num" data-qty aria-live="polite">0</span>
-                <button type="button" class="ord-qty-btn" data-step="1" aria-label="단품 회 참돔 담기">+</button>
-              </div>
-            </li>
-            <li class="ord-item" data-id="single-juldom" data-name="단품 회 줄돔" data-price="62000">
-              <div class="ord-item-info">
-                <p class="ord-item-name">줄돔 <span class="ord-item-for">손질 후 순살 정액</span></p>
-                <p class="ord-item-price">62,000원</p>
-              </div>
-              <div class="ord-qty" role="group" aria-label="단품 회 줄돔 수량">
-                <button type="button" class="ord-qty-btn" data-step="-1" aria-label="단품 회 줄돔 빼기">−</button>
-                <span class="ord-qty-num" data-qty aria-live="polite">0</span>
-                <button type="button" class="ord-qty-btn" data-step="1" aria-label="단품 회 줄돔 담기">+</button>
-              </div>
-            </li>
-            <li class="ord-item" data-id="single-gamseongdom" data-name="단품 회 감성돔" data-price="55000">
-              <div class="ord-item-info">
-                <p class="ord-item-name">감성돔 <span class="ord-item-for">손질 후 순살 정액</span></p>
-                <p class="ord-item-price">55,000원</p>
-              </div>
-              <div class="ord-qty" role="group" aria-label="단품 회 감성돔 수량">
-                <button type="button" class="ord-qty-btn" data-step="-1" aria-label="단품 회 감성돔 빼기">−</button>
-                <span class="ord-qty-num" data-qty aria-live="polite">0</span>
-                <button type="button" class="ord-qty-btn" data-step="1" aria-label="단품 회 감성돔 담기">+</button>
-              </div>
-            </li>
-            <li class="ord-item" data-id="single-jwichi" data-name="단품 회 쥐치" data-price="43000">
-              <div class="ord-item-info">
-                <p class="ord-item-name">쥐치 <span class="ord-item-for">손질 후 순살 정액</span></p>
-                <p class="ord-item-price">43,000원</p>
-              </div>
-              <div class="ord-qty" role="group" aria-label="단품 회 쥐치 수량">
-                <button type="button" class="ord-qty-btn" data-step="-1" aria-label="단품 회 쥐치 빼기">−</button>
-                <span class="ord-qty-num" data-qty aria-live="polite">0</span>
-                <button type="button" class="ord-qty-btn" data-step="1" aria-label="단품 회 쥐치 담기">+</button>
-              </div>
-            </li>
-            <li class="ord-item" data-id="single-dodari" data-name="단품 회 도다리" data-price="44000">
-              <div class="ord-item-info">
-                <p class="ord-item-name">도다리 <span class="ord-item-for">손질 후 순살 정액</span></p>
-                <p class="ord-item-price">44,000원</p>
-              </div>
-              <div class="ord-qty" role="group" aria-label="단품 회 도다리 수량">
-                <button type="button" class="ord-qty-btn" data-step="-1" aria-label="단품 회 도다리 빼기">−</button>
-                <span class="ord-qty-num" data-qty aria-live="polite">0</span>
-                <button type="button" class="ord-qty-btn" data-step="1" aria-label="단품 회 도다리 담기">+</button>
-              </div>
-            </li>
-            <li class="ord-item" data-id="single-chamsungeo" data-name="단품 회 참숭어(밀치)" data-price="44000">
-              <div class="ord-item-info">
-                <p class="ord-item-name">참숭어(밀치) <span class="ord-item-for">손질 후 순살 정액</span></p>
-                <p class="ord-item-price">44,000원</p>
-              </div>
-              <div class="ord-qty" role="group" aria-label="단품 회 참숭어(밀치) 수량">
-                <button type="button" class="ord-qty-btn" data-step="-1" aria-label="단품 회 참숭어(밀치) 빼기">−</button>
-                <span class="ord-qty-num" data-qty aria-live="polite">0</span>
-                <button type="button" class="ord-qty-btn" data-step="1" aria-label="단품 회 참숭어(밀치) 담기">+</button>
-              </div>
-            </li>
-              </ul>
-            </div>
-          </div>
-          <p class="ord-hint">※ 기본 제공: 초장 · 간장 · 쌈장 · 와사비 (야채 미제공) · 그날 수조 상황에 따라 어종 구성이 달라질 수 있습니다.</p>
+      <div class="bm-card" id="bm-menu">
+        <div class="bm-tabs" role="tablist" aria-label="메뉴 분류">
+          <button type="button" class="bm-tab" role="tab" id="bm-tab-set" aria-controls="bm-pane-set" aria-selected="true" data-cat="set">인기 세트 <span class="bm-tab-n" data-tab-n="set" hidden>0</span></button>
+          <button type="button" class="bm-tab" role="tab" id="bm-tab-bangeo" aria-controls="bm-pane-bangeo" aria-selected="false" data-cat="bangeo">단품 방어회 <span class="bm-tab-n" data-tab-n="bangeo" hidden>0</span></button>
+          <button type="button" class="bm-tab" role="tab" id="bm-tab-single" aria-controls="bm-pane-single" aria-selected="false" data-cat="single">단품 회 8종 <span class="bm-tab-n" data-tab-n="single" hidden>0</span></button>
         </div>
-
-        <div class="ord-block">
-          <h3 class="ord-h"><span class="ord-num">2</span> 어떻게 받으실까요?</h3>
-          <div class="ord-choice-grid" role="radiogroup" aria-label="수령 방법">
-            <label class="ord-choice is-on">
-              <input type="radio" name="ord-fulfil" value="delivery" checked>
-              <span class="ord-choice-body">
-                <span class="ord-choice-main">🚚 여수 시내 배달</span>
-                <span class="ord-choice-sub">최소 주문 40,000원 · 배달비 3,000원 · 55,000원 이상 배달비 무료<br>여천·웅천·돌산은 기본 배달료가 있고 둔덕 등은 추가금이 있습니다</span>
-              </span>
-            </label>
-            <label class="ord-choice">
-              <input type="radio" name="ord-fulfil" value="pickup">
-              <span class="ord-choice-body">
-                <span class="ord-choice-main">🏪 시장 방문 픽업</span>
-                <span class="ord-choice-sub">여수수산시장 전주횟집 · 배달비 0원 · 공영주차장 최초 60분 무료</span>
-              </span>
-            </label>
-          </div>
-
-          <div class="ord-fields">
-            <div class="ord-field">
-              <label class="ord-label" for="ord-phone">연락처 (휴대폰) <span class="req">필수</span></label>
-              <input class="ord-input" type="tel" id="ord-phone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
-            </div>
-            <div class="ord-field">
-              <label class="ord-label" for="ord-dong" id="ord-dong-label">여수시 읍·면·동 <span class="req">필수</span></label>
-              <select class="ord-input" id="ord-dong">
-          <option value="">선택해 주세요</option>
-          <optgroup label="읍·면">
-            <option value="돌산읍">돌산읍</option>
-            <option value="소라면">소라면</option>
-            <option value="율촌면">율촌면</option>
-            <option value="화양면">화양면</option>
-            <option value="남면">남면</option>
-            <option value="화정면">화정면</option>
-            <option value="삼산면">삼산면</option>
-          </optgroup>
-          <optgroup label="동">
-            <option value="동문동">동문동</option>
-            <option value="한려동">한려동</option>
-            <option value="중앙동">중앙동</option>
-            <option value="충무동">충무동</option>
-            <option value="광림동">광림동</option>
-            <option value="서강동">서강동</option>
-            <option value="대교동">대교동</option>
-            <option value="국동">국동</option>
-            <option value="월호동">월호동</option>
-            <option value="여서동">여서동</option>
-            <option value="문수동">문수동</option>
-            <option value="미평동">미평동</option>
-            <option value="둔덕동">둔덕동</option>
-            <option value="만덕동">만덕동</option>
-            <option value="쌍봉동">쌍봉동</option>
-            <option value="시전동">시전동</option>
-            <option value="여천동">여천동</option>
-            <option value="주삼동">주삼동</option>
-            <option value="삼일동">삼일동</option>
-            <option value="묘도동">묘도동</option>
-          </optgroup>
-              </select>
-              <p class="ord-hint" id="ord-dong-hint">배달받으실 여수시 읍·면·동을 골라 주세요.</p>
-            </div>
-            <div class="ord-field" id="ord-field-addr">
-              <label class="ord-label" for="ord-addr">상세 주소 <span class="req">필수</span></label>
-              <input class="ord-input" id="ord-addr" autocomplete="street-address" placeholder="예: 충무로 00, 000아파트 101동 101호">
-            </div>
-            <div class="ord-field" id="ord-field-pickup" hidden>
-              <label class="ord-label" for="ord-pickup-time">픽업 희망 시간 <span class="opt">선택</span></label>
-              <input class="ord-input" id="ord-pickup-time" placeholder="예: 오늘 18:00쯤 (영업 09:00~20:00)">
-              <p class="ord-hint">여수수산시장(여객선터미널길 24) 안 전주횟집 · 도착 시간에 맞춰 손질해 두어 기다림 없이 픽업할 수 있습니다.</p>
-            </div>
-            <div class="ord-field">
-              <label class="ord-label" for="ord-request">요청사항 <span class="opt">선택</span></label>
-              <textarea class="ord-input ord-textarea" id="ord-request" rows="2" placeholder="예: 썰기 두껍게, 초장 따로, 도착 전 전화"></textarea>
-            </div>
-          </div>
-
-          <label class="ord-kakao">
-            <input type="checkbox" id="ord-kakao">
-            <span><b>🎁 카톡 채널 첫 친구 5,000원 할인</b> <span class="ord-kakao-only">여수 시민 한정 · 1회 한정</span><br><small>매장 방문 · 픽업 · 배달 모두 적용. 배달 주문에 이 할인을 적용하면 배달비 무료와 중복할인은 어려워 기본 배달료 3,000원이 붙습니다.</small></span>
-          </label>
-          <div class="ord-verify" id="ord-verify" hidden>
-            <p class="ord-verify-title">🏠 여수 시민 확인 (개인정보 최소 수집)</p>
-            <ul>
-              <li>위에서 고르신 <b>여수시 읍·면·동</b>과 <b>여수 관내 배달 주소</b>로 확인합니다.</li>
-              <li>픽업·매장 방문 손님은 받으실 때 <b>현장에서 1회 간단히</b> 확인합니다.</li>
-              <li>주민등록번호·신분증 사본은 받지 않습니다.</li>
-            </ul>
-          </div>
+        <div class="bm-pane" id="bm-pane-set" role="tabpanel" aria-labelledby="bm-tab-set" data-pane="set">
+          <ul class="bm-list">
+            <li class="bm-item" data-id="hwal-2" data-name="활어 세트 2인 400g" data-cat="set" data-price="45000">
+              <div class="bm-info">
+                <span class="bm-badge">추천</span>
+                <p class="bm-name">활어 세트 2인<span class="bm-for">400g</span></p>
+                <p class="bm-desc">2어종 이상 랜덤 · 쌈채소 미제공</p>
+                <p class="bm-price">45,000원<span class="bm-price-note">배달·픽업 동일</span></p>
+              </div>
+              <div class="bm-action">
+                <button type="button" class="bm-add" data-add aria-label="활어 세트 2인 400g 담기">+ 담기</button>
+                <div class="bm-qty" role="group" aria-label="활어 세트 2인 400g 수량" hidden>
+                  <button type="button" class="bm-qty-btn" data-step="-1" aria-label="활어 세트 2인 400g 빼기">−</button>
+                  <span class="bm-qty-num" data-qty aria-live="polite">0</span>
+                  <button type="button" class="bm-qty-btn" data-step="1" aria-label="활어 세트 2인 400g 담기">+</button>
+                </div>
+              </div>
+            </li>
+            <li class="bm-item" data-id="hwal-3" data-name="활어 세트 3인 600g" data-cat="set" data-price="65000">
+              <div class="bm-info">
+                <span class="bm-badge">추천</span>
+                <p class="bm-name">활어 세트 3인<span class="bm-for">600g</span></p>
+                <p class="bm-desc">2어종 이상 랜덤 · 쌈채소 미제공</p>
+                <p class="bm-price">65,000원<span class="bm-price-note">배달·픽업 동일</span></p>
+              </div>
+              <div class="bm-action">
+                <button type="button" class="bm-add" data-add aria-label="활어 세트 3인 600g 담기">+ 담기</button>
+                <div class="bm-qty" role="group" aria-label="활어 세트 3인 600g 수량" hidden>
+                  <button type="button" class="bm-qty-btn" data-step="-1" aria-label="활어 세트 3인 600g 빼기">−</button>
+                  <span class="bm-qty-num" data-qty aria-live="polite">0</span>
+                  <button type="button" class="bm-qty-btn" data-step="1" aria-label="활어 세트 3인 600g 담기">+</button>
+                </div>
+              </div>
+            </li>
+            <li class="bm-item" data-id="hwal-4" data-name="활어 세트 4인 800g" data-cat="set" data-price="85000">
+              <div class="bm-info">
+                <span class="bm-badge">추천</span>
+                <p class="bm-name">활어 세트 4인<span class="bm-for">800g</span></p>
+                <p class="bm-desc">2어종 이상 랜덤 · 쌈채소 미제공</p>
+                <p class="bm-price">85,000원<span class="bm-price-note">배달·픽업 동일</span></p>
+              </div>
+              <div class="bm-action">
+                <button type="button" class="bm-add" data-add aria-label="활어 세트 4인 800g 담기">+ 담기</button>
+                <div class="bm-qty" role="group" aria-label="활어 세트 4인 800g 수량" hidden>
+                  <button type="button" class="bm-qty-btn" data-step="-1" aria-label="활어 세트 4인 800g 빼기">−</button>
+                  <span class="bm-qty-num" data-qty aria-live="polite">0</span>
+                  <button type="button" class="bm-qty-btn" data-step="1" aria-label="활어 세트 4인 800g 담기">+</button>
+                </div>
+              </div>
+            </li>
+            <li class="bm-item" data-id="bh-2" data-name="방어+활어 세트 2인 400g" data-cat="set" data-price="50000">
+              <div class="bm-info">
+                
+                <p class="bm-name">방어+활어 세트 2인<span class="bm-for">400g</span></p>
+                <p class="bm-desc">방어 반 + 활어 반 · 쌈채소 미제공</p>
+                <p class="bm-price">50,000원<span class="bm-price-note">배달·픽업 동일</span></p>
+              </div>
+              <div class="bm-action">
+                <button type="button" class="bm-add" data-add aria-label="방어+활어 세트 2인 400g 담기">+ 담기</button>
+                <div class="bm-qty" role="group" aria-label="방어+활어 세트 2인 400g 수량" hidden>
+                  <button type="button" class="bm-qty-btn" data-step="-1" aria-label="방어+활어 세트 2인 400g 빼기">−</button>
+                  <span class="bm-qty-num" data-qty aria-live="polite">0</span>
+                  <button type="button" class="bm-qty-btn" data-step="1" aria-label="방어+활어 세트 2인 400g 담기">+</button>
+                </div>
+              </div>
+            </li>
+            <li class="bm-item" data-id="bh-3" data-name="방어+활어 세트 3인 600g" data-cat="set" data-price="74000">
+              <div class="bm-info">
+                
+                <p class="bm-name">방어+활어 세트 3인<span class="bm-for">600g</span></p>
+                <p class="bm-desc">방어 반 + 활어 반 · 쌈채소 미제공</p>
+                <p class="bm-price">74,000원<span class="bm-price-note">배달·픽업 동일</span></p>
+              </div>
+              <div class="bm-action">
+                <button type="button" class="bm-add" data-add aria-label="방어+활어 세트 3인 600g 담기">+ 담기</button>
+                <div class="bm-qty" role="group" aria-label="방어+활어 세트 3인 600g 수량" hidden>
+                  <button type="button" class="bm-qty-btn" data-step="-1" aria-label="방어+활어 세트 3인 600g 빼기">−</button>
+                  <span class="bm-qty-num" data-qty aria-live="polite">0</span>
+                  <button type="button" class="bm-qty-btn" data-step="1" aria-label="방어+활어 세트 3인 600g 담기">+</button>
+                </div>
+              </div>
+            </li>
+            <li class="bm-item" data-id="bh-4" data-name="방어+활어 세트 4인 800g" data-cat="set" data-price="97000">
+              <div class="bm-info">
+                
+                <p class="bm-name">방어+활어 세트 4인<span class="bm-for">800g</span></p>
+                <p class="bm-desc">방어 반 + 활어 반 · 쌈채소 미제공</p>
+                <p class="bm-price">97,000원<span class="bm-price-note">배달·픽업 동일</span></p>
+              </div>
+              <div class="bm-action">
+                <button type="button" class="bm-add" data-add aria-label="방어+활어 세트 4인 800g 담기">+ 담기</button>
+                <div class="bm-qty" role="group" aria-label="방어+활어 세트 4인 800g 수량" hidden>
+                  <button type="button" class="bm-qty-btn" data-step="-1" aria-label="방어+활어 세트 4인 800g 빼기">−</button>
+                  <span class="bm-qty-num" data-qty aria-live="polite">0</span>
+                  <button type="button" class="bm-qty-btn" data-step="1" aria-label="방어+활어 세트 4인 800g 담기">+</button>
+                </div>
+              </div>
+            </li>
+          </ul>
         </div>
-
-        <div class="ord-block">
-          <h3 class="ord-h"><span class="ord-num">3</span> 결제 방법을 골라 주세요</h3>
-          <div class="ord-choice-grid" role="radiogroup" aria-label="결제 방법">
-            <label class="ord-choice is-on">
-              <input type="radio" name="ord-pay" value="account" checked>
-              <span class="ord-choice-body">
-                <span class="ord-choice-main">① 계좌 직접 송금</span>
-                <span class="ord-choice-sub"><b>입금 계좌는 주문 확인 문자/전화로 바로 안내해 드립니다 (계좌 확정 후 즉시 고정 표시)</b></span>
-              </span>
-            </label>
-            <label class="ord-choice is-wait">
-              <input type="radio" name="ord-pay" value="naver">
-              <span class="ord-choice-body">
-                <span class="ord-choice-main">② 네이버 예약 / 네이버페이 결제</span>
-                <span class="ord-choice-sub"><b>네이버 예약 검수 완료(12/27 예정) 후 바로 연결됩니다</b></span>
-              </span>
-            </label>
-          </div>
-          <div class="ord-field" id="ord-field-cash">
-            <label class="ord-label" for="ord-cash">현금영수증 발급 신청 번호 <span class="opt">선택</span></label>
-            <input class="ord-input" id="ord-cash" inputmode="numeric" placeholder="휴대폰 번호 또는 현금영수증 번호">
-            <p class="ord-hint">계좌 송금 후 현금영수증 발급을 원하시면 번호를 적어 주세요. 발급된 영수증은 네이버 플레이스 영수증 리뷰에 쓸 수 있습니다.</p>
-          </div>
+        <div class="bm-pane" id="bm-pane-bangeo" role="tabpanel" aria-labelledby="bm-tab-bangeo" data-pane="bangeo" hidden>
+          <ul class="bm-list">
+            <li class="bm-item" data-id="bangeo-s" data-name="단품 방어회 소 2~3인" data-cat="bangeo" data-price="49000">
+              <div class="bm-info">
+                
+                <p class="bm-name">단품 방어회 소<span class="bm-for">2~3인</span></p>
+                <p class="bm-desc">소 2~3인 · 손질 후 순살</p>
+                <p class="bm-price">49,000원<span class="bm-price-note">배달·픽업 동일</span></p>
+              </div>
+              <div class="bm-action">
+                <button type="button" class="bm-add" data-add aria-label="단품 방어회 소 2~3인 담기">+ 담기</button>
+                <div class="bm-qty" role="group" aria-label="단품 방어회 소 2~3인 수량" hidden>
+                  <button type="button" class="bm-qty-btn" data-step="-1" aria-label="단품 방어회 소 2~3인 빼기">−</button>
+                  <span class="bm-qty-num" data-qty aria-live="polite">0</span>
+                  <button type="button" class="bm-qty-btn" data-step="1" aria-label="단품 방어회 소 2~3인 담기">+</button>
+                </div>
+              </div>
+            </li>
+            <li class="bm-item" data-id="bangeo-l" data-name="단품 방어회 대 3~4인" data-cat="bangeo" data-price="80000">
+              <div class="bm-info">
+                
+                <p class="bm-name">단품 방어회 대<span class="bm-for">3~4인</span></p>
+                <p class="bm-desc">대 3~4인 · 손질 후 순살</p>
+                <p class="bm-price">80,000원<span class="bm-price-note">배달·픽업 동일</span></p>
+              </div>
+              <div class="bm-action">
+                <button type="button" class="bm-add" data-add aria-label="단품 방어회 대 3~4인 담기">+ 담기</button>
+                <div class="bm-qty" role="group" aria-label="단품 방어회 대 3~4인 수량" hidden>
+                  <button type="button" class="bm-qty-btn" data-step="-1" aria-label="단품 방어회 대 3~4인 빼기">−</button>
+                  <span class="bm-qty-num" data-qty aria-live="polite">0</span>
+                  <button type="button" class="bm-qty-btn" data-step="1" aria-label="단품 방어회 대 3~4인 담기">+</button>
+                </div>
+              </div>
+            </li>
+          </ul>
         </div>
-
-        <div class="ord-summary" aria-live="polite">
-          <div class="ord-sum-row"><span>담은 메뉴</span><strong id="ord-count">0개</strong></div>
-          <div class="ord-sum-row"><span>메뉴 합계</span><strong id="ord-subtotal">0원</strong></div>
-          <div class="ord-sum-row"><span>배달비</span><strong id="ord-fee">0원</strong></div>
-          <p class="ord-sum-note" id="ord-fee-note">메뉴를 고르면 배달비가 계산됩니다. (최소 주문 40,000원 · 배달비 3,000원 · 55,000원 이상 무료)</p>
-          <div class="ord-sum-row"><span>카톡 첫 친구 5,000원 할인</span><strong id="ord-discount">0원</strong></div>
-          <div class="ord-sum-row ord-sum-total"><span>결제 예정 금액</span><strong id="ord-total">0원</strong></div>
+        <div class="bm-pane" id="bm-pane-single" role="tabpanel" aria-labelledby="bm-tab-single" data-pane="single" hidden>
+          <ul class="bm-list">
+            <li class="bm-item" data-id="single-gwangeo" data-name="단품 회 광어" data-cat="single" data-price="48000">
+              <div class="bm-info">
+                
+                <p class="bm-name">광어</p>
+                <p class="bm-desc">손질 후 순살 · 쌈채소 미제공</p>
+                <p class="bm-price">48,000원<span class="bm-price-note">배달·픽업 동일</span></p>
+              </div>
+              <div class="bm-action">
+                <button type="button" class="bm-add" data-add aria-label="단품 회 광어 담기">+ 담기</button>
+                <div class="bm-qty" role="group" aria-label="단품 회 광어 수량" hidden>
+                  <button type="button" class="bm-qty-btn" data-step="-1" aria-label="단품 회 광어 빼기">−</button>
+                  <span class="bm-qty-num" data-qty aria-live="polite">0</span>
+                  <button type="button" class="bm-qty-btn" data-step="1" aria-label="단품 회 광어 담기">+</button>
+                </div>
+              </div>
+            </li>
+            <li class="bm-item" data-id="single-ureok" data-name="단품 회 우럭" data-cat="single" data-price="46000">
+              <div class="bm-info">
+                
+                <p class="bm-name">우럭</p>
+                <p class="bm-desc">손질 후 순살 · 쌈채소 미제공</p>
+                <p class="bm-price">46,000원<span class="bm-price-note">배달·픽업 동일</span></p>
+              </div>
+              <div class="bm-action">
+                <button type="button" class="bm-add" data-add aria-label="단품 회 우럭 담기">+ 담기</button>
+                <div class="bm-qty" role="group" aria-label="단품 회 우럭 수량" hidden>
+                  <button type="button" class="bm-qty-btn" data-step="-1" aria-label="단품 회 우럭 빼기">−</button>
+                  <span class="bm-qty-num" data-qty aria-live="polite">0</span>
+                  <button type="button" class="bm-qty-btn" data-step="1" aria-label="단품 회 우럭 담기">+</button>
+                </div>
+              </div>
+            </li>
+            <li class="bm-item" data-id="single-chamdom" data-name="단품 회 참돔" data-cat="single" data-price="55000">
+              <div class="bm-info">
+                <span class="bm-badge">추천</span>
+                <p class="bm-name">참돔</p>
+                <p class="bm-desc">손질 후 순살 · 쌈채소 미제공</p>
+                <p class="bm-price">55,000원<span class="bm-price-note">배달·픽업 동일</span></p>
+              </div>
+              <div class="bm-action">
+                <button type="button" class="bm-add" data-add aria-label="단품 회 참돔 담기">+ 담기</button>
+                <div class="bm-qty" role="group" aria-label="단품 회 참돔 수량" hidden>
+                  <button type="button" class="bm-qty-btn" data-step="-1" aria-label="단품 회 참돔 빼기">−</button>
+                  <span class="bm-qty-num" data-qty aria-live="polite">0</span>
+                  <button type="button" class="bm-qty-btn" data-step="1" aria-label="단품 회 참돔 담기">+</button>
+                </div>
+              </div>
+            </li>
+            <li class="bm-item" data-id="single-juldom" data-name="단품 회 줄돔" data-cat="single" data-price="62000">
+              <div class="bm-info">
+                
+                <p class="bm-name">줄돔</p>
+                <p class="bm-desc">손질 후 순살 · 쌈채소 미제공</p>
+                <p class="bm-price">62,000원<span class="bm-price-note">배달·픽업 동일</span></p>
+              </div>
+              <div class="bm-action">
+                <button type="button" class="bm-add" data-add aria-label="단품 회 줄돔 담기">+ 담기</button>
+                <div class="bm-qty" role="group" aria-label="단품 회 줄돔 수량" hidden>
+                  <button type="button" class="bm-qty-btn" data-step="-1" aria-label="단품 회 줄돔 빼기">−</button>
+                  <span class="bm-qty-num" data-qty aria-live="polite">0</span>
+                  <button type="button" class="bm-qty-btn" data-step="1" aria-label="단품 회 줄돔 담기">+</button>
+                </div>
+              </div>
+            </li>
+            <li class="bm-item" data-id="single-gamseongdom" data-name="단품 회 감성돔" data-cat="single" data-price="55000">
+              <div class="bm-info">
+                <span class="bm-badge">추천</span>
+                <p class="bm-name">감성돔</p>
+                <p class="bm-desc">손질 후 순살 · 쌈채소 미제공</p>
+                <p class="bm-price">55,000원<span class="bm-price-note">배달·픽업 동일</span></p>
+              </div>
+              <div class="bm-action">
+                <button type="button" class="bm-add" data-add aria-label="단품 회 감성돔 담기">+ 담기</button>
+                <div class="bm-qty" role="group" aria-label="단품 회 감성돔 수량" hidden>
+                  <button type="button" class="bm-qty-btn" data-step="-1" aria-label="단품 회 감성돔 빼기">−</button>
+                  <span class="bm-qty-num" data-qty aria-live="polite">0</span>
+                  <button type="button" class="bm-qty-btn" data-step="1" aria-label="단품 회 감성돔 담기">+</button>
+                </div>
+              </div>
+            </li>
+            <li class="bm-item" data-id="single-jwichi" data-name="단품 회 쥐치" data-cat="single" data-price="43000">
+              <div class="bm-info">
+                
+                <p class="bm-name">쥐치</p>
+                <p class="bm-desc">손질 후 순살 · 쌈채소 미제공</p>
+                <p class="bm-price">43,000원<span class="bm-price-note">배달·픽업 동일</span></p>
+              </div>
+              <div class="bm-action">
+                <button type="button" class="bm-add" data-add aria-label="단품 회 쥐치 담기">+ 담기</button>
+                <div class="bm-qty" role="group" aria-label="단품 회 쥐치 수량" hidden>
+                  <button type="button" class="bm-qty-btn" data-step="-1" aria-label="단품 회 쥐치 빼기">−</button>
+                  <span class="bm-qty-num" data-qty aria-live="polite">0</span>
+                  <button type="button" class="bm-qty-btn" data-step="1" aria-label="단품 회 쥐치 담기">+</button>
+                </div>
+              </div>
+            </li>
+            <li class="bm-item" data-id="single-dodari" data-name="단품 회 도다리" data-cat="single" data-price="44000">
+              <div class="bm-info">
+                
+                <p class="bm-name">도다리</p>
+                <p class="bm-desc">손질 후 순살 · 쌈채소 미제공</p>
+                <p class="bm-price">44,000원<span class="bm-price-note">배달·픽업 동일</span></p>
+              </div>
+              <div class="bm-action">
+                <button type="button" class="bm-add" data-add aria-label="단품 회 도다리 담기">+ 담기</button>
+                <div class="bm-qty" role="group" aria-label="단품 회 도다리 수량" hidden>
+                  <button type="button" class="bm-qty-btn" data-step="-1" aria-label="단품 회 도다리 빼기">−</button>
+                  <span class="bm-qty-num" data-qty aria-live="polite">0</span>
+                  <button type="button" class="bm-qty-btn" data-step="1" aria-label="단품 회 도다리 담기">+</button>
+                </div>
+              </div>
+            </li>
+            <li class="bm-item" data-id="single-chamsungeo" data-name="단품 회 참숭어(밀치)" data-cat="single" data-price="44000">
+              <div class="bm-info">
+                <span class="bm-badge">추천</span>
+                <p class="bm-name">참숭어(밀치)</p>
+                <p class="bm-desc">손질 후 순살 · 쌈채소 미제공</p>
+                <p class="bm-price">44,000원<span class="bm-price-note">배달·픽업 동일</span></p>
+              </div>
+              <div class="bm-action">
+                <button type="button" class="bm-add" data-add aria-label="단품 회 참숭어(밀치) 담기">+ 담기</button>
+                <div class="bm-qty" role="group" aria-label="단품 회 참숭어(밀치) 수량" hidden>
+                  <button type="button" class="bm-qty-btn" data-step="-1" aria-label="단품 회 참숭어(밀치) 빼기">−</button>
+                  <span class="bm-qty-num" data-qty aria-live="polite">0</span>
+                  <button type="button" class="bm-qty-btn" data-step="1" aria-label="단품 회 참숭어(밀치) 담기">+</button>
+                </div>
+              </div>
+            </li>
+          </ul>
         </div>
-        <p class="ord-warn" id="ord-min-warn" hidden>여수 시내 배달은 최소 주문 40,000원부터 가능합니다. 메뉴를 더 담아 주세요.</p>
-        <p class="ord-error" id="ord-error" hidden></p>
-        <button type="button" class="btn ord-submit" id="ord-submit">✅ 주문 접수하기</button>
-        <p class="ord-submit-note">누르면 주문 내역이 만들어지고, 사장님 휴대폰(010-8869-2759)으로 문자 한 번에 보낼 수 있어요. <noscript>자바스크립트가 꺼져 있으면 전화 061-665-3119로 주문해 주세요.</noscript></p>
-
-        <div class="ord-done" id="ord-done" hidden tabindex="-1">
-          <h3 class="ord-done-title">✅ 주문 접수 준비 완료!</h3>
-          <p class="ord-done-lead">아래 <b>주문 내역을 사장님 휴대폰으로 문자 보내기</b>를 누르면 접수됩니다.</p>
-          <pre class="ord-receipt" id="ord-receipt"></pre>
-          <div class="ord-done-actions">
-            <a class="btn ord-sms" id="ord-sms" href="tel:010-8869-2759">📱 사장님(010-8869-2759)에게 주문 문자 보내기</a>
-            <button type="button" class="btn btn-kakao" id="ord-copy">📋 주문 내역 복사</button>
-            <a class="btn btn-line-dark" href="tel:061-665-3119">📞 가게 전화 061-665-3119</a>
-          </div>
-          <p class="ord-copy-note" id="ord-copy-note" hidden>주문 내역을 복사했어요. 카카오톡 채널 '여수수산시장 전주횟집'이나 문자로 붙여넣어 보내 주세요.</p>
-          <p class="ord-copy-hint">주문 내역을 길게 눌러 직접 선택·복사할 수도 있어요.</p>
-
-          <div class="ord-after">
-            <div class="ord-after-card">
-              <h4>① 계좌 직접 송금</h4>
-              <p class="ord-account-note">입금 계좌는 주문 확인 문자/전화로 바로 안내해 드립니다 (계좌 확정 후 즉시 고정 표시)</p>
-              <p>현금영수증 발급을 원하시면 주문 내역에 적어 주신 번호로 발급해 드립니다. 발급된 영수증 사진으로 <b>네이버 플레이스 영수증 리뷰</b>를 쓰실 수 있어요.</p>
-            </div>
-            <div class="ord-after-card">
-              <h4>② 네이버 예약 / 네이버페이 결제</h4>
-              <p>네이버 예약 검수 완료(12/27 예정) 후 바로 연결됩니다. 연결되면 네이버 예약·결제 이용 내역에서 바로 리뷰를 쓰실 수 있어요.</p>
-            </div>
-          </div>
-
-          <div class="ord-review">
-            <p class="ord-review-title">💬 결제 후 네이버 플레이스 리뷰를 남겨 주세요</p>
-            <ul class="ord-review-list">
-              <li><b>네이버 예약 / 네이버페이 결제</b> → 네이버 예약·결제 이용 내역에서 바로 리뷰 작성</li>
-              <li><b>계좌 직접 송금</b> → 현금영수증 발급 안내를 받고, 발급된 영수증 사진으로 네이버 플레이스 영수증 리뷰 작성</li>
-            </ul>
-            <a class="btn ord-review-link" href="https://m.place.naver.com/restaurant/2034020182/review/visitor" target="_blank" rel="noopener noreferrer">네이버 플레이스 리뷰 쓰기 ↗</a>
-          </div>
-        </div>
+        <p class="bm-note">기본 제공: 초장 · 간장 · 와사비 · 쌈장 (쌈채소 미제공) · 그날 수조 상황에 따라 어종 구성이 달라질 수 있어요.</p>
       </div>
 
       <div class="ord-info">
@@ -2594,10 +2607,165 @@ a.channel:active { transform: scale(0.99); }
   </div>
 </footer>
 
-<div class="callbar" role="group" aria-label="빠른 주문">
-  <a class="callbar-btn callbar-order" href="#order">🛒 온라인 주문</a>
-  <a class="callbar-btn callbar-call" href="tel:061-665-3119">📞 061-665-3119</a>
+<div class="cartbar" id="cartbar" role="region" aria-label="장바구니">
+  <button type="button" class="cartbar-main" id="cartbar-main" aria-label="메뉴로 이동">
+    <span class="cartbar-label" id="cartbar-label"><span class="cartbar-empty-t">🛒 메뉴를 담아 바로 주문하세요</span></span>
+  </button>
+  <a class="cartbar-call" id="cartbar-call" href="tel:061-665-3119">📞 061-665-3119</a>
+  <button type="button" class="cartbar-go" id="cartbar-go" hidden>주문하기 →</button>
 </div>
+
+<div class="sheet-backdrop" id="sheet-backdrop" hidden>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">
+    <div class="sheet-top">
+      <h2 class="sheet-title" id="sheet-title">주문하기</h2>
+      <button type="button" class="sheet-close" id="sheet-close" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body" id="sheet-body">
+      <div class="sheet-form" id="sheet-form">
+        <div class="sheet-seg" role="tablist" aria-label="수령 방법">
+          <button type="button" class="sheet-seg-btn is-on" role="tab" aria-selected="true" data-fulfil="delivery">🛵 배달</button>
+          <button type="button" class="sheet-seg-btn" role="tab" aria-selected="false" data-fulfil="pickup">🏪 방문 포장</button>
+        </div>
+        <p class="sheet-fulfil-note" id="sheet-fulfil-note">여수 시내 배달 · 최소 주문 40,000원 · 배달비 3,000원 (55,000원 이상 무료 · 여천·웅천·돌산은 기본 배달료, 둔덕 등 추가금)</p>
+
+        <section class="sheet-sec" aria-label="담은 메뉴">
+          <div class="sheet-sec-h">
+            <h3>담은 메뉴</h3>
+            <button type="button" class="sheet-edit" id="sheet-edit">메뉴 수정</button>
+          </div>
+          <ul class="sheet-items" id="sheet-items"></ul>
+        </section>
+
+        <section class="sheet-sec" aria-label="할인">
+          <label class="sheet-kakao">
+            <input type="checkbox" id="ord-kakao">
+            <span><b>카톡 첫 친구 5,000원 할인</b><small>여수 시민 한정 · 1회 한정</small></span>
+          </label>
+          <p class="sheet-hint" id="ord-kakao-hint">배달 주문에 적용하면 배달비 무료와 중복 할인은 어려워 기본 배달료 3,000원이 붙어요.</p>
+          <p class="sheet-verify" id="ord-verify" hidden>🏠 <b>여수 시민 확인</b> — 배달은 고르신 여수시 읍·면·동과 여수 관내 배달 주소로 확인하고, 방문 포장은 받으실 때 현장에서 1회 간단히 확인해요. 주민등록번호·신분증 사본은 받지 않습니다.</p>
+        </section>
+
+        <section class="sheet-sec sheet-total" aria-live="polite" aria-label="금액">
+          <div class="sheet-sum-row"><span>메뉴 합계</span><strong id="sheet-subtotal">0원</strong></div>
+          <div class="sheet-sum-row"><span>배달비</span><strong id="sheet-fee">0원</strong></div>
+          <p class="sheet-fee-note" id="sheet-fee-note"></p>
+          <div class="sheet-sum-row disc"><span>카톡 첫 친구 5,000원 할인</span><strong id="sheet-discount">0원</strong></div>
+          <div class="sheet-sum-row total"><span>총 결제 금액</span><strong id="sheet-total">0원</strong></div>
+        </section>
+        <p class="sheet-warn" id="sheet-min-warn" hidden>여수 시내 배달은 최소 주문 40,000원부터 가능해요. 메뉴를 더 담아 주세요.</p>
+
+        <section class="sheet-sec">
+          <h3>연락처 (휴대폰) <span class="req">필수</span></h3>
+          <input class="ord-input" type="tel" id="ord-phone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
+        </section>
+
+        <section class="sheet-sec" id="sheet-addr-sec">
+          <h3>배달 주소 <span class="req">필수</span></h3>
+          <select class="ord-input" id="ord-dong" aria-label="여수시 읍·면·동">
+            <option value="">선택해 주세요</option>
+              <optgroup label="읍·면">
+                <option value="돌산읍">돌산읍</option>
+                <option value="소라면">소라면</option>
+                <option value="율촌면">율촌면</option>
+                <option value="화양면">화양면</option>
+                <option value="남면">남면</option>
+                <option value="화정면">화정면</option>
+                <option value="삼산면">삼산면</option>
+              </optgroup>
+              <optgroup label="동">
+                <option value="동문동">동문동</option>
+                <option value="한려동">한려동</option>
+                <option value="중앙동">중앙동</option>
+                <option value="충무동">충무동</option>
+                <option value="광림동">광림동</option>
+                <option value="서강동">서강동</option>
+                <option value="대교동">대교동</option>
+                <option value="국동">국동</option>
+                <option value="월호동">월호동</option>
+                <option value="여서동">여서동</option>
+                <option value="문수동">문수동</option>
+                <option value="미평동">미평동</option>
+                <option value="둔덕동">둔덕동</option>
+                <option value="만덕동">만덕동</option>
+                <option value="쌍봉동">쌍봉동</option>
+                <option value="시전동">시전동</option>
+                <option value="여천동">여천동</option>
+                <option value="주삼동">주삼동</option>
+                <option value="삼일동">삼일동</option>
+                <option value="묘도동">묘도동</option>
+              </optgroup>
+          </select>
+          <input class="ord-input" id="ord-addr" autocomplete="street-address" placeholder="예: 충무로 00, 000아파트 101동 101호">
+        </section>
+
+        <section class="sheet-sec">
+          <h3>결제 방법</h3>
+          <label class="sheet-pay is-on">
+            <input type="radio" name="ord-pay" value="account" checked>
+            <span><b>계좌 직접 송금</b><small>입금 계좌는 주문 확인 문자/전화로 바로 안내해 드립니다 (계좌 확정 후 즉시 고정 표시)</small></span>
+          </label>
+          <label class="sheet-pay">
+            <input type="radio" name="ord-pay" value="naver">
+            <span><b>네이버페이 <span class="sheet-soon">오픈 예정</span></b><small>네이버 예약 검수 완료(12/27 예정) 후 바로 연결됩니다</small></span>
+          </label>
+        </section>
+
+        <button type="button" class="sheet-more" id="sheet-more" aria-expanded="false" aria-controls="sheet-more-panel">+ 요청사항 · 현금영수증 추가</button>
+        <section class="sheet-sec sheet-more-panel" id="sheet-more-panel" hidden>
+          <h3>요청사항 <span class="opt">선택</span></h3>
+          <textarea class="ord-input sheet-textarea" id="ord-request" rows="2" placeholder="예: 썰기 두껍게, 초장 따로, 도착 전 전화"></textarea>
+          <div class="sheet-sec" id="ord-field-cash">
+            <h3>현금영수증 발급 신청 번호 <span class="opt">선택</span></h3>
+            <input class="ord-input" id="ord-cash" inputmode="numeric" placeholder="휴대폰 번호 또는 현금영수증 번호">
+            <p class="sheet-hint">계좌 송금 후 발급된 영수증 사진으로 네이버 플레이스 영수증 리뷰를 쓸 수 있어요.</p>
+          </div>
+        </section>
+
+        <p class="sheet-error" id="ord-error" hidden></p>
+      </div>
+
+      <div class="sheet-done" id="ord-done" hidden tabindex="-1">
+        <h3 class="ord-done-title">✅ 주문 접수 준비 완료!</h3>
+        <p class="ord-done-lead">아래 <b>주문 내역을 사장님 휴대폰으로 문자 보내기</b>를 누르면 접수됩니다.</p>
+        <pre class="ord-receipt" id="ord-receipt"></pre>
+        <div class="ord-done-actions">
+          <a class="btn ord-sms" id="ord-sms" href="tel:010-8869-2759">📱 사장님(010-8869-2759)에게 주문 문자 보내기</a>
+          <button type="button" class="btn btn-kakao" id="ord-copy">📋 주문 내역 복사</button>
+          <a class="btn btn-line-dark" href="tel:061-665-3119">📞 가게 전화 061-665-3119</a>
+        </div>
+        <p class="ord-copy-note" id="ord-copy-note" hidden>주문 내역을 복사했어요. 카카오톡 채널 '여수수산시장 전주횟집'이나 문자로 붙여넣어 보내 주세요.</p>
+        <p class="ord-copy-hint">주문 내역을 길게 눌러 직접 선택·복사할 수도 있어요.</p>
+
+        <div class="ord-after">
+          <div class="ord-after-card">
+            <h4>① 계좌 직접 송금</h4>
+            <p class="ord-account-note">입금 계좌는 주문 확인 문자/전화로 바로 안내해 드립니다 (계좌 확정 후 즉시 고정 표시)</p>
+            <p>현금영수증 발급을 원하시면 주문 내역에 적어 주신 번호로 발급해 드립니다. 발급된 영수증 사진으로 <b>네이버 플레이스 영수증 리뷰</b>를 쓰실 수 있어요.</p>
+          </div>
+          <div class="ord-after-card">
+            <h4>② 네이버 예약 / 네이버페이 결제</h4>
+            <p>네이버 예약 검수 완료(12/27 예정) 후 바로 연결됩니다. 연결되면 네이버 예약·결제 이용 내역에서 바로 리뷰를 쓰실 수 있어요.</p>
+          </div>
+        </div>
+
+        <div class="ord-review">
+          <p class="ord-review-title">💬 결제 후 네이버 플레이스 리뷰를 남겨 주세요</p>
+          <ul class="ord-review-list">
+            <li><b>네이버 예약 / 네이버페이 결제</b> → 네이버 예약·결제 이용 내역에서 바로 리뷰 작성</li>
+            <li><b>계좌 직접 송금</b> → 현금영수증 발급 안내를 받고, 발급된 영수증 사진으로 네이버 플레이스 영수증 리뷰 작성</li>
+          </ul>
+          <a class="btn ord-review-link" href="https://m.place.naver.com/restaurant/2034020182/review/visitor" target="_blank" rel="noopener noreferrer">네이버 플레이스 리뷰 쓰기 ↗</a>
+        </div>
+        <button type="button" class="sheet-done-close" id="ord-done-close">메뉴로 돌아가기</button>
+      </div>
+    </div>
+    <div class="sheet-foot" id="sheet-foot">
+      <button type="button" class="sheet-submit" id="ord-submit">0원 주문하기</button>
+    </div>
+  </div>
+</div>
+
 
 <script>
 (function () {
@@ -2668,19 +2836,21 @@ a.channel:active { transform: scale(0.99); }
 </script>
 
 <script>
-/* 2026-12-23 홈페이지 쉬운 주문 폼: 메뉴 수량·합계·배달비·카톡 할인·주문 문자·복사 */
+/* 2026-12-24 배민 스타일 초간략 주문: 메뉴 담기 → 하단 장바구니 바 → 주문서 바텀시트 → 완료 */
 (function () {
-  var menu = document.getElementById('ord-menu');
+  var menu = document.getElementById('bm-menu');
   if (!menu) return;
 
   function KRW(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원'; }
   function digits(s) { return String(s).replace(/[^0-9]/g, ''); }
   function byId(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
-  var items = Array.prototype.map.call(menu.querySelectorAll('.ord-item'), function (li) {
+  var items = Array.prototype.map.call(menu.querySelectorAll('.bm-item'), function (li) {
     return {
       id: li.getAttribute('data-id'),
       name: li.getAttribute('data-name'),
+      cat: li.getAttribute('data-cat'),
       price: parseInt(li.getAttribute('data-price'), 10),
       el: li
     };
@@ -2689,23 +2859,40 @@ a.channel:active { transform: scale(0.99); }
   items.forEach(function (it) { qty[it.id] = 0; });
 
   var el = {
-    count: byId('ord-count'), subtotal: byId('ord-subtotal'), fee: byId('ord-fee'), feeNote: byId('ord-fee-note'),
-    discount: byId('ord-discount'), total: byId('ord-total'), minWarn: byId('ord-min-warn'),
-    phone: byId('ord-phone'), dong: byId('ord-dong'), dongLabel: byId('ord-dong-label'), dongHint: byId('ord-dong-hint'),
-    addr: byId('ord-addr'), fieldAddr: byId('ord-field-addr'), fieldPickup: byId('ord-field-pickup'), pickupTime: byId('ord-pickup-time'),
-    request: byId('ord-request'), kakao: byId('ord-kakao'), verify: byId('ord-verify'),
-    cash: byId('ord-cash'), fieldCash: byId('ord-field-cash'),
-    error: byId('ord-error'), submit: byId('ord-submit'), done: byId('ord-done'), receipt: byId('ord-receipt'),
-    sms: byId('ord-sms'), copy: byId('ord-copy'), copyNote: byId('ord-copy-note')
+    cartbar: byId('cartbar'), cartMain: byId('cartbar-main'), cartLabel: byId('cartbar-label'), cartCall: byId('cartbar-call'), cartGo: byId('cartbar-go'),
+    backdrop: byId('sheet-backdrop'), sheet: byId('sheet'), sheetTitle: byId('sheet-title'), sheetBody: byId('sheet-body'), sheetClose: byId('sheet-close'),
+    form: byId('sheet-form'), done: byId('ord-done'), foot: byId('sheet-foot'),
+    fulfilNote: byId('sheet-fulfil-note'), addrSec: byId('sheet-addr-sec'),
+    itemsBox: byId('sheet-items'), edit: byId('sheet-edit'),
+    subtotal: byId('sheet-subtotal'), fee: byId('sheet-fee'), feeNote: byId('sheet-fee-note'),
+    discount: byId('sheet-discount'), total: byId('sheet-total'), minWarn: byId('sheet-min-warn'),
+    kakao: byId('ord-kakao'), kakaoHint: byId('ord-kakao-hint'), verify: byId('ord-verify'),
+    phone: byId('ord-phone'), dong: byId('ord-dong'), addr: byId('ord-addr'),
+    request: byId('ord-request'), cash: byId('ord-cash'), fieldCash: byId('ord-field-cash'),
+    more: byId('sheet-more'), morePanel: byId('sheet-more-panel'),
+    error: byId('ord-error'), submit: byId('ord-submit'),
+    receipt: byId('ord-receipt'), sms: byId('ord-sms'), copy: byId('ord-copy'), copyNote: byId('ord-copy-note'),
+    doneClose: byId('ord-done-close')
   };
 
-  var fulfilRadios = document.querySelectorAll('input[name="ord-fulfil"]');
+  var fulfilBtns = document.querySelectorAll('.sheet-seg-btn');
   var payRadios = document.querySelectorAll('input[name="ord-pay"]');
   var chosen = { fulfil: 'delivery', pay: 'account' };
 
   function selectedRadio(list, fallback) {
     for (var i = 0; i < list.length; i++) { if (list[i].checked) return list[i].value; }
     return fallback;
+  }
+
+  /* 카테고리 알약 탭 */
+  var tabs = document.querySelectorAll('.bm-tab');
+  var panes = document.querySelectorAll('.bm-pane');
+  for (var t = 0; t < tabs.length; t++) {
+    tabs[t].addEventListener('click', function () {
+      var cat = this.getAttribute('data-cat');
+      for (var a = 0; a < tabs.length; a++) tabs[a].setAttribute('aria-selected', tabs[a].getAttribute('data-cat') === cat ? 'true' : 'false');
+      for (var b = 0; b < panes.length; b++) panes[b].hidden = panes[b].getAttribute('data-pane') !== cat;
+    });
   }
 
   function calc() {
@@ -2722,12 +2909,12 @@ a.channel:active { transform: scale(0.99); }
     var kakaoOn = !!el.kakao.checked && subtotal > 0;
     var fee = 0, feeNote = '';
     if (!isDelivery) {
-      feeNote = '시장 방문 픽업은 배달비 0원입니다.';
+      feeNote = '시장 방문 포장은 배달비 0원입니다.';
     } else if (subtotal === 0) {
-      feeNote = '메뉴를 고르면 배달비가 계산됩니다. (최소 주문 40,000원 · 배달비 3,000원 · 55,000원 이상 무료)';
+      feeNote = '메뉴를 담으면 배달비가 계산됩니다. (최소 주문 40,000원 · 배달비 3,000원 · 55,000원 이상 무료)';
     } else if (kakaoOn) {
       fee = 3000;
-      feeNote = '카톡 첫 친구 할인을 적용하면 배달비 무료와 중복할인은 어려워 기본 배달료 3,000원이 붙습니다. (여천·웅천·돌산은 기본 배달료, 둔덕 등 추가금)';
+      feeNote = '카톡 첫 친구 할인을 적용하면 배달비 무료와 중복 할인은 어려워 기본 배달료 3,000원이 붙습니다. (여천·웅천·돌산은 기본 배달료, 둔덕 등 추가금)';
     } else if (subtotal >= 55000) {
       fee = 0;
       feeNote = '55,000원 이상 주문은 배달비 무료입니다. (여천·웅천·돌산은 기본 배달료, 둔덕 등 추가금)';
@@ -2740,19 +2927,57 @@ a.channel:active { transform: scale(0.99); }
     return { count: count, subtotal: subtotal, fee: fee, feeNote: feeNote, discount: discount, total: total, lines: lines, isDelivery: isDelivery, kakaoOn: kakaoOn };
   }
 
-  function render() {
+  function renderCartBar() {
     var c = calc();
-    el.count.textContent = c.count + '개';
+    if (c.count > 0) {
+      el.cartbar.classList.add('is-filled');
+      el.cartLabel.innerHTML = '<span class="cartbar-count">' + c.count + '개</span><span class="cartbar-sep">·</span><span class="cartbar-sum-label">총</span><span class="cartbar-total">' + KRW(c.subtotal) + '</span>';
+      el.cartCall.hidden = true;
+      el.cartGo.hidden = false;
+      el.cartMain.setAttribute('aria-label', '주문서 열기 · ' + c.count + '개 총 ' + KRW(c.subtotal));
+    } else {
+      el.cartbar.classList.remove('is-filled');
+      el.cartLabel.innerHTML = '<span class="cartbar-empty-t">🛒 메뉴를 담아 바로 주문하세요</span>';
+      el.cartCall.hidden = false;
+      el.cartGo.hidden = true;
+      el.cartMain.setAttribute('aria-label', '메뉴로 이동');
+    }
+  }
+
+  function renderTabCounts() {
+    var sums = {};
+    items.forEach(function (it) { if (qty[it.id] > 0) sums[it.cat] = (sums[it.cat] || 0) + qty[it.id]; });
+    var badges = document.querySelectorAll('[data-tab-n]');
+    for (var i = 0; i < badges.length; i++) {
+      var n = sums[badges[i].getAttribute('data-tab-n')] || 0;
+      badges[i].textContent = String(n);
+      badges[i].hidden = n === 0;
+    }
+  }
+
+  function renderSheet() {
+    var c = calc();
     el.subtotal.textContent = KRW(c.subtotal);
     el.fee.textContent = KRW(c.fee);
     el.feeNote.textContent = c.feeNote;
     el.discount.textContent = c.discount > 0 ? '-' + KRW(c.discount) : '0원';
     el.total.textContent = KRW(c.total);
-    if (el.minWarn) el.minWarn.hidden = !(c.isDelivery && c.subtotal > 0 && c.subtotal < 40000);
+    el.minWarn.hidden = !(c.isDelivery && c.subtotal > 0 && c.subtotal < 40000);
+    el.submit.textContent = KRW(c.total) + ' 주문하기';
+    var html = '';
+    c.lines.forEach(function (l) {
+      html += '<li class="sheet-item"><span class="sheet-item-name">' + esc(l.name) + ' <b>×' + l.qty + '</b></span><span class="sheet-item-amt">' + KRW(l.amount) + '</span></li>';
+    });
+    el.itemsBox.innerHTML = html;
   }
 
   function hideDone() {
-    if (!el.done.hidden) { el.done.hidden = true; el.error.hidden = true; }
+    if (el.done.hidden) return;
+    el.done.hidden = true;
+    el.form.hidden = false;
+    el.foot.hidden = false;
+    el.error.hidden = true;
+    el.sheetTitle.textContent = '주문하기';
   }
 
   function setQty(id, value) {
@@ -2760,78 +2985,130 @@ a.channel:active { transform: scale(0.99); }
     items.forEach(function (it) {
       if (it.id !== id) return;
       var num = it.el.querySelector('[data-qty]');
+      var add = it.el.querySelector('.bm-add');
+      var box = it.el.querySelector('.bm-qty');
       if (num) num.textContent = String(qty[id]);
-      var minus = it.el.querySelector('.ord-qty-btn[data-step="-1"]');
-      if (minus) minus.disabled = qty[id] <= 0;
-      if (qty[id] > 0) it.el.classList.add('has-qty'); else it.el.classList.remove('has-qty');
+      if (add) add.hidden = qty[id] > 0;
+      if (box) box.hidden = qty[id] <= 0;
     });
     hideDone();
-    render();
+    renderTabCounts();
+    renderCartBar();
+    if (!el.backdrop.hidden) renderSheet();
   }
 
   menu.addEventListener('click', function (ev) {
-    var btn = ev.target && ev.target.closest ? ev.target.closest('.ord-qty-btn') : null;
-    if (!btn) return;
-    var li = btn.closest('.ord-item');
-    if (!li) return;
-    var id = li.getAttribute('data-id');
-    var step = parseInt(btn.getAttribute('data-step'), 10);
-    setQty(id, (qty[id] || 0) + step);
-  });
-
-  function markChoices(list) {
-    for (var i = 0; i < list.length; i++) {
-      var wrap = list[i].closest('.ord-choice');
-      if (wrap) {
-        if (list[i].checked) wrap.classList.add('is-on'); else wrap.classList.remove('is-on');
+    var target = ev.target;
+    if (!target || !target.closest) return;
+    var addBtn = target.closest('.bm-add');
+    if (addBtn) {
+      var liAdd = addBtn.closest('.bm-item');
+      if (liAdd) setQty(liAdd.getAttribute('data-id'), 1);
+      return;
+    }
+    var stepBtn = target.closest('.bm-qty-btn');
+    if (stepBtn) {
+      var liStep = stepBtn.closest('.bm-item');
+      if (liStep) {
+        var sid = liStep.getAttribute('data-id');
+        setQty(sid, (qty[sid] || 0) + parseInt(stepBtn.getAttribute('data-step'), 10));
       }
     }
+  });
+
+  function scrollToOrder() {
+    var sec = document.getElementById('order');
+    if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  function syncFulfil() {
-    chosen.fulfil = selectedRadio(fulfilRadios, 'delivery');
-    var isDelivery = chosen.fulfil === 'delivery';
-    el.fieldAddr.hidden = !isDelivery;
-    el.fieldPickup.hidden = isDelivery;
-    el.dongLabel.innerHTML = isDelivery ? '여수시 읍·면·동 <span class="req">필수</span>' : '사시는 여수시 읍·면·동 <span class="req">필수</span>';
-    el.dongHint.textContent = isDelivery ? '배달받으실 여수시 읍·면·동을 골라 주세요.' : '여수 시민 확인용으로 사시는 여수시 읍·면·동을 골라 주세요. 픽업 때 현장에서 1회 간단히 확인합니다.';
-    markChoices(fulfilRadios);
+  var lastFocus = null;
+  function openSheet() {
+    if (calc().count === 0) { scrollToOrder(); return; }
+    lastFocus = document.activeElement;
     hideDone();
-    render();
+    el.error.hidden = true;
+    renderSheet();
+    el.backdrop.hidden = false;
+    document.body.classList.add('sheet-open');
+    el.sheetBody.scrollTop = 0;
+    try { el.sheet.focus(); } catch (e) {}
+  }
+  function closeSheet() {
+    if (el.backdrop.hidden) return;
+    el.backdrop.hidden = true;
+    document.body.classList.remove('sheet-open');
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+  }
+
+  el.cartMain.addEventListener('click', function () {
+    if (calc().count > 0) openSheet(); else scrollToOrder();
+  });
+  el.cartGo.addEventListener('click', openSheet);
+  el.sheetClose.addEventListener('click', closeSheet);
+  el.backdrop.addEventListener('click', function (ev) { if (ev.target === el.backdrop) closeSheet(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !el.backdrop.hidden) closeSheet(); });
+  el.edit.addEventListener('click', function () { closeSheet(); scrollToOrder(); });
+  el.doneClose.addEventListener('click', closeSheet);
+
+  function syncFulfil() {
+    var isDelivery = chosen.fulfil === 'delivery';
+    for (var i = 0; i < fulfilBtns.length; i++) {
+      var on = fulfilBtns[i].getAttribute('data-fulfil') === chosen.fulfil;
+      fulfilBtns[i].classList.toggle('is-on', on);
+      fulfilBtns[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    el.addrSec.hidden = !isDelivery;
+    el.fulfilNote.textContent = isDelivery
+      ? '여수 시내 배달 · 최소 주문 40,000원 · 배달비 3,000원 (55,000원 이상 무료 · 여천·웅천·돌산은 기본 배달료, 둔덕 등 추가금)'
+      : '여수수산시장 전주횟집 직접 픽업 · 배달비 0원 · 공영주차장 최초 60분 무료';
+    el.kakaoHint.textContent = isDelivery
+      ? '배달 주문에 적용하면 배달비 무료와 중복 할인은 어려워 기본 배달료 3,000원이 붙어요.'
+      : '여수 시민 한정 · 1회 한정 · 방문 포장에도 적용돼요. 받으실 때 현장에서 1회 간단히 확인해요.';
+    el.request.setAttribute('placeholder', isDelivery ? '예: 썰기 두껍게, 초장 따로, 도착 전 전화' : '예: 오늘 18:00쯤 픽업, 썰기 두껍게');
+    hideDone();
+    renderSheet();
+  }
+  for (var f = 0; f < fulfilBtns.length; f++) {
+    fulfilBtns[f].addEventListener('click', function () {
+      chosen.fulfil = this.getAttribute('data-fulfil');
+      syncFulfil();
+    });
   }
 
   function syncPay() {
     chosen.pay = selectedRadio(payRadios, 'account');
+    for (var i = 0; i < payRadios.length; i++) {
+      var wrap = payRadios[i].closest('.sheet-pay');
+      if (wrap) wrap.classList.toggle('is-on', payRadios[i].checked);
+    }
     el.fieldCash.hidden = chosen.pay !== 'account';
-    markChoices(payRadios);
+    hideDone();
   }
-
-  for (var i = 0; i < fulfilRadios.length; i++) fulfilRadios[i].addEventListener('change', syncFulfil);
-  for (var j = 0; j < payRadios.length; j++) payRadios[j].addEventListener('change', syncPay);
+  for (var p = 0; p < payRadios.length; p++) payRadios[p].addEventListener('change', syncPay);
 
   el.kakao.addEventListener('change', function () {
     el.verify.hidden = !el.kakao.checked;
     hideDone();
-    render();
+    renderSheet();
   });
 
-  var card = document.querySelector('.order-card');
-  if (card) {
-    card.addEventListener('input', function (ev) {
-      if (ev.target && ev.target.id === 'ord-kakao') return;
-      hideDone();
-    });
-    card.addEventListener('change', function (ev) {
-      if (ev.target && (ev.target.name === 'ord-fulfil' || ev.target.name === 'ord-pay' || ev.target.id === 'ord-kakao')) return;
-      hideDone();
-    });
-  }
+  el.more.addEventListener('click', function () {
+    var open = el.morePanel.hidden;
+    el.morePanel.hidden = !open;
+    el.more.setAttribute('aria-expanded', open ? 'true' : 'false');
+    el.more.textContent = open ? '− 요청사항 · 현금영수증 접기' : '+ 요청사항 · 현금영수증 추가';
+  });
+
+  el.form.addEventListener('input', function (ev) { if (ev.target && ev.target.id !== 'ord-kakao') hideDone(); });
+  el.form.addEventListener('change', function (ev) {
+    if (ev.target && (ev.target.name === 'ord-pay' || ev.target.id === 'ord-kakao')) return;
+    hideDone();
+  });
 
   function showError(msg) {
     el.error.textContent = msg;
     el.error.hidden = false;
-    hideDone();
-    if (el.error.scrollIntoView) el.error.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    if (el.error.scrollIntoView) el.error.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
 
   function buildReceipt(c) {
@@ -2845,9 +3122,9 @@ a.channel:active { transform: scale(0.99); }
     if (c.isDelivery) {
       out.push('수령: 여수 시내 배달 · ' + el.dong.value + ' · ' + el.addr.value.trim());
     } else {
-      var pt = el.pickupTime.value.trim();
-      out.push('수령: 시장 방문 픽업' + (pt ? ' (' + pt + ')' : ''));
+      out.push('수령: 시장 방문 픽업');
     }
+    if (el.request.value.trim()) out.push('요청사항: ' + el.request.value.trim());
     out.push('연락처: ' + el.phone.value.trim());
     out.push('결제 방법: ' + (chosen.pay === 'account' ? '계좌 직접 송금' : '네이버 예약 / 네이버페이 (검수 완료 후 연결 예정)'));
     if (chosen.pay === 'account') {
@@ -2857,16 +3134,15 @@ a.channel:active { transform: scale(0.99); }
     } else {
       out.push('(네이버 예약 검수 완료(12/27 예정) 후 바로 연결됩니다)');
     }
-    if (el.request.value.trim()) out.push('요청사항: ' + el.request.value.trim());
     return out.join('\n');
   }
 
   function submit() {
     var c = calc();
-    if (c.count === 0) return showError('먼저 메뉴를 하나 이상 골라 주세요. (+ 버튼을 눌러 담으세요)');
+    if (c.count === 0) return showError('먼저 메뉴를 하나 이상 담아 주세요.');
     if (digits(el.phone.value).length < 9) return showError('연락처(휴대폰 번호)를 정확히 적어 주세요.');
-    if (!el.dong.value) return showError('여수시 읍·면·동을 골라 주세요.');
     if (c.isDelivery) {
+      if (!el.dong.value) return showError('여수시 읍·면·동을 골라 주세요.');
       if (!el.addr.value.trim()) return showError('배달받으실 상세 주소를 적어 주세요.');
       if (c.subtotal < 40000) return showError('여수 시내 배달은 최소 주문 40,000원부터 가능합니다. 메뉴를 더 담아 주세요.');
     }
@@ -2876,9 +3152,12 @@ a.channel:active { transform: scale(0.99); }
     el.sms.setAttribute('href', 'sms:01088692759?body=' + encodeURIComponent(text));
     el.copyNote.hidden = true;
     el.copyNote.textContent = '주문 내역을 복사했어요. 카카오톡 채널 \'여수수산시장 전주횟집\'이나 문자로 붙여넣어 보내 주세요.';
+    el.form.hidden = true;
+    el.foot.hidden = true;
     el.done.hidden = false;
-    if (el.done.scrollIntoView) el.done.scrollIntoView({ block: 'start', behavior: 'smooth' });
-    if (el.done.focus) el.done.focus();
+    el.sheetTitle.textContent = '주문 접수 준비 완료';
+    el.sheetBody.scrollTop = 0;
+    try { el.done.focus(); } catch (e) {}
   }
 
   el.submit.addEventListener('click', submit);
@@ -2918,7 +3197,9 @@ a.channel:active { transform: scale(0.99); }
 
   syncFulfil();
   syncPay();
-  render();
+  renderTabCounts();
+  renderCartBar();
+  renderSheet();
 })();
 </script>
 </body>
