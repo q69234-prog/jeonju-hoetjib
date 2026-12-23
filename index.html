@@ -2267,7 +2267,7 @@ body.sheet-open { overflow: hidden; }
           </div>
           <div class="info-row">
             <span class="info-k">배달</span>
-            <span class="info-v">여수 시내 배달 · 최소 주문 40,000원<br>배달비 기본 3,000원 (여천·웅천·돌산은 기본 배달료 있습니다 · 둔덕 등 추가금)</span>
+            <span class="info-v">여수 시내 배달<br>배달비 기본 3,000원, 여천·웅천·돌산·둔덕 등은 추가요금 있습니다</span>
           </div>
           <div class="info-row">
             <span class="info-k">주차</span>
@@ -2358,7 +2358,7 @@ body.sheet-open { overflow: hidden; }
           <button type="button" class="sheet-seg-btn is-on" role="tab" aria-selected="true" data-fulfil="delivery">🛵 배달</button>
           <button type="button" class="sheet-seg-btn" role="tab" aria-selected="false" data-fulfil="pickup">🏪 방문 포장</button>
         </div>
-        <p class="sheet-fulfil-note" id="sheet-fulfil-note">여수 시내 배달 · 최소 주문 40,000원 · 배달비 기본 3,000원 (여천·웅천·돌산은 기본 배달료, 둔덕 등 추가금)</p>
+        <p class="sheet-fulfil-note" id="sheet-fulfil-note">여수 시내 배달 · 배달비 기본 3,000원, 여천·웅천·돌산·둔덕 등은 추가요금 있습니다</p>
 
         <section class="sheet-sec" aria-label="담은 메뉴">
           <div class="sheet-sec-h">
@@ -2382,7 +2382,6 @@ body.sheet-open { overflow: hidden; }
           <p class="sheet-fee-note" id="sheet-fee-note"></p>
           <div class="sheet-sum-row total"><span>총 결제 금액</span><strong id="sheet-total">0원</strong></div>
         </section>
-        <p class="sheet-warn" id="sheet-min-warn" hidden>여수 시내 배달은 최소 주문 40,000원부터 가능해요. 메뉴를 더 담아 주세요.</p>
 
         <section class="sheet-sec">
           <h3>연락처 (휴대폰) <span class="req">필수</span></h3>
@@ -2614,10 +2613,10 @@ body.sheet-open { overflow: hidden; }
     if (!isDelivery) {
       feeNote = '방문 포장 시 배달비 없음';
     } else if (subtotal === 0) {
-      feeNote = '메뉴를 담으면 배달비 3,000원이 더해집니다. (최소 주문 40,000원)';
+      feeNote = '메뉴를 담으면 배달비 기본 3,000원이 더해집니다. 여천·웅천·돌산·둔덕 등은 추가요금 있습니다.';
     } else {
       fee = 3000;
-      feeNote = '배달비 기본 3,000원입니다. (여천·웅천·돌산은 기본 배달료, 둔덕 등 추가금)';
+      feeNote = '배달비 기본 3,000원, 여천·웅천·돌산·둔덕 등은 추가요금 있습니다.';
     }
     var discount = 0;
     var total = Math.max(0, subtotal + fee - discount);
@@ -2648,7 +2647,7 @@ body.sheet-open { overflow: hidden; }
     el.feeNote.textContent = c.feeNote;
     if (el.discount) el.discount.textContent = '0원';
     el.total.textContent = KRW(c.total);
-    el.minWarn.hidden = !(c.isDelivery && c.subtotal > 0 && c.subtotal < 40000);
+    if (el.minWarn) el.minWarn.hidden = true;
     el.submit.textContent = KRW(c.total) + ' 주문하기';
     var html = '';
     c.lines.forEach(function (l) {
@@ -2744,7 +2743,7 @@ body.sheet-open { overflow: hidden; }
     }
     el.addrSec.hidden = !isDelivery;
     el.fulfilNote.textContent = isDelivery
-      ? '여수 시내 배달 · 최소 주문 40,000원 · 배달비 기본 3,000원 (여천·웅천·돌산은 기본 배달료, 둔덕 등 추가금)'
+      ? '여수 시내 배달 · 배달비 기본 3,000원, 여천·웅천·돌산·둔덕 등은 추가요금 있습니다'
       : '여수수산시장 전주횟집 직접 픽업 · 방문 포장 시 배달비 없음 · 공영주차장 최초 60분 무료';
     el.kakaoHint.textContent = '리뷰 약속 시 간장·초장·쌈장을 제공해요.';
     el.request.setAttribute('placeholder', isDelivery ? '예: 썰기 두껍게, 초장 따로, 도착 전 전화' : '예: 오늘 18:00쯤 픽업, 썰기 두껍게');
@@ -2827,7 +2826,6 @@ body.sheet-open { overflow: hidden; }
     if (c.isDelivery) {
       if (!el.dong.value) return showError('여수시 읍·면·동을 골라 주세요.');
       if (!el.addr.value.trim()) return showError('배달받으실 상세 주소를 적어 주세요.');
-      if (c.subtotal < 40000) return showError('여수 시내 배달은 최소 주문 40,000원부터 가능합니다. 메뉴를 더 담아 주세요.');
     }
     el.error.hidden = true;
     var text = buildReceipt(c);
