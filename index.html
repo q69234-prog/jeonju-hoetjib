@@ -2903,7 +2903,7 @@ body.sheet-open { overflow: hidden; }
 (function(){
 /* ============================================================
    ★★★ 품절 목록 — 손님 전체에게 적용하려면 여기 한곳만 바꾸세요 ★★★
-   예) 광어회와 방어회 2인만 품절:  var SOLD_OUT = ["광어회", "방어회 2인"];
+   예) 광어와 방어회 2인만 품절:  var SOLD_OUT = ["광어", "방어회 2인"];
    이름 일부만 적으면 그 이름이 들어간 메뉴가 모두 품절됩니다.
    예) "방어회" = 방어회 2인·4인 모두 / "모둠회" = 모둠회 2인·3인·4인 모두
    품절이 없으면 빈 목록으로 두세요:  var SOLD_OUT = [];
@@ -2951,13 +2951,13 @@ function apply(){
     }
     if(badge) badge.hidden = !off;
     if(off){
-      var minus = item.querySelector('.bm-qty-btn[data-act="-1"]');
+      var minus = item.querySelector('.bm-qty-btn[data-step="-1"]');
       var num = item.querySelector('.bm-qty-num');
       var guard = 0;
       while(minus && num && parseInt(num.textContent,10) > 0 && guard++ < 99){ minus.click(); }
     }
     var add = item.querySelector('.bm-add');
-    if(add){ add.disabled = off; add.textContent = off ? '품절' : '담기'; }
+    if(add){ add.disabled = off; add.textContent = off ? '품절' : '+ 담기'; }
     item.querySelectorAll('.bm-qty-btn').forEach(function(b){ b.disabled = off; });
     var chk = item.querySelector('.soldout-toggle input');
     if(chk) chk.checked = off;
@@ -2968,7 +2968,7 @@ function apply(){
 /* 품절 메뉴는 어떤 경로로도 담기지 않게 한 번 더 막는다 (빼기는 허용) */
 document.addEventListener('click', function(ev){
   var btn = ev.target.closest ? ev.target.closest('.bm-add,.bm-qty-btn') : null;
-  if(!btn || btn.getAttribute('data-act') === '-1') return;
+  if(!btn || btn.getAttribute('data-step') === '-1') return;
   var item = btn.closest('.bm-item');
   if(item && isSold(item.getAttribute('data-name'))){
     ev.preventDefault(); ev.stopPropagation();
