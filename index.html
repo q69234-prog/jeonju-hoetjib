@@ -2886,5 +2886,148 @@ body.sheet-open { overflow: hidden; }
   renderSheet();
 })();
 </script>
+<!-- ===== 메뉴 품절 기능 (2026-12-24 추가) ===== -->
+<style>
+.bm-item.is-soldout .bm-info{opacity:.45}
+.bm-item.is-soldout .bm-name{text-decoration:line-through}
+.soldout-badge{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#c0392b;color:#fff;font-size:11px;font-weight:700;text-decoration:none;vertical-align:2px}
+.bm-add:disabled{background:#b9b9b9!important;color:#fff!important;cursor:not-allowed}
+.bm-qty-btn:disabled{opacity:.35;cursor:not-allowed}
+.soldout-toggle{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:4px 8px;border:1px solid #d9a400;border-radius:999px;background:#fff8e1;font-size:12px;font-weight:700;color:#7a5b00;cursor:pointer}
+.soldout-toggle input{width:16px;height:16px;accent-color:#c0392b}
+#adminBar{position:sticky;top:0;z-index:60;background:#fff3cd;border-bottom:2px solid #d9a400;padding:10px 14px;font-size:13px;line-height:1.5;color:#5c4700}
+#adminBar b{font-size:14px}
+#adminBar button,#adminBar a{display:inline-block;margin:6px 6px 0 0;padding:6px 10px;border:1px solid #d9a400;border-radius:8px;background:#fff;color:#5c4700;font-size:12px;font-weight:700;text-decoration:none;cursor:pointer}
+</style>
+<script>
+(function(){
+/* ============================================================
+   ★★★ 품절 목록 — 손님 전체에게 적용하려면 여기 한곳만 바꾸세요 ★★★
+   예) 광어회와 방어회 2인만 품절:  var SOLD_OUT = ["광어회", "방어회 2인"];
+   이름 일부만 적으면 그 이름이 들어간 메뉴가 모두 품절됩니다.
+   예) "방어회" = 방어회 2인·4인 모두 / "모둠회" = 모둠회 2인·3인·4인 모두
+   품절이 없으면 빈 목록으로 두세요:  var SOLD_OUT = [];
+   ------------------------------------------------------------
+   사장님 모드: 홈페이지 주소 뒤에 ?사장님 (또는 ?admin) 을 붙이면
+   메뉴마다 품절 체크박스가 나옵니다. 체크는 그 기기(브라우저)에만
+   저장되어 손님 전체에게 실시간으로 퍼지지 않습니다. 전체 손님에게
+   적용하려면 체크 후 [품절 목록 복사]를 눌러 복사된 내용을 코드의
+   SOLD_OUT 자리에 붙여넣고 업로드하거나, Muse에게 보내 주세요.
+   ============================================================ */
+var SOLD_OUT = [];
+var KEY = 'jeonju-soldout-v1';
+function norm(s){ return String(s||'').replace(/\s+/g,''); }
+var params = new URLSearchParams(location.search);
+var isAdmin = params.has('사장님') || params.has('admin');
+var sold = new Set();
+SOLD_OUT.forEach(function(n){ sold.add(norm(n)); });
+try{
+  var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+  if(saved && saved.base === SOLD_OUT.join('|') && Array.isArray(saved.list)){
+    sold = new Set(saved.list.map(norm));
+  }
+}catch(e){}
+function isSold(name){
+  var n = norm(name), hit = false;
+  sold.forEach(function(s){ if(s && n.indexOf(s) !== -1) hit = true; });
+  return hit;
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify({base:SOLD_OUT.join('|'), list:Array.from(sold)})); }catch(e){}
+}
+var items = Array.prototype.slice.call(document.querySelectorAll('.bm-item'));
+function apply(){
+  items.forEach(function(item){
+    var name = item.getAttribute('data-name') || '';
+    var off = isSold(name);
+    item.classList.toggle('is-soldout', off);
+    var nameEl = item.querySelector('.bm-name');
+    var badge = item.querySelector('.soldout-badge');
+    if(off && nameEl && !badge){
+      badge = document.createElement('span');
+      badge.className = 'soldout-badge';
+      badge.textContent = '품절';
+      nameEl.appendChild(badge);
+    }
+    if(badge) badge.hidden = !off;
+    if(off){
+      var minus = item.querySelector('.bm-qty-btn[data-act="-1"]');
+      var num = item.querySelector('.bm-qty-num');
+      var guard = 0;
+      while(minus && num && parseInt(num.textContent,10) > 0 && guard++ < 99){ minus.click(); }
+    }
+    var add = item.querySelector('.bm-add');
+    if(add){ add.disabled = off; add.textContent = off ? '품절' : '담기'; }
+    item.querySelectorAll('.bm-qty-btn').forEach(function(b){ b.disabled = off; });
+    var chk = item.querySelector('.soldout-toggle input');
+    if(chk) chk.checked = off;
+  });
+  var cnt = document.getElementById('adminCount');
+  if(cnt) cnt.textContent = items.filter(function(i){ return isSold(i.getAttribute('data-name')); }).length;
+}
+/* 품절 메뉴는 어떤 경로로도 담기지 않게 한 번 더 막는다 (빼기는 허용) */
+document.addEventListener('click', function(ev){
+  var btn = ev.target.closest ? ev.target.closest('.bm-add,.bm-qty-btn') : null;
+  if(!btn || btn.getAttribute('data-act') === '-1') return;
+  var item = btn.closest('.bm-item');
+  if(item && isSold(item.getAttribute('data-name'))){
+    ev.preventDefault(); ev.stopPropagation();
+  }
+}, true);
+if(isAdmin){
+  var bar = document.createElement('div');
+  bar.id = 'adminBar';
+  bar.innerHTML = '<b>사장님 모드 — 메뉴 품절 체크</b><br>' +
+    '메뉴 아래 <b>품절</b> 체크를 켜면 그 메뉴는 품절 표시가 되고 담기가 막힙니다. ' +
+    '현재 품절 <b id="adminCount">0</b>개.<br>' +
+    '※ 체크는 이 기기에만 저장됩니다. 손님 전체에게 적용하려면 [품절 목록 복사] 후 Muse에게 보내거나 코드의 SOLD_OUT에 붙여넣어 업로드하세요.<br>' +
+    '<button type="button" id="adminCopy">품절 목록 복사</button>' +
+    '<button type="button" id="adminClear">전체 해제</button>' +
+    '<a href="' + location.pathname + '">손님 화면 보기</a>' +
+    '<span id="adminMsg" style="font-weight:700"></span>';
+  document.body.insertBefore(bar, document.body.firstChild);
+  items.forEach(function(item){
+    var info = item.querySelector('.bm-info');
+    if(!info) return;
+    var label = document.createElement('label');
+    label.className = 'soldout-toggle';
+    label.innerHTML = '<input type="checkbox"> 품절';
+    info.appendChild(label);
+    label.querySelector('input').addEventListener('change', function(ev){
+      var name = norm(item.getAttribute('data-name'));
+      if(ev.target.checked){
+        sold.add(name);
+      }else{
+        /* 이름 일부로 켜진 경우: 다른 메뉴는 품절로 남기고 이 메뉴만 끈다 */
+        Array.from(sold).forEach(function(s){
+          if(name.indexOf(s) !== -1){
+            items.forEach(function(other){
+              var on = norm(other.getAttribute('data-name'));
+              if(on !== name && on.indexOf(s) !== -1) sold.add(on);
+            });
+            sold.delete(s);
+          }
+        });
+      }
+      save(); apply();
+    });
+  });
+  document.getElementById('adminClear').addEventListener('click', function(){
+    sold.clear(); save(); apply();
+  });
+  document.getElementById('adminCopy').addEventListener('click', function(){
+    var names = items.filter(function(i){ return isSold(i.getAttribute('data-name')); })
+      .map(function(i){ return '"' + i.getAttribute('data-name') + '"'; });
+    var text = 'var SOLD_OUT = [' + names.join(', ') + '];';
+    var msg = document.getElementById('adminMsg');
+    function done(){ msg.textContent = ' 복사했어요: ' + text; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ msg.textContent = ' ' + text; });
+    }else{ msg.textContent = ' ' + text; }
+  });
+}
+apply();
+})();
+</script>
 </body>
 </html>
