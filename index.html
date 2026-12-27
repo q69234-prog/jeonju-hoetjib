@@ -362,6 +362,29 @@ a { color: var(--link); }
   .order-notice .on-sub { font-size: 16px; }
 }
 
+/* ───── 오늘 하루 번개판매 (2026-12-27 20:00 KST 지나면 자동 숨김) ───── */
+.flash-sale {
+  margin: 0;
+  max-width: 100%;
+  padding: 12px 16px 13px;
+  border-radius: 14px;
+  background: var(--yellow);
+  color: var(--yellow-ink);
+  border: 2px solid var(--band);
+  box-shadow: var(--shadow);
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 18px;
+  line-height: 1.42;
+  letter-spacing: 0.01em;
+}
+.flash-sale .fs-main { display: block; font-size: 1.14em; }
+.flash-sale .fs-sub { display: block; margin-top: 4px; font-family: 'Pretendard', -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; font-size: 14.5px; font-weight: 800; line-height: 1.45; letter-spacing: 0; }
+.flash-sale .fs-sub a { color: inherit; text-decoration: underline; }
+@media (min-width: 780px) {
+  .flash-sale { font-size: 21px; }
+  .flash-sale .fs-sub { font-size: 16px; }
+}
+
 /* ───── 단골 회원 모집 ───── */
 .member { padding: 22px 0 6px; }
 
@@ -1918,6 +1941,7 @@ body.sheet-open { overflow: hidden; }
         <h1>전주횟집</h1>
       </div>
       <p class="tagline">활어·숙성회 전문<br><strong style="color:#FFE066;font-size:1.16em">저녁 8시까지 예약 주문 주시면 저녁 9시까지 픽업·배달 가능합니다</strong><br>아침 9시 오픈 · 연말 모임 방어회 예약 받아요 · 12/31·1/1 정상영업</p>
+      <p class="flash-sale" role="note"><span class="fs-main">⚡ 번개판매 ⚡ 방어 두 접시 오늘(12/27) 저녁 8시까지 40,000원!</span><span class="fs-sub">번개판매 예약 주문 · <a href="tel:061-665-3119">061-665-3119</a> / <a href="tel:010-8869-2759">010-8869-2759</a></span></p>
       <p class="hero-ship">🚚 <strong>전국택배는 전화로 문의해 주세요</strong> · 남원·남양주·부산·김해 등 먼 지역 단골 손님께도 보내 드리고 있습니다</p>
   <section class="section order" id="order">
     <div class="wrap">
@@ -1925,6 +1949,8 @@ body.sheet-open { overflow: hidden; }
         <h2>🛒 홈페이지에서 바로 주문</h2>
         <p class="sec-sub"><strong>배민·쿠팡처럼 홈페이지에서 바로 메뉴 고르고 쉽게 주문하세요.</strong> 메뉴를 담고 아래 <b>주문하기</b>를 누르면 끝</p>
       </div>
+
+      <p class="flash-sale" role="note"><span class="fs-main">⚡ 번개판매 ⚡ 방어 두 접시 오늘(12/27) 저녁 8시까지 40,000원!</span><span class="fs-sub">번개판매 예약 주문 · <a href="tel:061-665-3119">061-665-3119</a> / <a href="tel:010-8869-2759">010-8869-2759</a></span></p>
 
       <p class="order-notice"><strong>🕘 아침 9시 오픈 · 저녁 8시까지 예약 주문 주시면 저녁 9시까지 픽업·배달 가능합니다</strong><span class="on-sub">🚚 전국택배는 전화로 문의해 주세요 (남원·남양주·부산·김해 등 먼 지역 단골 손님께도 보내 드리고 있습니다)</span></p>
 
@@ -3078,6 +3104,21 @@ if(isAdmin){
   });
 }
 apply();
+})();
+</script>
+<script>
+/* 번개판매 안내는 2026-12-27 20:00 KST(판매 종료)가 지나면 자동으로 숨김 */
+(function(){
+  var ends = new Date('2026-12-27T20:00:00+09:00').getTime();
+  function hideExpiredFlashSale(){
+    if (Date.now() >= ends) {
+      var els = document.querySelectorAll('.flash-sale');
+      for (var i = 0; i < els.length; i++) { els[i].style.display = 'none'; }
+    }
+  }
+  hideExpiredFlashSale();
+  var left = ends - Date.now();
+  if (left > 0 && left < 86400000) { setTimeout(hideExpiredFlashSale, left + 1000); }
 })();
 </script>
 </body>
