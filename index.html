@@ -194,6 +194,23 @@ a { color: var(--link); }
   .tagline { font-size: 25px; }
 }
 
+.hero-ship {
+  margin: 0;
+  padding: 8px 14px 9px;
+  border-radius: 14px;
+  background: rgba(247, 250, 253, 0.08);
+  border: 2px solid var(--yellow);
+  color: #F7FAFD;
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+.hero-ship strong { font-weight: 400; color: var(--yellow); }
+@media (min-width: 780px) {
+  .hero-ship { font-size: 18px; }
+}
+
 .hero-badge {
   margin: 0;
   display: flex;
@@ -323,6 +340,26 @@ a { color: var(--link); }
   margin: 0;
   font-size: 14.5px;
   color: var(--soft);
+}
+
+.order-notice {
+  margin: 0 0 14px;
+  padding: 12px 16px 13px;
+  border-radius: 14px;
+  background: var(--yellow);
+  color: var(--yellow-ink);
+  border: 2px solid var(--band);
+  box-shadow: var(--shadow);
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 18px;
+  line-height: 1.42;
+  letter-spacing: 0.01em;
+}
+.order-notice strong { font-weight: 400; }
+.order-notice .on-sub { display: block; margin-top: 3px; font-family: 'Pretendard', -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; font-size: 15px; font-weight: 800; line-height: 1.45; letter-spacing: 0; }
+@media (min-width: 780px) {
+  .order-notice { font-size: 20px; }
+  .order-notice .on-sub { font-size: 16px; }
 }
 
 /* ───── 단골 회원 모집 ───── */
@@ -881,6 +918,7 @@ a { color: var(--link); }
 }
 
 .info-v a { font-weight: 800; }
+.info-v strong { color: var(--title); font-weight: 800; }
 
 .find-tip {
   display: inline-block;
@@ -996,6 +1034,7 @@ a.channel:active { transform: scale(0.99); }
 }
 
 .foot a { color: var(--yellow); font-weight: 700; text-decoration: none; }
+.foot strong { color: var(--yellow); font-weight: 800; }
 
 .callbar {
   position: fixed;
@@ -1878,13 +1917,16 @@ body.sheet-open { overflow: hidden; }
         <span class="sign-place">여수수산시장</span>
         <h1>전주횟집</h1>
       </div>
-      <p class="tagline">활어·숙성회 전문<br>연말 모임 방어회 예약 받아요 · 12/31·1/1 정상영업 · 아침 9시 오픈</p>
+      <p class="tagline">활어·숙성회 전문<br><strong style="color:#FFE066;font-size:1.16em">저녁 8시까지 예약 주문 주시면 저녁 9시까지 픽업·배달 가능합니다</strong><br>아침 9시 오픈 · 연말 모임 방어회 예약 받아요 · 12/31·1/1 정상영업</p>
+      <p class="hero-ship">🚚 <strong>전국택배는 전화로 문의해 주세요</strong> · 남원·남양주·부산·김해 등 먼 지역 단골 손님께도 보내 드리고 있습니다</p>
   <section class="section order" id="order">
     <div class="wrap">
       <div class="sec-head">
         <h2>🛒 홈페이지에서 바로 주문</h2>
         <p class="sec-sub"><strong>배민·쿠팡처럼 홈페이지에서 바로 메뉴 고르고 쉽게 주문하세요.</strong> 메뉴를 담고 아래 <b>주문하기</b>를 누르면 끝</p>
       </div>
+
+      <p class="order-notice"><strong>🕘 아침 9시 오픈 · 저녁 8시까지 예약 주문 주시면 저녁 9시까지 픽업·배달 가능합니다</strong><span class="on-sub">🚚 전국택배는 전화로 문의해 주세요 (남원·남양주·부산·김해 등 먼 지역 단골 손님께도 보내 드리고 있습니다)</span></p>
 
       <div class="bm-card" id="bm-menu">
         <section class="bm-group" id="bm-group-single" aria-labelledby="bm-grp-single">
@@ -2251,7 +2293,7 @@ body.sheet-open { overflow: hidden; }
           </div>
           <div class="info-row">
             <span class="info-k">영업시간</span>
-            <span class="info-v">09:00 ~ 20:00 (12월 휴무 15일·29일)</span>
+            <span class="info-v">09:00 ~ 20:00 (12월 휴무 15일·29일)<br><strong>저녁 8시까지 예약 주문 주시면 저녁 9시까지 픽업·배달 가능합니다</strong></span>
           </div>
           <div class="info-row">
             <span class="info-k">전화</span>
@@ -2272,6 +2314,10 @@ body.sheet-open { overflow: hidden; }
           <div class="info-row">
             <span class="info-k">배달</span>
             <span class="info-v">여수 시내 배달<br>배달비 기본 3,000원, 여천·웅천·돌산·둔덕 등은 추가요금 있습니다</span>
+          </div>
+          <div class="info-row">
+            <span class="info-k">전국택배</span>
+            <span class="info-v">남원·남양주·부산·김해 등 먼 지역 단골 손님께도 택배로 보내 드리고 있습니다<br><strong>전국택배는 전화로 문의해 주세요</strong> · <a href="tel:061-665-3119">061-665-3119</a></span>
           </div>
           <div class="info-row">
             <span class="info-k">주차</span>
@@ -2336,6 +2382,8 @@ body.sheet-open { overflow: hidden; }
     <p class="foot-name">여수수산시장 전주횟집</p>
     <p>전남 여수시 여객선터미널길 24 (여수수산시장 안) · <a href="tel:061-665-3119">061-665-3119</a></p>
     <p>09:00 ~ 20:00 (12월 휴무 15일·29일)</p>
+    <p><strong>저녁 8시까지 예약 주문 주시면 저녁 9시까지 픽업·배달 가능합니다</strong></p>
+    <p>전국택배: 남원·남양주·부산·김해 등 먼 지역 단골 손님께도 보내 드리고 있습니다 · <strong>전국택배는 전화로 문의해 주세요</strong></p>
     <p>2층 초장집에서 바로 드시기 · 50명 이상 관광버스 단체 손님 예약·이용 가능</p>
     <p>원산지: 어종별 매장 표시 (국내산 · 농어 국내산/중국산)</p>
     <p>홈페이지 주문: 배민·쿠팡처럼 바로 주문 · 계좌 직접 송금 / 네이버 예약·네이버페이(검수 완료 후 연결)</p>
@@ -2362,7 +2410,7 @@ body.sheet-open { overflow: hidden; }
           <button type="button" class="sheet-seg-btn is-on" role="tab" aria-selected="true" data-fulfil="delivery">🛵 배달</button>
           <button type="button" class="sheet-seg-btn" role="tab" aria-selected="false" data-fulfil="pickup">🏪 방문 포장</button>
         </div>
-        <p class="sheet-fulfil-note" id="sheet-fulfil-note">여수 시내 배달 · 배달비 기본 3,000원, 여천·웅천·돌산·둔덕 등은 추가요금 있습니다</p>
+        <p class="sheet-fulfil-note" id="sheet-fulfil-note">여수 시내 배달 · 배달비 기본 3,000원, 여천·웅천·돌산·둔덕 등은 추가요금 있습니다 · 저녁 8시까지 예약 주문 주시면 저녁 9시까지 픽업·배달 가능합니다</p>
 
         <section class="sheet-sec" aria-label="담은 메뉴">
           <div class="sheet-sec-h">
@@ -2750,8 +2798,8 @@ body.sheet-open { overflow: hidden; }
     }
     el.addrSec.hidden = !isDelivery;
     el.fulfilNote.textContent = isDelivery
-      ? '여수 시내 배달 · 배달비 기본 3,000원, 여천·웅천·돌산·둔덕 등은 추가요금 있습니다'
-      : '여수수산시장 전주횟집 직접 픽업 · 방문 포장 시 배달비 없음 · 공영주차장 최초 60분 무료';
+      ? '여수 시내 배달 · 배달비 기본 3,000원, 여천·웅천·돌산·둔덕 등은 추가요금 있습니다 · 저녁 8시까지 예약 주문 주시면 저녁 9시까지 픽업·배달 가능합니다'
+      : '여수수산시장 전주횟집 직접 픽업 · 방문 포장 시 배달비 없음 · 공영주차장 최초 60분 무료 · 저녁 8시까지 예약 주문 주시면 저녁 9시까지 픽업·배달 가능합니다';
     el.kakaoHint.textContent = '리뷰 약속 시 간장·초장·쌈장을 제공해요.';
     el.request.setAttribute('placeholder', isDelivery ? '예: 썰기 두껍게, 초장 따로, 도착 전 전화' : '예: 오늘 18:00쯤 픽업, 썰기 두껍게');
     hideDone();
