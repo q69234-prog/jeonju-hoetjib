@@ -1833,6 +1833,10 @@ a.channel:active { transform: scale(0.99); }
 .bm-for { margin-left: 4px; font-size: 13px; font-weight: 600; color: var(--soft); }
 .bm-desc { margin: 2px 0 0; font-size: 13px; font-weight: 500; line-height: 1.4; color: var(--soft); word-break: keep-all; }
 .bm-price { margin: 5px 0 0; font-size: 16px; font-weight: 800; line-height: 1.3; color: var(--ink); font-variant-numeric: tabular-nums; }
+.bm-price .flash-orig { margin-right: 2px; font-size: 12.5px; font-weight: 600; color: var(--soft); text-decoration: line-through; }
+.bm-price .flash-now { color: #b3261e; }
+.bm-item.is-flash .flash-badge { background: #b3261e; color: #fff; }
+@media (prefers-color-scheme: dark) { .bm-price .flash-now { color: #ff8a7a; } }
 .bm-action { flex: 0 0 auto; }
 .bm-add { min-width: 78px; min-height: 40px; padding: 0 12px; border-radius: 10px; border: 1.5px solid var(--link); background: var(--panel); color: var(--link); font: inherit; font-size: 14px; font-weight: 800; line-height: 1; cursor: pointer; white-space: nowrap; }
 .bm-add:active { background: var(--chip-bg); }
@@ -1924,7 +1928,7 @@ body.sheet-open { overflow: hidden; }
 /* BM-UI-END */
 </style>
 </head>
-<body> <div id="flash-sale-20261230" role="banner" style="position:sticky;top:0;z-index:9999;background:#b3261e;color:#fff;text-align:center;padding:14px 16px;font-size:17px;line-height:1.5;font-weight:800">⚡ 방어 번개할인 · 오늘(12월 30일) 저녁 8시까지<br>방어회 2인 순살 400g <s>49,000원</s> → 40,000원<br><a href="tel:0616653119" style="color:#ffe066">📞 061-665-3119 전화 주문</a></div> <script>(function(){var end=new Date('2026-12-30T20:00:00+09:00').getTime();function c(){var e=document.getElementById('flash-sale-20261230');if(e&&Date.now()>=end)e.style.display='none';}c();setInterval(c,30000);})();</script>
+<body> <div id="flash-sale-20261230" role="banner" style="position:sticky;top:0;z-index:90;background:#b3261e;color:#fff;text-align:center;padding:12px 14px;font-size:16px;line-height:1.5;font-weight:800">⚡ 방어 번개할인 · 오늘(12월 30일) 저녁 8시까지<br>방어회 2인 순살 400g <s>49,000원</s> → 40,000원<br>방어회 3인 순살 600g <s>69,000원</s> → 60,000원<br>방어회 4인 순살 800g <s>80,000원</s> → 71,000원<br><a href="tel:0616653119" style="color:#ffe066">📞 061-665-3119 전화 주문</a></div> <script>(function(){var end=new Date('2026-12-30T20:00:00+09:00').getTime();function c(){var e=document.getElementById('flash-sale-20261230');if(e&&Date.now()>=end)e.style.display='none';}c();setInterval(c,30000);})();</script>
 
 <header class="hero">
   <div class="wrap hero-grid">
@@ -1939,7 +1943,7 @@ body.sheet-open { overflow: hidden; }
       <p class="tagline">활어·숙성회 전문<br><strong style="color:#FFE066;font-size:1.16em">저녁 8시까지 예약 주문 주시면 저녁 9시까지 픽업·배달 가능합니다</strong><br>아침 9시 오픈 · 연말 모임 방어회 예약 받아요 · 12/31·1/1 정상영업</p>
       <p class="local-line" role="note">🏠 여수 현지인분들도 배민·쿠팡 없이 바로 주문하세요 · 저녁 8시까지 예약 시 저녁 9시까지 픽업·배달</p>
       <p class="hero-ship">🚚 <strong>전국택배는 전화로 문의해 주세요</strong> · 남원·남양주·부산·김해 등 먼 지역 단골 손님께도 보내 드리고 있습니다</p>
-  <section style="background:#03c75a;color:#fff;text-align:center;padding:18px 16px;margin:16px;border-radius:16px;font-size:1.05rem;line-height:1.6;box-shadow:0 4px 14px rgba(0,0,0,.18)"><strong style="font-size:1.25rem">🎉 네이버 영수증 리뷰 이벤트</strong><br>영수증 요청 먼저 하시고, 사진과 함께 리뷰 올려 보여주시면 <strong style="background:#fff;color:#03a34a;padding:2px 8px;border-radius:999px">2,000원 즉시 할인</strong></section><section class="section order" id="order">
+  <section style="background:#03c75a;color:#fff;text-align:center;padding:18px 16px;margin:16px;border-radius:16px;font-size:1.05rem;line-height:1.6;box-shadow:0 4px 14px rgba(0,0,0,.18)"><strong style="font-size:1.25rem">🎉 네이버 영수증 리뷰 이벤트</strong><br>영수증 요청 먼저 하시고 사진과 함께 리뷰 올려 보여주시면 <strong style="background:#fff;color:#03a34a;padding:2px 8px;border-radius:999px">2,000원 즉시 할인</strong></section><section class="section order" id="order">
     <div class="wrap">
       <div class="sec-head">
         <h2>🛒 홈페이지에서 바로 주문</h2>
@@ -1952,7 +1956,7 @@ body.sheet-open { overflow: hidden; }
         <section class="bm-group" id="bm-group-single" aria-labelledby="bm-grp-single">
           <h3 class="bm-group-h" id="bm-grp-single">단품 회</h3>
           <ul class="bm-list">
-<li class="bm-item" data-id="single-bangeo-2" data-name="방어 2인" data-cat="single" data-price="49000">
+<li class="bm-item" data-id="single-bangeo-2" data-name="방어 2인" data-cat="single" data-price="49000" data-sale="40000">
               <div class="bm-info">
                 <span class="bm-badge">추천</span>
                 <p class="bm-name">방어 2인</p>
@@ -2093,7 +2097,7 @@ body.sheet-open { overflow: hidden; }
 <section class="bm-group" id="bm-group-bangeo" aria-labelledby="bm-grp-bangeo">
           <h3 class="bm-group-h" id="bm-grp-bangeo">방어회</h3>
           <ul class="bm-list">
-            <li class="bm-item" data-id="bangeo-s" data-name="방어회 2인" data-cat="bangeo" data-price="49000">
+            <li class="bm-item" data-id="bangeo-s" data-name="방어회 2인" data-cat="bangeo" data-price="49000" data-sale="40000">
               <div class="bm-info">
                 
                 <p class="bm-name">방어회 2인</p>
@@ -2109,7 +2113,7 @@ body.sheet-open { overflow: hidden; }
                 </div>
               </div>
             </li>
-            <li class="bm-item" data-id="bangeo-m" data-name="방어회 3인" data-cat="bangeo" data-price="69000"><div class="bm-info"><p class="bm-name">방어회 3인</p><p class="bm-desc">순살 600g</p><p class="bm-price">69,000원</p></div><div class="bm-action"><button type="button" class="bm-add" data-add aria-label="방어회 3인 담기">+ 담기</button><div class="bm-qty" role="group" aria-label="방어회 3인 수량" hidden><button type="button" class="bm-qty-btn" data-step="-1" aria-label="방어회 3인 빼기">−</button><span class="bm-qty-num" data-qty aria-live="polite">0</span><button type="button" class="bm-qty-btn" data-step="1" aria-label="방어회 3인 담기">+</button></div></div></li><li class="bm-item" data-id="bangeo-l" data-name="방어회 4인" data-cat="bangeo" data-price="80000">
+            <li class="bm-item" data-id="bangeo-m" data-name="방어회 3인" data-cat="bangeo" data-price="69000" data-sale="60000"><div class="bm-info"><p class="bm-name">방어회 3인</p><p class="bm-desc">순살 600g</p><p class="bm-price">69,000원</p></div><div class="bm-action"><button type="button" class="bm-add" data-add aria-label="방어회 3인 담기">+ 담기</button><div class="bm-qty" role="group" aria-label="방어회 3인 수량" hidden><button type="button" class="bm-qty-btn" data-step="-1" aria-label="방어회 3인 빼기">−</button><span class="bm-qty-num" data-qty aria-live="polite">0</span><button type="button" class="bm-qty-btn" data-step="1" aria-label="방어회 3인 담기">+</button></div></div></li><li class="bm-item" data-id="bangeo-l" data-name="방어회 4인" data-cat="bangeo" data-price="80000" data-sale="71000">
               <div class="bm-info">
                 
                 <p class="bm-name">방어회 4인</p>
@@ -2229,7 +2233,7 @@ body.sheet-open { overflow: hidden; }
             </li>
 </ul>
         </section>
-        <p class="bm-note"><b>“사진 찍어 리뷰 작성 보여주시면 양념값 정도는 바로 할인됩니다.”</b> · 그날 수조 상황에 따라 어종 구성이 달라질 수 있어요.</p>
+        <p class="bm-note"><b>“영수증 요청 먼저 하시고 사진과 함께 리뷰 올려 보여주시면 2,000원 즉시 할인.”</b> · 그날 수조 상황에 따라 어종 구성이 달라질 수 있어요.</p>
       </div>
 
     </div>
@@ -2441,7 +2445,7 @@ body.sheet-open { overflow: hidden; }
             <span><b>리뷰 약속 시 간장·초장·쌈장 제공</b><small>주문 후 리뷰를 약속하시면 챙겨 드려요</small></span>
           </label>
           <p class="sheet-hint" id="ord-kakao-hint">리뷰 약속 시 간장·초장·쌈장을 제공해요.</p>
-          <p class="review-callout">사진 찍어 리뷰 작성 보여주시면 양념값 정도는 바로 할인됩니다.</p>
+          <p class="review-callout">영수증 요청 먼저 하시고 사진과 함께 리뷰 올려 보여주시면 2,000원 즉시 할인!</p>
         </section>
 
         <section class="sheet-sec sheet-total" aria-live="polite" aria-label="금액">
@@ -2552,7 +2556,7 @@ body.sheet-open { overflow: hidden; }
             <li><b>계좌 직접 송금</b> → 현금영수증 발급 안내를 받고, 발급된 영수증 사진으로 네이버 플레이스 영수증 리뷰 작성</li>
             <li><b>카드 결제</b> → 카드 영수증 사진을 찍어 네이버 플레이스 영수증 리뷰 작성</li>
           </ul>
-          <p class="review-callout">사진 찍어 리뷰 작성 보여주시면 양념값 정도는 바로 할인됩니다.</p>
+          <p class="review-callout">영수증 요청 먼저 하시고 사진과 함께 리뷰 올려 보여주시면 2,000원 즉시 할인!</p>
           <a class="btn ord-review-link" href="https://m.place.naver.com/restaurant/2034020182/review/visitor" target="_blank" rel="noopener noreferrer">네이버 플레이스 리뷰 쓰기 ↗</a>
         </div>
         <button type="button" class="sheet-done-close" id="ord-done-close">메뉴로 돌아가기</button>
@@ -2630,11 +2634,17 @@ body.sheet-open { overflow: hidden; }
   function byId(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
+  var SALE_END = new Date('2026-12-30T20:00:00+09:00').getTime();
+  function saleActive() { return Date.now() < SALE_END; }
   var items = Array.prototype.map.call(menu.querySelectorAll('.bm-item'), function (li) {
+    var base = parseInt(li.getAttribute('data-price'), 10);
+    var sale = parseInt(li.getAttribute('data-sale'), 10);
     return {
       id: li.getAttribute('data-id'),
       name: li.getAttribute('data-name'),
-      price: parseInt(li.getAttribute('data-price'), 10),
+      basePrice: base,
+      salePrice: isNaN(sale) ? 0 : sale,
+      price: (!isNaN(sale) && saleActive()) ? sale : base,
       el: li
     };
   });
@@ -2672,9 +2682,11 @@ body.sheet-open { overflow: hidden; }
     items.forEach(function (it) {
       var q = qty[it.id] || 0;
       if (q > 0) {
+        var onSale = it.salePrice && saleActive();
+        var unit = onSale ? it.salePrice : it.basePrice;
         count += q;
-        subtotal += q * it.price;
-        lines.push({ name: it.name, qty: q, amount: q * it.price });
+        subtotal += q * unit;
+        lines.push({ name: it.name + (onSale ? ' (방어 번개할인)' : ''), qty: q, amount: q * unit });
       }
     });
     var isDelivery = chosen.fulfil === 'delivery';
@@ -2724,6 +2736,38 @@ body.sheet-open { overflow: hidden; }
       html += '<li class="sheet-item"><span class="sheet-item-name">' + esc(l.name) + ' <b>×' + l.qty + '</b></span><span class="sheet-item-amt">' + KRW(l.amount) + '</span></li>';
     });
     el.itemsBox.innerHTML = html;
+  }
+
+  var saleShown = null;
+  function refreshSale() {
+    var on = saleActive();
+    items.forEach(function (it) {
+      if (!it.salePrice) return;
+      it.price = on ? it.salePrice : it.basePrice;
+      it.el.classList.toggle('is-flash', on);
+      var priceEl = it.el.querySelector('.bm-price');
+      if (priceEl) {
+        if (on) {
+          priceEl.innerHTML = '<span class="flash-orig">' + KRW(it.basePrice) + '</span> <span class="flash-now">' + KRW(it.salePrice) + '</span>';
+        } else {
+          priceEl.textContent = KRW(it.basePrice);
+        }
+      }
+      var badge = it.el.querySelector('.flash-badge');
+      if (on && !badge) {
+        badge = document.createElement('span');
+        badge.className = 'bm-badge flash-badge';
+        badge.textContent = '⚡ 번개할인';
+        var info = it.el.querySelector('.bm-info');
+        if (info) info.insertBefore(badge, info.firstChild);
+      }
+      if (badge) badge.hidden = !on;
+    });
+    if (saleShown !== on) {
+      saleShown = on;
+      renderCartBar();
+      if (!el.backdrop.hidden) renderSheet();
+    }
   }
 
   function hideDone() {
@@ -2948,8 +2992,10 @@ body.sheet-open { overflow: hidden; }
 
   syncFulfil();
   syncPay();
+  refreshSale();
   renderCartBar();
   renderSheet();
+  setInterval(function () { if (saleShown !== saleActive()) refreshSale(); }, 15000);
 })();
 </script>
 <!-- ===== 메뉴 품절 기능 (2026-12-24 추가) ===== -->
