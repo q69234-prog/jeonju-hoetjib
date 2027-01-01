@@ -1925,6 +1925,26 @@ body.sheet-open { overflow: hidden; }
 .sheet-done .ord-done-actions { grid-template-columns: 1fr; }
 .sheet-done .ord-after { grid-template-columns: 1fr; }
 .sheet-done-close { width: 100%; min-height: 46px; border: 1.5px solid var(--line); border-radius: 12px; background: transparent; color: var(--ink); font: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer; }
+/* 사이드 메뉴 추가 (2027-01-01) */
+.sheet-sides { padding: 12px 12px 10px; border-radius: 14px; background: var(--ground); }
+.sheet-sides .sheet-sec-h h3 { font-size: 14.5px; }
+.side-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.side-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 8px 7px 11px; border-radius: 12px; border: 1.5px solid var(--bm-divider); background: var(--panel); }
+.side-item.is-on { border-color: var(--link); }
+.side-info { display: grid; gap: 1px; min-width: 0; }
+.side-name { font-size: 14px; font-weight: 800; line-height: 1.3; color: var(--ink); overflow-wrap: anywhere; }
+.side-sub { font-weight: 700; color: var(--soft); font-size: 12px; }
+.side-price { font-size: 12.5px; font-weight: 700; line-height: 1.3; color: var(--soft); font-variant-numeric: tabular-nums; }
+.side-action { flex: 0 0 auto; display: inline-flex; align-items: center; }
+.side-add { min-width: 66px; min-height: 38px; padding: 0 10px; border-radius: 10px; border: 1.5px solid var(--link); background: var(--panel); color: var(--link); font: inherit; font-size: 13.5px; font-weight: 800; line-height: 1; cursor: pointer; white-space: nowrap; }
+.side-add:active { background: var(--chip-bg); }
+.side-add[hidden] { display: none; }
+.side-qty { display: inline-flex; align-items: stretch; border: 1.5px solid var(--link); border-radius: 10px; overflow: hidden; background: var(--panel); }
+.side-qty[hidden] { display: none; }
+.side-step { width: 38px; min-height: 38px; padding: 0; border: 0; background: var(--panel); color: var(--link); font: inherit; font-size: 20px; font-weight: 700; line-height: 1; cursor: pointer; }
+.side-step:active { background: var(--chip-bg); }
+.side-num { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; padding: 0 1px; font-size: 15px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+.sheet-item-tag { display: inline-block; margin-left: 3px; padding: 0 5px; border-radius: 6px; background: var(--chip-bg); color: var(--chip-ink); font-size: 10.5px; font-weight: 800; line-height: 1.6; vertical-align: 1px; }
 /* BM-UI-END */
 </style>
 </head>
@@ -2440,6 +2460,71 @@ body.sheet-open { overflow: hidden; }
           <ul class="sheet-items" id="sheet-items"></ul>
         </section>
 
+        <section class="sheet-sec sheet-sides" aria-label="사이드 메뉴 추가">
+          <div class="sheet-sec-h">
+            <h3>사이드 메뉴 추가 <span class="opt">선택</span></h3>
+          </div>
+          <ul class="side-list" id="side-list">
+            <li class="side-item" data-side-id="side-chojang" data-side-name="초장세트" data-side-price="1000">
+              <span class="side-info">
+                <span class="side-name">초장세트</span>
+                <span class="side-price">1,000원</span>
+              </span>
+              <span class="side-action">
+                <button type="button" class="side-add" data-side-add aria-label="초장세트 추가">+ 추가</button>
+                <span class="side-qty" role="group" aria-label="초장세트 수량" hidden>
+                  <button type="button" class="side-step" data-side-step="-1" aria-label="초장세트 빼기">−</button>
+                  <span class="side-num" data-side-qty aria-live="polite">0</span>
+                  <button type="button" class="side-step" data-side-step="1" aria-label="초장세트 추가">+</button>
+                </span>
+              </span>
+            </li>
+            <li class="side-item" data-side-id="side-makjang" data-side-name="막장" data-side-price="1000">
+              <span class="side-info">
+                <span class="side-name">막장</span>
+                <span class="side-price">1,000원</span>
+              </span>
+              <span class="side-action">
+                <button type="button" class="side-add" data-side-add aria-label="막장 추가">+ 추가</button>
+                <span class="side-qty" role="group" aria-label="막장 수량" hidden>
+                  <button type="button" class="side-step" data-side-step="-1" aria-label="막장 빼기">−</button>
+                  <span class="side-num" data-side-qty aria-live="polite">0</span>
+                  <button type="button" class="side-step" data-side-step="1" aria-label="막장 추가">+</button>
+                </span>
+              </span>
+            </li>
+            <li class="side-item" data-side-id="side-hoe-yangnyeom" data-side-name="회 양념세트(야채포함)" data-side-price="7000">
+              <span class="side-info">
+                <span class="side-name">회 양념세트 <span class="side-sub">(야채포함)</span></span>
+                <span class="side-price">7,000원</span>
+              </span>
+              <span class="side-action">
+                <button type="button" class="side-add" data-side-add aria-label="회 양념세트(야채포함) 추가">+ 추가</button>
+                <span class="side-qty" role="group" aria-label="회 양념세트(야채포함) 수량" hidden>
+                  <button type="button" class="side-step" data-side-step="-1" aria-label="회 양념세트(야채포함) 빼기">−</button>
+                  <span class="side-num" data-side-qty aria-live="polite">0</span>
+                  <button type="button" class="side-step" data-side-step="1" aria-label="회 양념세트(야채포함) 추가">+</button>
+                </span>
+              </span>
+            </li>
+            <li class="side-item" data-side-id="side-bangeo-yangnyeom" data-side-name="방어양념" data-side-price="3000">
+              <span class="side-info">
+                <span class="side-name">방어양념</span>
+                <span class="side-price">3,000원</span>
+              </span>
+              <span class="side-action">
+                <button type="button" class="side-add" data-side-add aria-label="방어양념 추가">+ 추가</button>
+                <span class="side-qty" role="group" aria-label="방어양념 수량" hidden>
+                  <button type="button" class="side-step" data-side-step="-1" aria-label="방어양념 빼기">−</button>
+                  <span class="side-num" data-side-qty aria-live="polite">0</span>
+                  <button type="button" class="side-step" data-side-step="1" aria-label="방어양념 추가">+</button>
+                </span>
+              </span>
+            </li>
+          </ul>
+          <p class="sheet-hint">초장·막장·양념을 메뉴와 함께 담아 드려요. 메뉴 합계에 같이 계산됩니다.</p>
+        </section>
+
         <section class="sheet-sec" aria-label="영수증 리뷰 2,000원 즉시 할인">
           <label class="sheet-kakao">
             <input type="checkbox" id="ord-kakao">
@@ -2653,6 +2738,17 @@ body.sheet-open { overflow: hidden; }
   });
   var qty = {};
   items.forEach(function (it) { qty[it.id] = 0; });
+  /* 사이드 메뉴 4종 (2027-01-01 사장님 지시) */
+  var sides = Array.prototype.map.call(document.querySelectorAll('.side-item'), function (li) {
+    return {
+      id: li.getAttribute('data-side-id'),
+      name: li.getAttribute('data-side-name'),
+      price: parseInt(li.getAttribute('data-side-price'), 10),
+      el: li
+    };
+  });
+  var sideQty = {};
+  sides.forEach(function (sd) { sideQty[sd.id] = 0; });
 
   var el = {
     cartbar: byId('cartbar'), cartMain: byId('cartbar-main'), cartLabel: byId('cartbar-label'), cartCall: byId('cartbar-call'), cartGo: byId('cartbar-go'),
@@ -2690,6 +2786,14 @@ body.sheet-open { overflow: hidden; }
         count += q;
         subtotal += q * unit;
         lines.push({ name: it.name + (onSale ? ' (방어 번개할인)' : ''), qty: q, amount: q * unit });
+      }
+    });
+    sides.forEach(function (sd) {
+      var sq = sideQty[sd.id] || 0;
+      if (sq > 0) {
+        count += sq;
+        subtotal += sq * sd.price;
+        lines.push({ name: sd.name, qty: sq, amount: sq * sd.price, side: true });
       }
     });
     var isDelivery = chosen.fulfil === 'delivery';
@@ -2736,9 +2840,31 @@ body.sheet-open { overflow: hidden; }
     el.submit.textContent = KRW(c.total) + ' 주문하기';
     var html = '';
     c.lines.forEach(function (l) {
-      html += '<li class="sheet-item"><span class="sheet-item-name">' + esc(l.name) + ' <b>×' + l.qty + '</b></span><span class="sheet-item-amt">' + KRW(l.amount) + '</span></li>';
+      html += '<li class="sheet-item"><span class="sheet-item-name">' + esc(l.name) + (l.side ? ' <span class="sheet-item-tag">사이드</span>' : '') + ' <b>×' + l.qty + '</b></span><span class="sheet-item-amt">' + KRW(l.amount) + '</span></li>';
     });
     el.itemsBox.innerHTML = html;
+    syncSides();
+  }
+
+  function syncSides() {
+    sides.forEach(function (sd) {
+      var q = sideQty[sd.id] || 0;
+      var num = sd.el.querySelector('[data-side-qty]');
+      var add = sd.el.querySelector('.side-add');
+      var box = sd.el.querySelector('.side-qty');
+      if (num) num.textContent = String(q);
+      if (add) add.hidden = q > 0;
+      if (box) box.hidden = q <= 0;
+      sd.el.classList.toggle('is-on', q > 0);
+    });
+  }
+
+  function setSideQty(id, value) {
+    sideQty[id] = Math.max(0, Math.min(20, value));
+    syncSides();
+    hideDone();
+    renderCartBar();
+    if (!el.backdrop.hidden) renderSheet();
   }
 
   var saleShown = null;
@@ -2796,6 +2922,28 @@ body.sheet-open { overflow: hidden; }
     hideDone();
     renderCartBar();
     if (!el.backdrop.hidden) renderSheet();
+  }
+
+  var sideList = byId('side-list');
+  if (sideList) {
+    sideList.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      var addBtn = t.closest('.side-add');
+      if (addBtn) {
+        var liAdd = addBtn.closest('.side-item');
+        if (liAdd) setSideQty(liAdd.getAttribute('data-side-id'), 1);
+        return;
+      }
+      var stepBtn = t.closest('.side-step');
+      if (stepBtn) {
+        var liStep = stepBtn.closest('.side-item');
+        if (liStep) {
+          var sid = liStep.getAttribute('data-side-id');
+          setSideQty(sid, (sideQty[sid] || 0) + parseInt(stepBtn.getAttribute('data-side-step'), 10));
+        }
+      }
+    });
   }
 
   menu.addEventListener('click', function (ev) {
@@ -2915,7 +3063,7 @@ body.sheet-open { overflow: hidden; }
   function buildReceipt(c) {
     var out = [];
     out.push('[전주횟집 홈페이지 주문]');
-    c.lines.forEach(function (l) { out.push('· ' + l.name + ' ×' + l.qty + ' — ' + KRW(l.amount)); });
+    c.lines.forEach(function (l) { out.push('· ' + (l.side ? '[사이드] ' : '') + l.name + ' ×' + l.qty + ' — ' + KRW(l.amount)); });
     out.push('메뉴 합계: ' + KRW(c.subtotal));
     out.push('배달비: ' + KRW(c.fee));
     out.push('리뷰 이벤트: ' + (c.kakaoOn ? '예 (영수증 요청 후 사진 리뷰 시 2,000원 즉시 할인)' : '아니오'));
