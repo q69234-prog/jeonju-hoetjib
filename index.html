@@ -1881,6 +1881,10 @@ body.sheet-open { overflow: hidden; }
 .sheet-seg-btn { min-height: 44px; border: 0; border-radius: 11px; background: transparent; color: var(--soft); font: inherit; font-size: 15.5px; font-weight: 800; cursor: pointer; }
 .sheet-seg-btn.is-on { background: var(--bm-accent); color: #F7FAFD; }
 .sheet-fulfil-note { margin: -6px 0 0; font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--soft); }
+.sheet-seg-btn:disabled { opacity: .38; cursor: not-allowed; text-decoration: line-through; }
+.sheet-pickup-warn { margin: 2px 0 0; padding: 10px 12px; border-radius: 12px; background: #fdecea; color: #8a1c14; border: 2px solid #b3261e; font-size: 13.5px; font-weight: 800; line-height: 1.45; word-break: keep-all; }
+@media (prefers-color-scheme: dark) { .sheet-pickup-warn { background: #3a1512; color: #ffd7d2; } }
+.ord-pickup-note { margin: 0; padding: 10px 12px; border-radius: 12px; background: #fdecea; color: #8a1c14; border: 2px solid #b3261e; font-size: 14px; font-weight: 800; line-height: 1.45; word-break: keep-all; }
 .sheet-sec { display: grid; gap: 8px; min-width: 0; align-content: start; }
 .sheet-sec-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .sheet-sec h3 { margin: 0; font-size: 14.5px; font-weight: 800; line-height: 1.35; color: var(--ink); }
@@ -1948,9 +1952,11 @@ body.sheet-open { overflow: hidden; }
 /* BM-UI-END */
 </style>
 </head>
-<body> <div id="closed-notice-20270101" role="banner" style="position:sticky;top:0;z-index:95;background:#0B3B68;color:#fff;text-align:center;padding:13px 14px;font-size:18px;line-height:1.5;font-weight:900;word-break:keep-all;border-bottom:3px solid #F6C324;box-shadow:0 2px 8px rgba(0,0,0,.28)">🌙 오늘은 영업이 마감되었습니다 · 내일(1/2) 오전 9시에 다시 열어요</div> <script>(function(){var end=new Date('2027-01-02T09:00:00+09:00').getTime();function c(){var e=document.getElementById('closed-notice-20270101');if(e)e.style.display=(Date.now()>=end)?'none':'';}c();setInterval(c,30000);})();</script>
-<div id="bangeo-19900-20270102" role="banner" style="position:sticky;top:0;z-index:94;background:#0B3B68;color:#fff;text-align:center;padding:13px 14px;font-size:17px;line-height:1.5;font-weight:900;border-bottom:3px solid #F6C324;box-shadow:0 2px 8px rgba(0,0,0,.28)">🔥 <span style="color:#F6C324">방어 한 접시 1.5인 (300g) · 19,900원</span><br><span style="display:inline-block;max-width:100%;margin:8px 0 4px;padding:7px 12px;border-radius:10px;background:#F6C324;color:#0B3B68;font-size:16px;line-height:1.45;font-weight:900;word-break:keep-all;box-shadow:0 1px 0 rgba(0,0,0,.25)">⏰ 월요일(1/4)까지 번개할인 · 꼭 미리 주문해 주세요</span><br>⏰ 1월 4일(월) 저녁 8시 라스트 주문 · <a href="tel:0616653119" style="color:#F6C324">📞 061-665-3119 전화 주문</a></div>
-<script>(function(){var end=new Date('2027-01-04T21:00:00+09:00').getTime();function c(){var e=document.getElementById('bangeo-19900-20270102');if(e&&Date.now()>=end)e.style.display='none';}c();setInterval(c,30000);})();</script>
+<body>
+<div id="bangeo-19900-20270102" role="banner" style="position:fixed;left:0;right:0;top:0;z-index:94;background:#0B3B68;color:#fff;text-align:center;padding:10px 12px 11px;font-size:16px;line-height:1.45;font-weight:900;border-bottom:3px solid #F6C324;box-shadow:0 2px 8px rgba(0,0,0,.28);word-break:keep-all">🔥 <span style="color:#F6C324">방어 한 접시 1.5인 (300g) · 19,900원</span><br><span style="display:inline-block;max-width:100%;margin:6px 0 2px;padding:5px 12px;border-radius:10px;background:#fff;color:#b3261e;border:2px solid #F6C324;font-size:16px;line-height:1.4;font-weight:900;word-break:keep-all">🏪 픽업만 가능 · 🛵 배달 불가</span><br><span style="display:inline-block;max-width:100%;margin:6px 0 3px;padding:5px 12px;border-radius:10px;background:#F6C324;color:#0B3B68;font-size:15px;line-height:1.4;font-weight:900;word-break:keep-all;box-shadow:0 1px 0 rgba(0,0,0,.25)">⏰ 월요일(1/4)까지 번개할인 · 꼭 미리 주문해 주세요</span><br>⏰ 1월 4일(월) 저녁 8시 라스트 주문 · <a href="tel:0616653119" style="color:#F6C324">📞 061-665-3119 전화 주문</a></div>
+<div id="bangeo-19900-spacer-20270102" aria-hidden="true" style="height:0"></div>
+<script>(function(){var end=new Date('2027-01-04T21:00:00+09:00').getTime();var b=document.getElementById('bangeo-19900-20270102');var s=document.getElementById('bangeo-19900-spacer-20270102');function h(){var on=Date.now()<end;if(b)b.style.display=on?'':'none';if(s){s.style.display=on?'':'none';if(on)s.style.height=(b?b.offsetHeight:0)+'px';}}h();setInterval(h,30000);window.addEventListener('resize',h);window.addEventListener('load',h);setTimeout(h,500);setTimeout(h,1500);})();</script>
+<div id="closed-notice-20270101" role="banner" style="position:sticky;top:0;z-index:95;background:#0B3B68;color:#fff;text-align:center;padding:13px 14px;font-size:18px;line-height:1.5;font-weight:900;word-break:keep-all;border-bottom:3px solid #F6C324;box-shadow:0 2px 8px rgba(0,0,0,.28)">🌙 오늘은 영업이 마감되었습니다 · 내일(1/2) 오전 9시에 다시 열어요</div> <script>(function(){var end=new Date('2027-01-02T09:00:00+09:00').getTime();function c(){var e=document.getElementById('closed-notice-20270101');if(e)e.style.display=(Date.now()>=end)?'none':'';}c();setInterval(c,30000);})();</script>
 <div id="ext-hours-20270103" role="note" style="background:#F6C324;color:#0B3B68;text-align:center;padding:10px 14px;font-size:16px;line-height:1.5;font-weight:800">🕘 연장영업 · 1월 3일(일)까지 오후 9시(21:00)까지 영업 · 아침 9시 오픈<br><span style="font-weight:700;font-size:14.5px">1월 4일(월)부터는 09:00~20:00 영업 · 저녁 8시 주문 → 저녁 9시 픽업·배달</span></div>
 
 <header class="hero">
@@ -1978,19 +1984,20 @@ body.sheet-open { overflow: hidden; }
       <div id="bangeo-19900-card-20270102" role="note" style="margin:0 0 14px;padding:14px 16px 15px;border-radius:16px;background:#0B3B68;color:#fff;border:3px solid #F6C324;box-shadow:0 6px 16px rgba(7,30,54,.18);text-align:center;line-height:1.45">
         <div style="font-family:'Jua','Pretendard',sans-serif;font-size:15px;color:#F6C324">🔥 방어 한 접시 1.5인 번개할인 · 월요일(1/4)까지</div>
         <div style="font-family:'Do Hyeon','Jua','Pretendard',sans-serif;font-size:27px;line-height:1.25;margin-top:2px;color:#fff">방어 한 접시 1.5인 (300g) · 19,900원</div>
+        <div style="margin-top:8px"><span style="display:inline-block;padding:6px 14px;border-radius:999px;background:#fff;color:#b3261e;border:2px solid #F6C324;font-size:16px;font-weight:900">🏪 픽업만 가능 · 🛵 배달 불가</span></div>
         <div style="display:inline-block;margin-top:8px;padding:5px 12px;border-radius:999px;background:#F6C324;color:#0B3B68;font-size:15px;font-weight:900">⏰ 꼭 미리 주문해 주세요!</div>
-        <div style="margin-top:6px;font-size:13.5px;color:#DBE9F7">1월 4일(월) 저녁 8시 라스트 주문 · 아래 <b style="color:#F6C324">방어 한 접시 1.5인 (300g)</b> 메뉴에서 담아 주세요</div>
+        <div style="margin-top:6px;font-size:13.5px;color:#DBE9F7">1월 4일(월) 저녁 8시 라스트 주문 · 아래 <b style="color:#F6C324">방어 한 접시 1.5인 (300g)</b> 메뉴에서 담아 주세요 · <b style="color:#fff">픽업 전용(배달 불가)</b></div>
       </div>
       <script>(function(){var end=new Date('2027-01-04T21:00:00+09:00').getTime();function c(){var e=document.getElementById('bangeo-19900-card-20270102');if(e&&Date.now()>=end)e.style.display='none';}c();setInterval(c,30000);})();</script>
       <div class="bm-card" id="bm-menu">
         <section class="bm-group" id="bm-group-bangeo-plate" aria-labelledby="bm-grp-bangeo-plate">
-          <h3 class="bm-group-h" id="bm-grp-bangeo-plate">🔥 방어 한 접시 1.5인 번개할인 · 월요일(1/4)까지</h3>
+          <h3 class="bm-group-h" id="bm-grp-bangeo-plate">🔥 방어 한 접시 1.5인 번개할인 · 월요일(1/4)까지 · 🏪 픽업만 가능 · 🛵 배달 불가</h3>
           <ul class="bm-list">
-            <li class="bm-item" data-id="bangeo-plate-300" data-name="방어 한 접시 1.5인 (300g)" data-cat="bangeo" data-price="19900" data-until="2027-01-04T21:00:00+09:00">
+            <li class="bm-item" data-id="bangeo-plate-300" data-name="방어 한 접시 1.5인 (300g)" data-cat="bangeo" data-price="19900" data-until="2027-01-04T21:00:00+09:00" data-pickup-only="1">
               <div class="bm-info">
-                <span class="bm-badge" style="background:#b3261e;color:#fff">🔥 번개할인</span>
+                <span class="bm-badge" style="background:#b3261e;color:#fff">🔥 번개할인</span><span class="bm-badge" style="margin-left:4px;background:#fff;color:#b3261e;border:1.5px solid #b3261e">🏪 픽업만 가능 · 🛵 배달 불가</span>
                 <p class="bm-name">방어 한 접시 1.5인 (300g)</p>
-                <p class="bm-desc">월요일(1/4)까지 번개할인 · 꼭 미리 주문해 주세요</p>
+                <p class="bm-desc">월요일(1/4)까지 번개할인 · 꼭 미리 주문해 주세요 · <b style="color:#b3261e">🏪 픽업만 가능 · 배달 불가</b></p>
                 <p class="bm-price">19,900원</p>
               </div>
               <div class="bm-action">
@@ -2003,7 +2010,7 @@ body.sheet-open { overflow: hidden; }
               </div>
             </li>
           </ul>
-          <p class="bm-note">🔥 <b>방어 한 접시 1.5인 (300g) · 19,900원</b> — 월요일(1/4)까지 번개할인 · 꼭 미리 주문해 주세요</p>
+          <p class="bm-note">🔥 <b>방어 한 접시 1.5인 (300g) · 19,900원</b> — 월요일(1/4)까지 번개할인 · 꼭 미리 주문해 주세요 · 🏪 <b>픽업만 가능 · 배달 불가</b> (배달비 없음)</p>
         </section>
         <section class="bm-group" id="bm-group-single" aria-labelledby="bm-grp-single">
           <h3 class="bm-group-h" id="bm-grp-single">단품 회</h3>
@@ -2501,6 +2508,7 @@ body.sheet-open { overflow: hidden; }
           <button type="button" class="sheet-seg-btn is-on" role="tab" aria-selected="true" data-fulfil="delivery">🛵 배달</button>
           <button type="button" class="sheet-seg-btn" role="tab" aria-selected="false" data-fulfil="pickup">🏪 방문 포장</button>
         </div>
+        <p class="sheet-pickup-warn" id="sheet-pickup-warn" role="alert" hidden>🏪 <b>번개할인 19,900원 상품은 배달 불가 · 매장 픽업만 가능합니다</b><br>방어 한 접시 1.5인 (300g)을 담으면 픽업(매장 방문)으로 고정되고 배달은 선택할 수 없어요 · 배달비 0원</p>
         <p class="sheet-fulfil-note" id="sheet-fulfil-note">여수 시내 배달 · 배달비 기본 3,000원, 여천·웅천·돌산·둔덕 등은 추가요금 있습니다 · 1월 3일(일)까지 오후 9시까지 연장영업 · <span data-ext-hours>저녁 9시까지 예약 주문 주시면 저녁 10시까지 픽업·배달 가능합니다</span><span data-normal-hours hidden>저녁 8시까지 예약 주문 주시면 저녁 9시까지 픽업·배달 가능합니다</span></p>
 
         <section class="sheet-sec" aria-label="담은 메뉴">
@@ -2665,6 +2673,7 @@ body.sheet-open { overflow: hidden; }
       <div class="sheet-done" id="ord-done" hidden tabindex="-1">
         <h3 class="ord-done-title">✅ 주문 접수 준비 완료!</h3>
         <p class="ord-done-lead">아래 <b>주문 내역을 사장님 휴대폰으로 문자 보내기</b>를 누르면 접수됩니다.</p>
+        <p class="ord-pickup-note" id="ord-pickup-note" hidden>🏪 <b>픽업 전용(배달 불가)</b> — 방어 한 접시 1.5인 (300g) 번개할인 19,900원 상품은 배달 불가 · 여수수산시장 전주횟집 매장 픽업만 가능합니다 · 배달비 0원</p>
         <pre class="ord-receipt" id="ord-receipt"></pre>
         <div class="ord-done-actions">
           <a class="btn ord-sms" id="ord-sms" href="tel:010-8869-2759">📱 사장님(010-8869-2759)에게 주문 문자 보내기</a>
@@ -2791,11 +2800,18 @@ body.sheet-open { overflow: hidden; }
       salePrice: isNaN(sale) ? 0 : sale,
       saleLabel: li.getAttribute('data-sale-label') || '번개할인',
       until: until,
+      pickupOnly: li.getAttribute('data-pickup-only') === '1',
       price: (!isNaN(sale) && saleActive()) ? sale : base,
       el: li
     };
   });
   function itemLive(it) { return !it.until || Date.now() < it.until; }
+  /* 2027-01-02 20:36 사장님 지시: 번개할인 19,900원(방어 한 접시 1.5인)은 배달 불가 · 픽업만 가능 → 담긴 동안 픽업 고정 */
+  function hasPickupOnly() {
+    var hit = false;
+    items.forEach(function (it) { if (it.pickupOnly && (qty[it.id] || 0) > 0 && itemLive(it)) hit = true; });
+    return hit;
+  }
   var qty = {};
   items.forEach(function (it) { qty[it.id] = 0; });
   /* 사이드 메뉴 4종 (2027-01-01 사장님 지시) */
@@ -2814,7 +2830,7 @@ body.sheet-open { overflow: hidden; }
     cartbar: byId('cartbar'), cartMain: byId('cartbar-main'), cartLabel: byId('cartbar-label'), cartCall: byId('cartbar-call'), cartGo: byId('cartbar-go'),
     backdrop: byId('sheet-backdrop'), sheet: byId('sheet'), sheetTitle: byId('sheet-title'), sheetBody: byId('sheet-body'), sheetClose: byId('sheet-close'),
     form: byId('sheet-form'), done: byId('ord-done'), foot: byId('sheet-foot'),
-    fulfilNote: byId('sheet-fulfil-note'), addrSec: byId('sheet-addr-sec'),
+    fulfilNote: byId('sheet-fulfil-note'), addrSec: byId('sheet-addr-sec'), pickupWarn: byId('sheet-pickup-warn'), pickupNote: byId('ord-pickup-note'),
     itemsBox: byId('sheet-items'), edit: byId('sheet-edit'),
     subtotal: byId('sheet-subtotal'), fee: byId('sheet-fee'), feeNote: byId('sheet-fee-note'),
     discount: byId('sheet-discount'), total: byId('sheet-total'), minWarn: byId('sheet-min-warn'),
@@ -2845,7 +2861,7 @@ body.sheet-open { overflow: hidden; }
         var unit = onSale ? it.salePrice : it.basePrice;
         count += q;
         subtotal += q * unit;
-        lines.push({ name: it.name + (onSale ? ' (' + it.saleLabel + ')' : ''), qty: q, amount: q * unit });
+        lines.push({ name: it.name + (onSale ? ' (' + it.saleLabel + ')' : ''), qty: q, amount: q * unit, pickupOnly: !!it.pickupOnly });
       }
     });
     sides.forEach(function (sd) {
@@ -2856,10 +2872,13 @@ body.sheet-open { overflow: hidden; }
         lines.push({ name: sd.name, qty: sq, amount: sq * sd.price, side: true });
       }
     });
-    var isDelivery = chosen.fulfil === 'delivery';
+    var pickupLocked = hasPickupOnly();
+    var isDelivery = chosen.fulfil === 'delivery' && !pickupLocked;
     var kakaoOn = !!el.kakao.checked && subtotal > 0;
     var fee = 0, feeNote = '';
-    if (!isDelivery) {
+    if (pickupLocked) {
+      feeNote = '🏪 픽업 전용(배달 불가) · 방어 한 접시 19,900원 번개할인은 배달 불가 · 매장 픽업만 가능 · 배달비 0원';
+    } else if (!isDelivery) {
       feeNote = '방문 포장 시 배달비 없음';
     } else if (subtotal === 0) {
       feeNote = '메뉴를 담으면 배달비 기본 3,000원이 더해집니다. 여천·웅천·돌산·둔덕 등은 추가요금 있습니다.';
@@ -2869,7 +2888,7 @@ body.sheet-open { overflow: hidden; }
     }
     var discount = 0;
     var total = Math.max(0, subtotal + fee - discount);
-    return { count: count, subtotal: subtotal, fee: fee, feeNote: feeNote, discount: discount, total: total, lines: lines, isDelivery: isDelivery, kakaoOn: kakaoOn };
+    return { count: count, subtotal: subtotal, fee: fee, feeNote: feeNote, discount: discount, total: total, lines: lines, isDelivery: isDelivery, pickupLocked: pickupLocked, kakaoOn: kakaoOn };
   }
 
   function renderCartBar() {
@@ -2890,6 +2909,7 @@ body.sheet-open { overflow: hidden; }
   }
 
   function renderSheet() {
+    applyFulfilUI();
     var c = calc();
     el.subtotal.textContent = KRW(c.subtotal);
     el.fee.textContent = KRW(c.fee);
@@ -2900,7 +2920,7 @@ body.sheet-open { overflow: hidden; }
     el.submit.textContent = KRW(c.total) + ' 주문하기';
     var html = '';
     c.lines.forEach(function (l) {
-      html += '<li class="sheet-item"><span class="sheet-item-name">' + esc(l.name) + (l.side ? ' <span class="sheet-item-tag">사이드</span>' : '') + ' <b>×' + l.qty + '</b></span><span class="sheet-item-amt">' + KRW(l.amount) + '</span></li>';
+      html += '<li class="sheet-item"><span class="sheet-item-name">' + esc(l.name) + (l.pickupOnly ? ' <span class="sheet-item-tag" style="background:#fdecea;color:#b3261e">픽업 전용 · 배달 불가</span>' : '') + (l.side ? ' <span class="sheet-item-tag">사이드</span>' : '') + ' <b>×' + l.qty + '</b></span><span class="sheet-item-amt">' + KRW(l.amount) + '</span></li>';
     });
     el.itemsBox.innerHTML = html;
     syncSides();
@@ -3077,27 +3097,44 @@ body.sheet-open { overflow: hidden; }
   el.edit.addEventListener('click', function () { closeSheet(); scrollToOrder(); });
   el.doneClose.addEventListener('click', closeSheet);
 
-  function syncFulfil() {
-    var isDelivery = chosen.fulfil === 'delivery';
+  function applyFulfilUI() {
+    var locked = hasPickupOnly();
+    if (locked) chosen.fulfil = 'pickup';
+    var isDelivery = chosen.fulfil === 'delivery' && !locked;
     for (var i = 0; i < fulfilBtns.length; i++) {
-      var on = fulfilBtns[i].getAttribute('data-fulfil') === chosen.fulfil;
+      var fv = fulfilBtns[i].getAttribute('data-fulfil');
+      var on = fv === chosen.fulfil;
       fulfilBtns[i].classList.toggle('is-on', on);
       fulfilBtns[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      if (fv === 'delivery') {
+        fulfilBtns[i].disabled = locked;
+        fulfilBtns[i].setAttribute('aria-disabled', locked ? 'true' : 'false');
+        if (locked) fulfilBtns[i].setAttribute('title', '번개할인 19,900원 상품은 배달 불가 · 매장 픽업만 가능합니다');
+        else fulfilBtns[i].removeAttribute('title');
+      }
     }
     el.addrSec.hidden = !isDelivery;
+    if (el.pickupWarn) el.pickupWarn.hidden = !locked;
     var extNote = extActive() ? '1월 3일(일)까지 오후 9시까지 연장영업 · ' : '';
     var cutoffNote = extActive() ? '저녁 9시까지 예약 주문 주시면 저녁 10시까지 픽업·배달 가능합니다' : '저녁 8시까지 예약 주문 주시면 저녁 9시까지 픽업·배달 가능합니다';
-    el.fulfilNote.textContent = isDelivery
+    el.fulfilNote.textContent = locked
+      ? '🏪 픽업 전용(배달 불가) · 번개할인 19,900원 상품은 배달 불가 · 매장 픽업만 가능 · 방문 포장 시 배달비 없음 · 공영주차장 최초 60분 무료 · ' + extNote + cutoffNote
+      : isDelivery
       ? '여수 시내 배달 · 배달비 기본 3,000원, 여천·웅천·돌산·둔덕 등은 추가요금 있습니다 · ' + extNote + cutoffNote
       : '여수수산시장 전주횟집 직접 픽업 · 방문 포장 시 배달비 없음 · 공영주차장 최초 60분 무료 · ' + extNote + cutoffNote;
     el.kakaoHint.textContent = '영수증 요청 먼저 하시고 사진과 함께 리뷰 올려 보여주시면 2,000원 즉시 할인해요.';
     el.request.setAttribute('placeholder', isDelivery ? '예: 썰기 두껍게, 초장 따로, 도착 전 전화' : '예: 오늘 18:00쯤 픽업, 썰기 두껍게');
+  }
+  function syncFulfil() {
+    applyFulfilUI();
     hideDone();
     renderSheet();
   }
   for (var f = 0; f < fulfilBtns.length; f++) {
     fulfilBtns[f].addEventListener('click', function () {
-      chosen.fulfil = this.getAttribute('data-fulfil');
+      var want = this.getAttribute('data-fulfil');
+      if (want === 'delivery' && hasPickupOnly()) { applyFulfilUI(); return; }
+      chosen.fulfil = want;
       syncFulfil();
     });
   }
@@ -3141,12 +3178,15 @@ body.sheet-open { overflow: hidden; }
   function buildReceipt(c) {
     var out = [];
     out.push('[전주횟집 홈페이지 주문]');
-    c.lines.forEach(function (l) { out.push('· ' + (l.side ? '[사이드] ' : '') + l.name + ' ×' + l.qty + ' — ' + KRW(l.amount)); });
+    c.lines.forEach(function (l) { out.push('· ' + (l.side ? '[사이드] ' : '') + l.name + ' ×' + l.qty + ' — ' + KRW(l.amount) + (l.pickupOnly ? ' [픽업 전용 · 배달 불가]' : '')); });
+    if (c.pickupLocked) out.push('※ 픽업 전용(배달 불가) — 방어 한 접시 1.5인 (300g) 번개할인 19,900원 상품은 배달 불가 · 매장 픽업만 가능합니다');
     out.push('메뉴 합계: ' + KRW(c.subtotal));
     out.push('배달비: ' + KRW(c.fee));
     out.push('리뷰 이벤트: ' + (c.kakaoOn ? '예 (영수증 요청 후 사진 리뷰 시 2,000원 즉시 할인)' : '아니오'));
     out.push('결제 예정 금액: ' + KRW(c.total));
-    if (c.isDelivery) {
+    if (c.pickupLocked) {
+      out.push('수령: 🏪 매장 방문 픽업 전용 (배달 불가)');
+    } else if (c.isDelivery) {
       out.push('수령: 여수 시내 배달 · ' + el.dong.value + ' · ' + el.addr.value.trim());
     } else {
       out.push('수령: 시장 방문 픽업');
@@ -3180,6 +3220,7 @@ body.sheet-open { overflow: hidden; }
     el.copyNote.textContent = '주문 내역을 복사했어요. 카카오톡 채널 \'여수수산시장 전주횟집\'이나 문자로 붙여넣어 보내 주세요.';
     el.form.hidden = true;
     el.foot.hidden = true;
+    if (el.pickupNote) el.pickupNote.hidden = !c.pickupLocked;
     el.done.hidden = false;
     el.sheetTitle.textContent = '주문 접수 준비 완료';
     el.sheetBody.scrollTop = 0;
